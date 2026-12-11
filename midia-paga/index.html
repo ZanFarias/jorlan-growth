@@ -14665,6 +14665,7 @@ window.__mobvOn=on;window.__mobvOff=off;
 </script>
 <script id="v-loja">/* v-loja (Zan 11/12/2026): link por loja no Vercel. A loja vem do código do link (v-porta, no head).
    Na página da loja não existe opção de outra loja, marca, praça ou gerente: os seletores ficam só com a loja dela.
+   Zan 11/12 17h27: na página da loja o menu fica só com Visão geral e Redistribuição Verba (Meta Ads, Google Ads, Plano de Mídia e Estrutura de Contas fora).
    Só existe na cópia do Vercel (build.py em /mnt/project-files/jorlan/vercel-por-loja/); o artefato não muda. */
 (function(){
 var k=window.LOJA_FIXA;if(!window.LOJA_OK||!k)return;
@@ -14678,11 +14679,11 @@ function fix(){if(busy)return;busy=1;try{
   var bs=document.querySelectorAll('button'),vg=null;
   for(var j=0;j<bs.length;j++){var b=bs[j],tx=b.textContent.trim();
     if(tx==='Visão geral'&&b.parentElement.tagName==='LI')vg=b;
-    if(tx==='Estrutura de Contas'&&b.parentElement.tagName==='LI'){if(!b.parentElement.hasAttribute('data-loja-off'))b.parentElement.setAttribute('data-loja-off','')}
+    if(/^(Estrutura de Contas|Meta Ads|Google Ads|Plano de Mídia)$/.test(tx)&&b.parentElement.tagName==='LI'&&b.closest('aside')){if(!b.parentElement.hasAttribute('data-loja-off'))b.parentElement.setAttribute('data-loja-off','')}
     else if(/Voltar para todas as lojas$/.test(tx)&&tx.length<40){if(!b.hasAttribute('data-loja-off'))b.setAttribute('data-loja-off','')}}
   var px=document.querySelectorAll('[id^="pex-"]');
   for(var x=0;x<px.length;x++){var dx=px[x].closest('details.sec');if(dx&&!dx.hasAttribute('data-loja-off'))dx.setAttribute('data-loja-off','')}
-  var h1=document.querySelector('h1');if(h1&&/Estrutura de Contas/.test(h1.textContent)&&vg)vg.click();
+  var h1=document.querySelector('h1');if(h1&&/· (Estrutura de Contas|Meta Ads|Google Ads|Plano de Mídia)\s*$/.test(h1.textContent)&&vg)vg.click();
   var ss=document.querySelectorAll('select.vg-ls,select.pl-lj-s');
   for(var i=0;i<ss.length;i++){var s=ss[i];if(s.tabIndex!==-1)s.tabIndex=-1;
     var o=s.querySelector('option[value="'+k+'"]');if(!o)continue;
