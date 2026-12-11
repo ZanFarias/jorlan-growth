@@ -1,4 +1,26 @@
 <!doctype html><html><head>
+<script id="v-porta">/* v-porta (Zan 11/12/2026): cada loja tem um link com código. Sem código válido a página não abre.
+   Aqui só ficam os resumos (sha256) dos códigos; os códigos estão em codigos.json, fora do site. */
+(function(){
+function sha256(s){var K=[],H=[],i,j,n=2,p=0;function fr(x){return((x-Math.floor(x))*4294967296)|0}
+ while(p<64){var ok=1;for(i=2;i*i<=n;i++)if(n%i===0){ok=0;break}if(ok){if(p<8)H[p]=fr(Math.pow(n,.5));K[p++]=fr(Math.pow(n,1/3))}n++}
+ var b=unescape(encodeURIComponent(s)),l=b.length,w=[];for(i=0;i<l;i++)w[i>>2]|=b.charCodeAt(i)<<(24-i%4*8);
+ w[l>>2]|=128<<(24-l%4*8);var N=((l+8>>6)+1)*16;for(i=0;i<N;i++)w[i]=w[i]|0;w[N-1]=l*8;
+ function r(x,k){return(x>>>k)|(x<<(32-k))}
+ for(j=0;j<N;j+=16){var W=w.slice(j,j+16),a=H[0],bb=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+  for(i=0;i<64;i++){if(i>15){var x=W[i-15],y=W[i-2];W[i]=(W[i-16]+(r(x,7)^r(x,18)^(x>>>3))+W[i-7]+(r(y,17)^r(y,19)^(y>>>10)))|0}
+   var t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[i]+W[i])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&bb)^(a&c)^(bb&c)))|0;
+   h=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0}
+  H[0]=(H[0]+a)|0;H[1]=(H[1]+bb)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0}
+ var o='';for(i=0;i<8;i++)o+=('00000000'+(H[i]>>>0).toString(16)).slice(-8);return o}
+var HS={"29988912edb51d41ae74fa6564610591d53395eb65b63d628912e69abeaef4de":"chev-go","702624d7ae42608dacdbc59429622aa4b79ff9de411556a5f6c29fe129a31ca4":"chev-bh","9fbc437d5c2cb8bdcc316b9b943fd205b60491209d9698df8786cf985ec175e8":"gac-bh","6ed857e0a7b82c6b55d4d74d8b60c0f4c2fee4e764608475e7ea89e6ed81fb6b":"gee-bh","ec1cb0e394c74c312bc4a8e626482b86d70bc92dace7579721cce18d30e1989b":"ren-bh","408c64569fcc243a26d225b15f179d01d23a20f46f6760ac3279599f09ea6646":"kia","c49af73024b7aef9391bf7baccbfe4c30a1609c7ad606b34faf46af5d8cac311":"orca","b94d7699840bc93b6d4d555eb7c588e6531cbc865486b9df6eb692355d494ae3":"chev-df","344f105c1b2bb27073142e4a58d65660347d6ce6160a17d7a58c793ec2671249":"gac-df","26f8c043ccc6e512a36e1209e590f95232c25e7da3a9d1496978877cc301057b":"ren-df","03d06bceb25e43ab9bb436ea4c9685125b1fc982041ebc0b6c9d14ae8f04a625":"gee-df","41d5e124b6d9ea6eb1277dc806dbfbbb549dbc3b4d9056c71855b3562330b3f4":"hd","b81766f4f58c70478511735a18e2d90fd0191408e921dff90ea644e69c3d0641":"hon","0c2b5f8c44851e29045c6b2db105fd51c472a30bd905a575f5856e49e2e3bc98":"gwm","bbbc710f5a487f4f7ed9812b25cb8a807ba553ddb0b733ec0d1633ab6a6df362":"todas"};var v='';try{v=(new URLSearchParams(location.search).get('loja')||'').toLowerCase().trim()}catch(e){}
+var k=v?HS[sha256(v)]:null;
+if(!k){window.LOJA_FIXA=null;window.LOJA_NEG=1;document.documentElement.className+=' loja-neg';
+  var st=document.createElement('style');st.textContent='html.loja-neg body>*{display:none!important}html.loja-neg body::before{content:"Este endereço está incompleto. Abra o link da sua loja, do jeito que você recebeu.";display:block;max-width:520px;margin:18vh auto 0;padding:0 24px;font:600 18px/1.5 Montserrat,system-ui,sans-serif;color:#fff;text-align:center}html.loja-neg,html.loja-neg body{background:#060608}';
+  document.head.appendChild(st);document.title='Mídia Paga';return}
+window.LOJA_FIXA=k==='todas'?'':k;window.LOJA_OK=1;
+})();
+</script>
 <script id="v-banco">/* v-banco (11/12/2026): fora do Claude não existe banco. Esta cópia do Vercel leva uma foto só de leitura
    (plano_linhas, diagnostico, fechamento) para o painel mostrar o mesmo que o artefato. Nada salva aqui. */
 (function(){if(window.claude&&window.claude.use)return;
@@ -4324,7 +4346,8 @@ const TACC={meta:'',google:''},TREN={},TANO={},TOPV={};
 const ljVb=k=>{try{const d=PLDB[k];return d&&+d.verba>0?+d.verba:0}catch(e){return 0}};
 const ljKeyAc=a=>{const l=CN_LJ.find(x=>x[2]===a||x[3]===a);if(l)return l[0];try{const v=VG_LJ.find(x=>x[2].includes(a)||x[3].includes(a));return v?v[0]:''}catch(e){return ''}};
 const LJ_OF=['gwm','chev-bh','chev-df','chev-go','orca','gac-df','gac-bh','gee-df','gee-bh','ren-df','ren-bh','hon','hd','kia'],ljOi=k=>{const i=LJ_OF.indexOf(k);return i<0?99:i},ljOrd=(arr,kf,nf)=>arr.slice().sort((a,b)=>(ljOi(kf(a))-ljOi(kf(b)))||(ljVb(kf(b))-ljVb(kf(a)))||String(nf(a)).localeCompare(String(nf(b)),'pt-BR'));
-const ljSel=(cls,opts,cur,dis,extra)=>`<label class="tacc-s${cur?' on':''}"><select class="${cls}" ${extra||''} aria-label="Selecionar loja"><option value=""${cur?'':' selected'}>Todas as lojas</option>${opts.map(([v,n])=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(n)}</option>`).join('')}${(dis||[]).map(n=>`<option disabled>${esc(n)}</option>`).join('')}</select><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>`;
+const ljSel=(cls,opts,cur,dis,extra)=>{const LF=window.LOJA_FIXA;if(LF&&/^(vg-ls|pl-lj-s|pq-lj-s|cn-lj-s|pj-ljs)$/.test(cls)&&opts.some(o=>o[0]===LF)){const o1=opts.find(o=>o[0]===LF);return `<label class="tacc-s on"><select class="${cls}" ${extra||''} aria-label="Loja" tabindex="-1"><option value="${esc(o1[0])}" selected>${esc(o1[1])}</option></select></label>`}return ljSel0(cls,opts,cur,dis,extra)};
+const ljSel0=(cls,opts,cur,dis,extra)=>`<label class="tacc-s${cur?' on':''}"><select class="${cls}" ${extra||''} aria-label="Selecionar loja"><option value=""${cur?'':' selected'}>Todas as lojas</option>${opts.map(([v,n])=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(n)}</option>`).join('')}${(dis||[]).map(n=>`<option disabled>${esc(n)}</option>`).join('')}</select><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>`;
 const ljDis=(ch,have)=>{const nm=ch==='google'?'Google':'Meta';return ljOrd(CN_LJ.filter(l=>{const a=ch==='google'?l[2]:l[3];return !a||!have.includes(a)}),l=>l[0],l=>l[1]).map(l=>{const a=ch==='google'?l[2]:l[3];let why='sem conta no '+nm;if(a){why='sem dados no período';try{if(ch==='meta'&&typeof MEST!=='undefined'&&!MEST[a])why='sem acesso de leitura no Meta'}catch(e){}}return l[1]+' · '+why})};
 const accChips=(ch,names)=>ljSel('tacc',ljOrd(names,n=>ljKeyAc(n),n=>cnLjNm(n)).map(n=>[n,cnLjNm(n)]),TACC[ch],ljDis(ch,names),`data-ch="${ch}"`);
 const accChipsOld=(ch,names)=>`<label class="tacc-s${TACC[ch]?' on':''}"><span class="tacc-h" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Selecionar conta</span><select class="tacc" data-ch="${ch}" aria-label="Selecionar conta"><option value=""${TACC[ch]?'':' selected'}>${TACC[ch]?'Todas as contas':'Selecionar conta...'}</option>${names.map(n=>`<option value="${esc(n)}"${TACC[ch]===n?' selected':''}>${esc(n)}</option>`).join('')}</select><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>`;
@@ -4579,7 +4602,7 @@ const gtAll=days=>{const l=vgL();let g=0,m=0;Object.keys(DLY.google).forEach(k=>
 const MPCD={tot:['Investimento geral em mídia',(G,M,ds)=>gtAll(ds).t,1],inv:['Investimento',(G,M)=>G.g+M.g,1],l:['Total de leads',(G,M)=>G.l+M.l,0],cpl:['Custo por lead',(G,M)=>(G.l+M.l)?(G.g+M.g)/(G.l+M.l):0,2],f:['Formulários',(G,M)=>G.f+M.f,0],cv:['Conversas',(G,M)=>G.w+M.cv,0]};
 /* v77: filtro por loja na Visão geral. Cada loja junta as contas do Google (atuais e antigas) e a do Meta */
 const VG_LJ=[['chev-df','Chevrolet DF',['Jorlan Chevrolet DF','Jorlan DF'],['Chevrolet DF']],['orca','Orca Chevrolet DF',['Orca Brasília'],['Orca (Chevrolet DF)']],['ren-df','Renault DF',['Renault Jorlan France DF','Renault Jorlan DF'],['Renault DF']],['gac-df','GAC DF',['GAC DF','GAC Jorlan Motors DF'],['GAC DF']],['hon','Honda DF',['Jorlan Plaza Motors'],['Honda']],['hd','Harley-Davidson DF',['Brasília Harley-Davidson'],['Harley-Davidson DF']],['gee-df','Geely DF',['Geely DF','Geely Brasília'],['Geely DF']],['gwm','GWM DF',['JORLAN EV - GWM'],['GWM']],['chev-go','Chevrolet GO',['Jorlan Chevrolet GO','Jorlan GYN'],['Chevrolet GO']],['chev-bh','Chevrolet BH',['Jorlan Chevrolet BH','Jorlan BH'],['Chevrolet BH']],['gac-bh','GAC BH',['GAC BH','GAC Jorlan Motors BH'],['GAC BH']],['ren-bh','Renault BH',['Renault Jorlan BH'],['Renault BH']],['gee-bh','Geely BH',['Geely BH'],['Geely BH']],['kia','Kia BH',['Kia Jorlan','KIA Jorlan Motors'],['Kia']],['cit-bh','Citroën BH',['Citroen Jorlan France BH','CITROEN | BH','Citroën BH France'],['Citroën BH']],['peu-bh','Peugeot BH',['Peugeot Jorlan France BH','PEUGEOT | BH'],['Peugeot BH']],['semi','Seminovos (Loja Grupo Jorlan)',['Grupo Jorlan'],['Seminovos (Loja Grupo Jorlan)']],['ecom','E-commerce',['E-commerce Grupo Jorlan Secundario'],[]]];
-var VGL='';const vgL=()=>VG_LJ.find(l=>l[0]===VGL);
+var VGL=window.LOJA_FIXA||'';const vgL=()=>VG_LJ.find(l=>l[0]===VGL);
 const vgG=R=>{const l=vgL();return l?R.filter(r=>l[2].includes(r.c)):R},vgM=R=>{const l=vgL();return l?R.filter(r=>l[3].includes(r.c)):R};
 const vgSel=()=>`<div class="vg-f">${ljSel('vg-ls',ljOrd(VG_LJ,l=>l[0],l=>l[1]).map(l=>[l[0],l[1]]),VGL)}</div>`;
 document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('select.vg-ls')){VGL=e.target.value;const el=document.getElementById('p-geral');if(el&&per.mode!=='30d'){el.innerHTML=geralPeriod();if(typeof fitSoon==='function')fitSoon()}}});
@@ -14479,7 +14502,7 @@ const P=document.getElementById('p-redis');if(!P||!D)return;
 const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const br=v=>v==null?'Sem leitura':'R$ '+Math.round(v).toLocaleString('pt-BR');
 const ok=k=>{try{if(typeof VGL==='string'&&VGL)return k===VGL}catch(x){}try{if(window.JF4&&JF4.act())return !!k&&JF4.okK(k)}catch(x){}return true};
-const SOB=(n=>n.length?'Hoje têm sobra no Google: '+n.join(', '):'Hoje nenhuma loja tem sobra no Google')(Object.keys(D.lojas).filter(k=>D.lojas[k].nc).map(k=>D.lojas[k].loja+' ('+br(D.lojas[k].nc)+' por dia)'));
+const SOB=(n=>n.length?'Hoje têm sobra no Google: '+n.join(', '):'Hoje nenhuma loja tem sobra no Google')(Object.keys(D.lojas).filter(k=>D.lojas[k].nc&&(!window.LOJA_FIXA||k===window.LOJA_FIXA)).map(k=>D.lojas[k].loja+' ('+br(D.lojas[k].nc)+' por dia)'));
 const li=(a,b,c)=>`<li${c?' class="'+c+'"':''}><span>${e(a)}</span><b>${e(b)}</b></li>`;
 function card(k){const o=D.lojas[k];
  const g=li('Novo valor por dia',br(o.dG),'big')+(o.par?li('Premissa','Conta volta a rodar em '+D.volta,'go'):'')+li('Planejado na planilha',br(o.vG))+li('Investido até '+D.ate,br(o.gi))+li('Falta investir',br(o.sG));
@@ -14640,32 +14663,36 @@ window.addEventListener('resize',function(){if(window.__mobv&&window.innerWidth<
 window.__mobvOn=on;window.__mobvOff=off;
 }catch(e){console.warn('v-mobv',e)}})();
 </script>
-<script id="v-loja">/* v-loja (Zan 11/12/2026): link por loja no Vercel. ?loja=chave abre o painel já na loja e trava o filtro nela.
-   Chaves: chev-go chev-bh gac-bh gee-bh ren-bh kia orca chev-df gac-df ren-df gee-df hd hon gwm.
+<script id="v-loja">/* v-loja (Zan 11/12/2026): link por loja no Vercel. A loja vem do código do link (v-porta, no head).
+   Na página da loja não existe opção de outra loja, marca, praça ou gerente: os seletores ficam só com a loja dela.
    Só existe na cópia do Vercel (build.py em /mnt/project-files/jorlan/vercel-por-loja/); o artefato não muda. */
 (function(){
-var K=['chev-go','chev-bh','gac-bh','gee-bh','ren-bh','kia','orca','chev-df','gac-df','ren-df','gee-df','hd','hon','gwm'];
-var k='';try{k=(new URLSearchParams(location.search).get('loja')||'').toLowerCase().trim()}catch(e){}
-if(K.indexOf(k)<0)return;
-window.LOJA_FIXA=k;document.documentElement.classList.add('loja-fixa');
+var k=window.LOJA_FIXA;if(!window.LOJA_OK||!k)return;
+document.documentElement.classList.add('loja-fixa');
 var st=document.createElement('style');st.id='v-loja-css';
-st.textContent='html.loja-fixa .jf4-s{display:none!important}html.loja-fixa select.vg-ls,html.loja-fixa select.pl-lj-s{pointer-events:none!important;-webkit-appearance:none;appearance:none;background-image:none!important}html.loja-fixa .ljd{pointer-events:none}html.loja-fixa .ljd svg{display:none!important}html.loja-fixa [data-loja-off]{display:none!important}';
+st.textContent='html.loja-fixa .jf4-s{display:none!important}html.loja-fixa select.vg-ls,html.loja-fixa select.pl-lj-s{pointer-events:none!important;-webkit-appearance:none;appearance:none;background-image:none!important}html.loja-fixa .ljd{pointer-events:none}html.loja-fixa .ljd svg{display:none!important}html.loja-fixa .vg-f,html.loja-fixa .pq-lj .tacc-s{pointer-events:none}html.loja-fixa .vg-f svg,html.loja-fixa .vg-f .chev,html.loja-fixa .pq-lj .tacc-s svg,html.loja-fixa .pq-lj .tacc-s .chev{display:none!important}html.loja-fixa .vg-f select,html.loja-fixa .pq-lj select{padding-right:14px!important}html.loja-fixa [data-loja-off]{display:none!important}';
 document.head.appendChild(st);
 var busy=0;
 function fix(){if(busy)return;busy=1;try{
   if(window.ljSyncState)window.ljSyncState.lj=k;
-  var bs=document.querySelectorAll('button');
+  var bs=document.querySelectorAll('button'),vg=null;
   for(var j=0;j<bs.length;j++){var b=bs[j],tx=b.textContent.trim();
+    if(tx==='Visão geral'&&b.parentElement.tagName==='LI')vg=b;
     if(tx==='Estrutura de Contas'&&b.parentElement.tagName==='LI'){if(!b.parentElement.hasAttribute('data-loja-off'))b.parentElement.setAttribute('data-loja-off','')}
     else if(/Voltar para todas as lojas$/.test(tx)&&tx.length<40){if(!b.hasAttribute('data-loja-off'))b.setAttribute('data-loja-off','')}}
+  var px=document.querySelectorAll('[id^="pex-"]');
+  for(var x=0;x<px.length;x++){var dx=px[x].closest('details.sec');if(dx&&!dx.hasAttribute('data-loja-off'))dx.setAttribute('data-loja-off','')}
+  var h1=document.querySelector('h1');if(h1&&/Estrutura de Contas/.test(h1.textContent)&&vg)vg.click();
   var ss=document.querySelectorAll('select.vg-ls,select.pl-lj-s');
   for(var i=0;i<ss.length;i++){var s=ss[i];if(s.tabIndex!==-1)s.tabIndex=-1;
-    if(s.offsetParent&&s.value!==k&&s.querySelector('option[value="'+k+'"]')){s.value=k;s.dispatchEvent(new Event('change',{bubbles:true}))}}
-  if(typeof VGL!=='undefined'&&VGL===k){var o=document.querySelector('select.vg-ls option[value="'+k+'"]');
-    if(o){var t='Mídia Paga · '+o.text.split(' · ')[0].trim();if(document.title!==t)document.title=t}}
+    var o=s.querySelector('option[value="'+k+'"]');if(!o)continue;
+    var pl=s.classList.contains('pl-lj-s'),stt=pl?(typeof CNL!=='undefined'?CNL:k):(typeof VGL!=='undefined'?VGL:k);
+    if(s.offsetParent&&(s.value!==k||stt!==k)){s.value=k;s.dispatchEvent(new Event('change',{bubbles:true}))}
+    if(s.isConnected&&s.value===k&&s.options.length>1){for(var q=s.options.length-1;q>=0;q--)if(s.options[q].value!==k)s.remove(q)}
+    if(document.title.indexOf('·')<0||document.title==='Mídia Paga Jorlan'){var t='Mídia Paga · '+o.text.split(' · ')[0].trim();if(document.title!==t)document.title=t}}
  }catch(e){console.warn('v-loja',e)}finally{busy=0}}
 fix();document.addEventListener('DOMContentLoaded',fix);window.addEventListener('load',fix);
-setInterval(fix,350);
+setInterval(fix,300);
 document.addEventListener('click',function(){setTimeout(fix,80)},true);
 })();
 </script>
