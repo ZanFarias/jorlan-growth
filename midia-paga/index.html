@@ -13783,7 +13783,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 (function(){const H=document.documentElement;if(H.classList.contains('emb'))return;let last='';
 function z(){if(window.__mobv||innerWidth<900){if(H.style.zoom){H.style.zoom='';last=''}return}
  const side=H.classList.contains('sn-col')?68:248;const need=side+32+1100;
- const v=Math.max(.55,Math.min(.9,innerWidth/need)).toFixed(3);
+ let v0=Math.max(.55,Math.min(.9,innerWidth/need));if(innerWidth>=1600)v0=Math.max(v0,Math.min(3,innerWidth/(side+32+1240)));const v=v0.toFixed(3);/*v-tv 14/12*/
  if(v!==last){last=v;H.style.zoom=v;clearTimeout(z.t);z.t=setTimeout(()=>{z.busy=1;window.dispatchEvent(new Event('resize'));z.busy=0},60)}}
 addEventListener('resize',()=>{if(!z.busy)z()});new MutationObserver(z).observe(H,{attributes:true,attributeFilter:['class']});z();})();
 </script>
