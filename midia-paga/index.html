@@ -14735,12 +14735,13 @@ window.__mobvOn=on;window.__mobvOff=off;
 <script id="v-loja">/* v-loja (Zan 11/12/2026): link por loja no Vercel. A loja vem do código do link (v-porta, no head).
    Na página da loja não existe opção de outra loja, marca, praça ou gerente: os seletores ficam só com a loja dela.
    Zan 11/12 17h27: na página da loja o menu fica só com Visão geral e Redistribuição Verba (Meta Ads, Google Ads, Plano de Mídia e Estrutura de Contas fora).
+   Zan 16/12 11h40: "retire essa parte de exportar de todos os links": na página da loja somem o botão Exportar do topo (.pdfx-w) e o Exportar PDF da Redistribuição (.rv-x); o link geral continua com os dois.
    Só existe na cópia do Vercel (build.py em /mnt/project-files/jorlan/vercel-por-loja/); o artefato não muda. */
 (function(){
 var k=window.LOJA_FIXA;if(!window.LOJA_OK||!k)return;
 document.documentElement.classList.add('loja-fixa');
 var st=document.createElement('style');st.id='v-loja-css';
-st.textContent='html.loja-fixa .jf4-s{display:none!important}html.loja-fixa select.vg-ls,html.loja-fixa select.pl-lj-s{pointer-events:none!important;-webkit-appearance:none;appearance:none;background-image:none!important}html.loja-fixa .ljd{pointer-events:none}html.loja-fixa .ljd svg{display:none!important}html.loja-fixa .vg-f,html.loja-fixa .pq-lj .tacc-s{pointer-events:none}html.loja-fixa .vg-f svg,html.loja-fixa .vg-f .chev,html.loja-fixa .pq-lj .tacc-s svg,html.loja-fixa .pq-lj .tacc-s .chev{display:none!important}html.loja-fixa .vg-f select,html.loja-fixa .pq-lj select{padding-right:14px!important}html.loja-fixa [data-loja-off]{display:none!important}';
+st.textContent='html.loja-fixa .jf4-s{display:none!important}html.loja-fixa select.vg-ls,html.loja-fixa select.pl-lj-s{pointer-events:none!important;-webkit-appearance:none;appearance:none;background-image:none!important}html.loja-fixa .ljd{pointer-events:none}html.loja-fixa .ljd svg{display:none!important}html.loja-fixa .vg-f,html.loja-fixa .pq-lj .tacc-s{pointer-events:none}html.loja-fixa .vg-f svg,html.loja-fixa .vg-f .chev,html.loja-fixa .pq-lj .tacc-s svg,html.loja-fixa .pq-lj .tacc-s .chev{display:none!important}html.loja-fixa .vg-f select,html.loja-fixa .pq-lj select{padding-right:14px!important}html.loja-fixa [data-loja-off]{display:none!important}html.loja-fixa .pdfx-w,html.loja-fixa .rv-x,html.loja-fixa [data-rv-x]{display:none!important}';
 document.head.appendChild(st);
 var busy=0;
 function fix(){if(busy)return;busy=1;try{
