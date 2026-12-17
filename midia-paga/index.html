@@ -2029,6 +2029,29 @@ ul.sg-sets{list-style:none;margin:0;padding:10px;display:grid;gap:8px}
 /* Zan 01/12/2026: "Racional de cada etapa" sempre aberto, sem seta */
 .ecf-p .ecf-rd{display:grid;gap:8px;min-width:0}.ecf-p .ecf-rd>h3{margin:0}
 #p-meta:has(>.ecf-p:not([hidden]))>.cri-host,#p-meta:has(>.ecf-p:not([hidden]))>.vx-ofh,#p-google:has(>.ecf-p:not([hidden]))>.cri-host,#p-google:has(>.ecf-p:not([hidden]))>.vx-ofh{display:none!important}
+</style><style id="v-tpc-css">/* v-tpc 17/12: seção formulário x conversa no WhatsApp (Visão geral) */
+.vx-tp .vx-lns>summary.vx-lnsh{padding:0;align-items:flex-start;gap:10px}
+.vx-tp .vx-lns>summary .vx-chev{flex:none;margin-top:6px}
+.vx-tp .vx-lns>summary .vx-chh{gap:3px;min-width:0}
+.vx-tp .vx-lns>summary .vx-chh small{overflow-wrap:anywhere}
+.vx-tp .vx-lnsb{display:grid;gap:14px;padding-top:14px}
+.vx-tpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.vx-tpc{gap:8px}
+.vx-tpm{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--muted)}
+.vx-tpm b{color:var(--fg);font-weight:700}
+.vx-tps{font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
+.vx-tpr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);min-width:0}
+.vx-tpr>span,.vx-tpr>small{overflow-wrap:anywhere}
+.vx-tpr b{color:var(--fg);font-weight:700}
+.vx-tpr .vx-tpn{flex-basis:100%;font-size:13px}
+.vx-tpr .gd{color:var(--gold)}
+.vx-tpbar{display:block;height:10px;border-radius:6px;background:#3a8f6b;overflow:hidden}
+.vx-tpbar i{display:block;height:100%;background:var(--gold)}
+.vx-tpl{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12.5px;color:var(--muted)}
+.vx-tpl i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.vx-tpl i.f{background:var(--gold)}.vx-tpl i.w{background:#3a8f6b}
+.vx-tpx{font-size:13px;color:var(--muted);overflow-wrap:anywhere}.vx-tpx b{color:var(--fg)}
+.vx-tpf{margin:0;font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}.vx-tpf b{color:var(--fg)}
 </style>
 
 <div class="wrap">
@@ -14238,6 +14261,28 @@ function autBlock(B,fr){try{const lj={};const g=(k,a)=>lj[k+'|'+a]||(lj[k+'|'+a]
   const body=L.length>3?`<div class="pfo-cw" data-pp="0" data-pn="${L.length}"><button type="button" class="pfo-ar" data-pd="-1" aria-label="Anteriores" disabled>‹</button><div class="pfo-g">${cs}</div><button type="button" class="pfo-ar" data-pd="1" aria-label="Próximas">›</button><span class="pfo-pg">1 a 3 de ${L.length}</span></div>`:`<div class="pfo-g">${cs}</div>`;
   return `<section class="vx-ch vx-prd vx-aut"><div class="vx-chh"><div><h2>Ações isoladas · analisadas à parte</h2><small>Ações com verba exclusiva na planilha (Autolet, Black Drive, Black Friday Renault), Google e Meta, loja por loja · entram só no card Investimento total do topo; não entram nos cards Google Ads e Meta Ads, nos leads nem no custo por lead</small></div></div>${body}</section>`}catch(e){console.warn('autBlock',e);return ''}}
 try{const _cr=criRows;criRows=function(){const r=_cr.apply(this,arguments);return Array.isArray(r)?r.filter(x=>!AUT.test(x.camp||'')&&!AUT.test(x.name||'')):r}}catch(e){console.warn('criRows aut',e)}
+/*VS-TPC*/
+/* Zan 17/12/2026 ("abrir uma nova sessão abaixo da sessão principal... só o que está sendo investido por campanha de formulário (leads) e por conversas de whatsapp (engajamento)"):
+   seção logo abaixo do bloco principal (cards do topo + taxa de conversão), acima do Google Ads. Respeita o filtro de loja (mesma base B.C da Visão geral, ações isoladas fora).
+   Meta: tipo pelo nome da campanha (Whatsapp/conversa/mensagem = conversa; cadastro/lead/formulário = formulário); sem nada no nome, pelo resultado que mais gera.
+   Google: não há campanha só de WhatsApp; cada campanha entra no tipo do resultado que mais gera (formulário x conversa iniciada); Search/PMax sem resultado = formulário.
+   Fica fora: alcance, tráfego, engajamento, display e YouTube SEM formulário nem conversa. */
+const TP_WA=/whats|wpp|\bzap|conversa|mensag|messag|direct/i,TP_FO=/cadastro|formul|\blead|\bform/i,TP_VIS=/display|youtube|v[ií]deo|demand|gera[cç][aã]o de demanda|inscrit|shopping|discovery/i;
+const tpOf=c=>{const n=c.nm||'',w=TP_WA.test(n),f=TP_FO.test(n),r=(+c.f||0)+(+c.c||0);
+  if(c.ch==='meta'){if(w&&!f)return 'wa';if(f&&!w)return 'fo';if(r>0)return c.c>c.f?'wa':'fo';return 'out'}
+  if(w&&!f)return 'wa';if(r>0)return c.c>c.f?'wa':'fo';if(c.ln==='ALC'||TP_VIS.test(n))return 'out';return 'fo'};
+function tpBlock(B){try{const T={fo:{google:{g:0,f:0,c:0,n:0},meta:{g:0,f:0,c:0,n:0}},wa:{google:{g:0,f:0,c:0,n:0},meta:{g:0,f:0,c:0,n:0}},out:{google:{g:0,n:0},meta:{g:0,n:0}}};
+  ['google','meta'].forEach(ch=>B.C[ch].forEach(c=>{const k=tpOf(c),x=T[k][ch];x.g+=c.g;x.n++;if(k!=='out'){x.f+=+c.f||0;x.c+=+c.c||0}}));
+  const tot=k=>T[k].google.g+T[k].meta.g,lds=x=>x.f+x.c,FO=tot('fo'),WA=tot('wa'),OU=tot('out'),S=FO+WA;if(S+OU<=0)return '';
+  const cpl=(g,l)=>Math.round(l)?R2(g/Math.round(l)):'—';
+  const rw=(n,x,k)=>`<div class="vx-tpr"><b class="vx-tpn">${n}</b><span>Investido <b class="gd">${R(x.g)}</b></span><span>${k==='wa'?'Conversas':'Formulários'} <b>${N(k==='wa'?x.c:x.f)}</b></span>${(k==='wa'?x.f:x.c)>=0.5?`<span>${k==='wa'?'Formulários':'Conversas'} <b>${N(k==='wa'?x.f:x.c)}</b></span>`:''}<span>Custo por lead <b>${cpl(x.g,lds(x))}</b></span><small>${N(x.n)} ${x.n===1?'campanha':'campanhas'}</small></div>`;
+  const card=(k,t,sb)=>{const g=T[k].google,m=T[k].meta,v=g.g+m.g,l=lds(g)+lds(m);return `<div class="pfo-c vx-tpc"><span>${t}</span><b>${R(v)}</b><div class="vx-tpm"><span><b>${S?P(v/S):'—'}</b> do investido nos dois tipos</span><span>Leads <b>${N(l)}</b></span><span>Custo por lead <b>${cpl(v,l)}</b></span></div><small class="vx-tps">${sb}</small>${rw('Google Ads',g,k)}${rw('Meta Ads',m,k)}</div>`};
+  const fF=T.fo.google.f+T.fo.meta.f+T.wa.google.f+T.wa.meta.f,fC=T.fo.google.c+T.fo.meta.c+T.wa.google.c+T.wa.meta.c,fL=fF+fC;
+  const sh=S?`<div class="vx-tpbar" role="img" aria-label="Formulário ${P(FO/S)} e conversa no WhatsApp ${P(WA/S)} do investido"><i style="width:${W(FO/S)}"></i></div><div class="vx-tpl"><span><i class="f"></i>Formulário ${P(FO/S)} do investido</span><span><i class="w"></i>Conversa no WhatsApp ${P(WA/S)} do investido</span></div>`:'';
+  const mx=fL?`<div class="vx-tpx">Leads gerados por esses dois tipos: <b>${N(fF)}</b> formulários (${P(fF/fL)}) e <b>${N(fC)}</b> conversas (${P(fC/fL)}) · diretriz: 60% formulário e 40% conversa</div>`:'';
+  return `<section class="vx-ch vx-prd vx-tp"><details open class="vx-ln vx-lns" data-vsl="TPC|S"><summary class="vx-lnsh">${CHV}<div class="vx-chh"><h2>Investimento por tipo de campanha · formulário e conversa no WhatsApp</h2><small>Google Ads e Meta Ads · todas as linhas de negócio · total nos dois tipos <b>${R(S)}</b> · ações isoladas fora</small></div></summary><div class="vx-lnsb">${sh}<div class="vx-tpg">${card('fo','Campanhas de formulário (cadastro)','Leads pelo formulário do Meta ou do site')}${card('wa','Campanhas de conversa no WhatsApp','Conversas iniciadas no WhatsApp')}</div>${mx}
+   <p class="vx-tpf">Meta Ads: tipo pelo objetivo no nome da campanha (Whatsapp ou Cadastro). Google Ads: não existe campanha só de WhatsApp; cada campanha entra no tipo do resultado que mais gera (formulário ou conversa iniciada).${OU>0?' Fora destes dois tipos: <b>'+R(OU)+'</b> em alcance, tráfego, engajamento, display e YouTube sem formulário nem conversa (Google '+R(T.out.google.g)+' · Meta '+R(T.out.meta.g)+').':''}</p></div></details></section>`}catch(e){console.warn('tpBlock',e);return ''}}
+
 function vsView(){const B=base(),nd=B.nd,vy=+B.X.k.slice(0,4),vm=+B.X.k.slice(5,7),dm=new Date(Date.UTC(vy,vm,0)).getUTCDate(),fr=Math.min(1,nd/dm),dl=String(nd).padStart(2,'0')+'/'+p2(vm),falta=dm-nd,mesNm=MESES[vm-1];
   const all=[...B.C.google,...B.C.meta],TG=sum(B.C.google,c=>c.g),TM=sum(B.C.meta,c=>c.g),LG=sum(B.C.google,lv),LM=sum(B.C.meta,lv),T=TG+TM,L=LG+LM;
   const PQ=c=>B.PJ.has(c.lj),PQL=c=>B.PJL.has(c.lj),pg_=a=>sum(a.filter(PQ),c=>c.g),pl_=a=>sum(a.filter(PQ),lv),plL=a=>sum(a.filter(PQL),lv),NV=B.PJ.size,NLd=B.PJL.size,FALT=Object.keys(VS_PL).filter(k=>{try{return (!B.K)&&(!vfs()||vfs().has(k))&&!B.PJL.has(k)}catch(e){return false}}).map(ljNm),NSL=[...B.PJL].filter(k=>!B.PJ.has(k)).map(ljNm),PNT=B.PARC?'Meta de investimento = soma das planilhas de '+NV+' de '+B.NL+' lojas ('+[...B.PJ].map(ljNm).join(', ')+')'+(NSL.length?'; '+NSL.join(', ')+' preencheram só as metas de vendas e leads, sem verba':'')+(FALT.length?'; sem planilha de dezembro: '+FALT.join(', '):'')+'. A barra compara só as lojas que já têm verba na planilha.':'',PNL=B.PARC?'Meta de leads = soma das planilhas de '+NLd+' de '+B.NL+' lojas'+(NSL.length?' ('+NSL.join(', ')+' sem divisão Google e Meta, só no total)':'')+(FALT.length?'; sem planilha de dezembro: '+FALT.join(', '):'')+'. A barra compara só essas '+NLd+' lojas.':'';
@@ -14264,7 +14309,7 @@ function vsView(){const B=base(),nd=B.nd,vy=+B.X.k.slice(0,4),vm=+B.X.k.slice(5,
    <div class="vx-ft">Objetivo total de vendas das lojas no mês: ${N(B.V.o)}</div></div>`;
   let sel='';try{sel=vgSel()}catch(e){}
   return `<div class="vx">${sel}<p class="vx-per">${E(mesNm)} de ${vy} · dados até ${E(dl)} · ${B.PARC?'planilha de '+E(mesNm.toLowerCase())+' em '+B.NP+' de '+B.NL+' lojas · a meta é a soma das planilhas; as que faltam entram quando a gerente preencher':B.NP?'metas das planilhas das gerentes':'sem metas: aguardando as planilhas de '+E(mesNm.toLowerCase())+' das gerentes'}${B.K?'':' · '+B.NL+(B.NL===1?' loja':' lojas')}</p>${B.K?accH(B.K):''}
-   <div class="vx-top">${inv}${ld}</div>${B.NP&&!B.PARC?`<div class="vx-mini"><span>Taxa de conversão <b>${P(cv,1)}</b></span><span>${B.V.md?'Meta de vendas de mídia <b>'+N(B.V.md)+'</b>':'Meta de vendas <b>'+N(B.V.w)+'</b> pela internet'}</span><small>da planilha${B.K&&B.V.ap?' ('+E(B.V.ap)+')':' das gerentes'}</small></div>`:`<div class="vx-mini"><span>Taxa de conversão e meta de vendas</span><small>aguardando a planilha de ${E(mesNm.toLowerCase())} ${B.K?'da gerente':'das gerentes'}</small></div>`}${chBlock('google',B,fr)}${chBlock('meta',B,fr)}${modBlock(B,fr)}${soGo(B)?outBlock(B):''}${autBlock(B,fr)}${vgEvo(B)}</div>`}
+   <div class="vx-top">${inv}${ld}</div>${B.NP&&!B.PARC?`<div class="vx-mini"><span>Taxa de conversão <b>${P(cv,1)}</b></span><span>${B.V.md?'Meta de vendas de mídia <b>'+N(B.V.md)+'</b>':'Meta de vendas <b>'+N(B.V.w)+'</b> pela internet'}</span><small>da planilha${B.K&&B.V.ap?' ('+E(B.V.ap)+')':' das gerentes'}</small></div>`:`<div class="vx-mini"><span>Taxa de conversão e meta de vendas</span><small>aguardando a planilha de ${E(mesNm.toLowerCase())} ${B.K?'da gerente':'das gerentes'}</small></div>`}${tpBlock(B)}${chBlock('google',B,fr)}${chBlock('meta',B,fr)}${modBlock(B,fr)}${soGo(B)?outBlock(B):''}${autBlock(B,fr)}${vgEvo(B)}</div>`}
 const VSO={};document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.matches&&d.matches('details.vx-ln'))VSO[d.dataset.vsl]=d.open},true);
 window.geralPeriodAntigo=typeof geralPeriod==='function'?geralPeriod:null;
 geralPeriod=function(){try{const h=vsView();setTimeout(()=>{document.querySelectorAll('#p-geral details.vx-ln').forEach(d=>{const v=VSO[d.dataset.vsl];if(v!==undefined&&d.open!==v)d.open=v})},0);return h}catch(e){console.warn('vsView',e);return window.geralPeriodAntigo?window.geralPeriodAntigo():''}};
