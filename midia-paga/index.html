@@ -2029,6 +2029,15 @@ ul.sg-sets{list-style:none;margin:0;padding:10px;display:grid;gap:8px}
 /* Zan 01/12/2026: "Racional de cada etapa" sempre aberto, sem seta */
 .ecf-p .ecf-rd{display:grid;gap:8px;min-width:0}.ecf-p .ecf-rd>h3{margin:0}
 #p-meta:has(>.ecf-p:not([hidden]))>.cri-host,#p-meta:has(>.ecf-p:not([hidden]))>.vx-ofh,#p-google:has(>.ecf-p:not([hidden]))>.cri-host,#p-google:has(>.ecf-p:not([hidden]))>.vx-ofh{display:none!important}
+</style><style id="v-ldt-css">/* v-ldt 17/12: formulário x conversa ao lado dos leads */
+.vx-bgw{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;min-width:0}
+.vx-ldt{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--muted);min-width:0}
+.vx-ldt span,.vx-sph .vx-ldt span{overflow-wrap:anywhere;text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted);font-size:inherit}.vx-ldt b{color:var(--fg);font-weight:700}
+.vx-ldt.sm{font-size:12px;gap:1px}
+.vx-bgw.sm{gap:4px 12px}
+.vx-sph .vx-ldt b{font-size:12px;font-weight:700;color:var(--fg)}
+.vx-ldt i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:0}
+.vx-ldt i.f{background:var(--gold)}.vx-ldt i.w{background:#3a8f6b}
 </style><style id="v-tpc-css">/* v-tpc 17/12: seção formulário x conversa no WhatsApp (Visão geral) */
 .vx-tp .vx-lns>summary.vx-lnsh{padding:0;align-items:flex-start;gap:10px}
 .vx-tp .vx-lns>summary .vx-chev{flex:none;margin-top:6px}
@@ -14122,14 +14131,14 @@ function idl(real,meta,fr){const i=meta*fr,dv=i>0?real/i-1:0,ab=Math.abs(dv);ret
 /* Zan 26/11: barra com escala: 100% no fim = meta; dourado = % alcançado (acima da barra); traço = % ideal até hoje (abaixo) */
 const barX=(f,fr,sm,al)=>{f=+f||0;const cl=x=>Math.max(3,Math.min(97,x*100)).toFixed(1)+'%';return `<div class="vx-bw${sm?' sm':''}"><div class="vx-bt"><div class="vx-bl up"><b style="left:${cl(Math.min(f,1))}">${P(f)}</b></div><span class="vx-bar${sm?' sm':''}" role="img" aria-label="${E(al||'')}"><i style="width:${W(f)}"></i><em style="left:${W(fr)}"></em></span><div class="vx-bl dn"><s style="left:${cl(fr)}">ideal ${P(fr)}</s></div></div><span class="vx-b100">100%</span></div>`};
 function bigCard(o){const fr=o.fr,RM_=o.rm!=null?o.rm:o.real,I=idl(RM_,o.meta,fr),cls=o.costUp?(I.dv>0.1?'bad':'ok'):(I.dv< -0.1?'bad':'ok');
-  return `<div class="vx-card"><div class="vx-lb">${E(o.lb)}</div><div class="vx-big">${E(o.fmtBig(o.real))}</div>
+  return `<div class="vx-card"><div class="vx-lb">${E(o.lb)}</div><div class="vx-bgw"><div class="vx-big">${E(o.fmtBig(o.real))}</div>${/*VS-LDT*/o.ldt?o.ldt(o.ldc):''}</div>
    <div class="vx-st ${o.meta?cls:''}">${o.meta?E(I.t):'Sem meta na planilha'}</div>
    ${o.meta?`<div class="vx-mh"><span>${E(o.mlb)}</span><b>${E(o.fmt(o.meta))}</b></div>
    ${barX(RM_/o.meta,fr,0,o.lb+': '+o.fmt(RM_)+' de '+o.fmt(o.meta))}
    <div class="vx-lg"><span><i class="g"></i>${E(o.rm!=null?o.rlb+' '+o.rmlb:o.rlb)} ${E(o.fmt(RM_))} · ${P(RM_/o.meta)}</span><span><i class="c"></i>Ideal até ${E(o.dl)} ${E(o.fmt(I.i))}</span></div>`:`<div class="vx-mh"><span>${E(o.mlb)}</span><b>Aguardando a planilha da gerente</b></div>
    ${barX(0,o.fr,0,o.lb+': aguardando a planilha')}
    <div class="vx-lg"><span><i class="g"></i>${E(o.rlb)} ${E(o.fmt(o.real))} até ${E(o.dl)}</span></div>`}
-   <div class="vx-sp">${o.sp.map(s=>{const f=s.meta?(s.rm!=null?s.rm:s.real)/s.meta:0;return `<div class="vx-spi"><div class="vx-sph"><span>${E(s.n)}</span><b>${E(o.fmt(s.real))}</b><small>${s.meta?'de '+E(o.fmt(s.meta)):'sem meta'}</small></div>${barX(s.meta?f:0,fr,1,s.n)}<small class="vx-spf">${s.meta?(s.rm!=null?E(o.rmlb)+' '+E(o.fmt(s.rm))+' · ':'')+P(f)+' da meta · '+E(idl(s.rm!=null?s.rm:s.real,s.meta,fr).t):'Sem meta na planilha'}</small>${/*VS-IDV*/o.idv&&s.meta?(()=>{const rr=s.rm!=null?s.rm:s.real,ii=Math.round(s.meta*fr),df=ii-Math.round(rr);const uu=/*VS-IDL*/n=>o.idu?(' '+(n===1?o.idu[0]:o.idu[1])):'';return `<small class="vx-spf vx-idv">Ideal até ${E(o.dl)} <b class="w">${E(o.fmt(ii))}${uu(ii)}</b></small><small class="vx-spf vx-idv">${df>0?(df===1&&o.idu?'Falta':'Faltam')+' <b class="w">'+E(o.fmt(df))+uu(df)+'</b> para o ideal':df<0?'<b class="w">'+E(o.fmt(-df))+uu(-df)+'</b> acima do ideal':(o.idu?'No número ideal':'No valor ideal')}</small>`})():''}</div>`}).join('')}</div>
+   <div class="vx-sp">${o.sp.map(s=>{const f=s.meta?(s.rm!=null?s.rm:s.real)/s.meta:0;return `<div class="vx-spi"><div class="vx-sph"><span>${E(s.n)}</span>${o.ldt&&s.ldc?'<div class="vx-bgw sm"><b>'+E(o.fmt(s.real))+'</b>'+o.ldt(s.ldc,1)+'</div>':'<b>'+E(o.fmt(s.real))+'</b>'}<small>${s.meta?'de '+E(o.fmt(s.meta)):'sem meta'}</small></div>${barX(s.meta?f:0,fr,1,s.n)}<small class="vx-spf">${s.meta?(s.rm!=null?E(o.rmlb)+' '+E(o.fmt(s.rm))+' · ':'')+P(f)+' da meta · '+E(idl(s.rm!=null?s.rm:s.real,s.meta,fr).t):'Sem meta na planilha'}</small>${/*VS-IDV*/o.idv&&s.meta?(()=>{const rr=s.rm!=null?s.rm:s.real,ii=Math.round(s.meta*fr),df=ii-Math.round(rr);const uu=/*VS-IDL*/n=>o.idu?(' '+(n===1?o.idu[0]:o.idu[1])):'';return `<small class="vx-spf vx-idv">Ideal até ${E(o.dl)} <b class="w">${E(o.fmt(ii))}${uu(ii)}</b></small><small class="vx-spf vx-idv">${df>0?(df===1&&o.idu?'Falta':'Faltam')+' <b class="w">'+E(o.fmt(df))+uu(df)+'</b> para o ideal':df<0?'<b class="w">'+E(o.fmt(-df))+uu(-df)+'</b> acima do ideal':(o.idu?'No número ideal':'No valor ideal')}</small>`})():''}</div>`}).join('')}</div>
    ${o.pn?`<div class="vx-ft vx-pn">${E(o.pn)}</div>`:''}<div class="vx-ft">${E(o.ft)}</div></div>`}
 function pace(real,proj,fr,lb){if(!proj)return '';const I=idl(real,proj,fr);return `<em class="vx-pc ${Math.abs(I.dv)<=0.1?'ok':'bad'}">${lb?E(lb)+' ':''}${E(I.t)}</em>`}
 /* Zan 30/11: só DVN, DVU e VD têm leads; nas outras linhas é contato fora da meta, sem aviso de 'Leads x% do ideal' */
@@ -14307,8 +14316,9 @@ function vsView(){const B=base(),nd=B.nd,vy=+B.X.k.slice(0,4),vm=+B.X.k.slice(5,
   const inv=bigCard({idv:1,lb:'Investimento total',real:T+AG+AM,meta:B.MI.g+B.MI.m+PG+PM,fr,dl,fmtBig:RM,fmt:R,mlb:'Meta do mês (total)',rlb:'Investido',ft:'Geração de leads + outros departamentos'+(ANM.length?' + '+ANM.join(', ')+' ('+R(AG+AM)+')':'')+' · '+ft,
     sp:[{n:'Google',real:TG+AG,meta:B.MI.g+PG,rm:B.PARC?pg_(B.C.google)+pg_(B.A.google):null},{n:'Meta',real:TM+AM,meta:B.MI.m+PM,rm:B.PARC?pg_(B.C.meta)+pg_(B.A.meta):null}],
     rm:B.PARC?pg_(B.C.google)+pg_(B.C.meta)+pg_(B.A.google)+pg_(B.A.meta):null,rmlb:'nas '+NV+' lojas com verba na planilha',pn:PNT});
-  const ld=bigCard({idv:1,idu:['lead','leads'],lb:'Meta de leads de venda do mês',real:L,meta:B.MI.ld,fr,dl,fmtBig:N,fmt:N,mlb:'Meta do mês (total)',rlb:'Alcançado',ft:'Só campanhas de venda (DVN, DVU e VD) · '+ft,
-    sp:[{n:'Google',real:LG,meta:B.MI.lg,rm:B.PARC?pl_(B.C.google):null},{n:'Meta',real:LM,meta:B.MI.ld-B.MI.lg-B.MI.ln,rm:B.PARC?pl_(B.C.meta):null}],
+  const LDC=a=>({f:sum(a.filter(c=>VEND.has(c.ln)),c=>+c.f||0),c:sum(a.filter(c=>VEND.has(c.ln)),c=>+c.c||0)}),LCG=LDC(B.C.google),LCM=LDC(B.C.meta),LDT=(x,sm)=>`<div class="vx-ldt${sm?' sm':''}"><span><i class="f"></i>Formulário <b>${N(x.f)}</b></span><span><i class="w"></i>Conversa no WhatsApp <b>${N(Math.round(x.f+x.c)-Math.round(x.f))}</b></span></div>`;
+  const ld=bigCard({ldt:LDT,ldc:{f:LCG.f+LCM.f,c:LCG.c+LCM.c},idv:1,idu:['lead','leads'],lb:'Meta de leads de venda do mês',real:L,meta:B.MI.ld,fr,dl,fmtBig:N,fmt:N,mlb:'Meta do mês (total)',rlb:'Alcançado',ft:'Só campanhas de venda (DVN, DVU e VD) · '+ft,
+    sp:[{ldc:LCG,n:'Google',real:LG,meta:B.MI.lg,rm:B.PARC?pl_(B.C.google):null},{ldc:LCM,n:'Meta',real:LM,meta:B.MI.ld-B.MI.lg-B.MI.ln,rm:B.PARC?pl_(B.C.meta):null}],
     rm:B.PARC?plL(B.C.google)+plL(B.C.meta):null,rmlb:'nas '+NLd+' lojas com planilha',pn:PNL});
   const cv=B.V.cv;
   const tx=`<div class="vx-card"><div class="vx-lb">Taxa de conversão</div><div class="vx-big">${VS_ALC!=null&&L?P(VS_ALC/L,1):P(cv,1)}</div>
