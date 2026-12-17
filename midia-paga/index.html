@@ -221,6 +221,18 @@ html.rv-pdf .rv-l li.cp b{white-space:normal;font-size:17px;color:var(--fg)}
 html.rv-pdf .rv-l li.cp span{font-weight:600;color:#fff}
 #p-redis .ec-k{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
 #p-redis .ec-k small.rv-df{color:var(--gold,#d4af37);font-weight:700;font-size:15px}
+/* v-rv-ret (Zan 17/12/2026: "Na aba de redistribuição deixe retrátil cada loja"): cada loja abre e fecha no nome */
+details.rv-c{display:block}
+details.rv-c>summary{list-style:none;cursor:pointer;display:block}
+details.rv-c>summary::-webkit-details-marker{display:none}
+details.rv-c>summary::marker{content:""}
+details.rv-c>summary:focus{outline:none}
+details.rv-c>summary:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:8px}
+details.rv-c>summary>header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+details.rv-c>summary h3{position:relative;padding-left:28px}
+details.rv-c>summary h3 .rv-cv{position:absolute;left:0;top:3px;width:18px;height:18px}
+@media (hover:hover){details.rv-c>summary:hover h3{color:var(--gold)}}
+.rv-cb{display:grid;gap:16px;min-width:0;margin-top:16px}
 /* v-redis fim */
 
 .rv-dl{margin:0 0 18px;padding:14px 16px;border:1px solid var(--gold,#d4af37);border-radius:12px;background:var(--card,#111114);display:grid;gap:8px}
@@ -14608,18 +14620,26 @@ function card(k){const o=D.lojas[k];if(o.pl)return cardPl(k);
  <div class="rv-b"><h4>Como distribuir no Google</h4><ul class="rv-l">${d}</ul></div>
  ${c?`<div class="rv-b"><h4>Campanhas para ajustar, valor por dia</h4><ul class="rv-l">${c}</ul></div>`:''}</article>`}
 const box=(t,L)=>`<div class="rv-b rv-s"><h4>${e(t)}</h4><ul class="rv-l">${L.map(x=>`<li><b>${e(x)}</b></li>`).join('')}</ul></div>`;
+/* v-rv-ret (Zan 17/12/2026: "Na aba de redistribuição deixe retrátil cada loja"): cada loja abre e fecha clicando no nome.
+   Fechada por padrão quando aparecem várias lojas; aberta quando o filtro (ou o link da loja) mostra uma loja só.
+   O que a pessoa abre ou fecha fica guardado enquanto a página está aberta. O Exportar PDF da aba não muda: sai com todas as lojas do filtro. */
+const RVO=window.__rvO||(window.__rvO={});
+const RVCH='<svg class="chev rv-cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+const rvD=(k,h,solo)=>{const s=(solo?'1:':'n:')+k,op=(s in RVO)?RVO[s]:!!solo;
+ return h.replace('<article class="rv-c"><header><h3>','<details class="rv-c" data-rv-k="'+e(s)+'"'+(op?' open':'')+'><summary><header><h3>'+RVCH).replace('</header>','</header></summary><div class="rv-cb">').replace(/<\/article>\s*$/,'</div></details>')};
+P.addEventListener('click',ev=>{const sm=ev.target.closest('details.rv-c>summary');if(!sm||!P.contains(sm))return;const d=sm.parentElement,s=d.getAttribute('data-rv-k');if(s)RVO[s]=!d.open});
 function render(){
  let w=P.querySelector(':scope>.rv-w');if(!w){w=document.createElement('div');w.className='rv-w pane';P.appendChild(w)}
  const ks=[];D.pracas.forEach(p=>p[1].forEach(k=>{if(ok(k))ks.push(k)}));const S=f=>ks.reduce((a,k)=>a+(D.lojas[k][f]||0),0);const par=ks.filter(k=>D.lojas[k].par);
  if(ks.length===1&&D.lojas[ks[0]].pl){const o=D.lojas[ks[0]],p=o.pl,g=p.g,m=p.m;
   w.innerHTML=`<div class="rv-top"><p>${e(p.topo)}</p><button type="button" class="rv-x" data-rv-x data-html2canvas-ignore="true">Exportar PDF</button></div>`
   +`<div class="ec-k">${p.top?`<div><span>Investimento total do mês</span><b>${fm(p.top.tot)}</b><small>Orçamento Google Ads: ${fm(p.top.g)}</small><small>Orçamento Meta Ads: ${fm(p.top.m)}</small><small>Investimento de ações especiais: ${fm(p.top.ae)}</small><small>Limite máximo de investimento autorizado: ${fm(p.top.lim)}</small></div>`:''}<div><span>Google: investimento restante</span><b>${fm(g.rest)}</b><small>Planejado ${fm(g.inv)}, gasto ${fm(g.gasto)} até ${e(g.ate)}</small></div><div><span>Google: por dia de ${e(g.p1)}</span><b>${fm(g.d1)}</b><small>De ${e(g.p2)}: ${fm(g.d2)} por dia</small></div><div><span>Meta: por dia de ${e(m.per)}</span><b>${fm(m.d)}</b>${m.bl.map(x=>`<small>${e(x[0])}: ${fm(x[1])}</small>`).join('')}</div><div><span>Contas Google paradas</span><b>${par.length} de 1</b><small>${par.length?'Parada de 03 a 13/12/2026, voltou em 14/12':'Conta rodando'}</small></div></div>`
-  +D.pracas.filter(pp=>pp[1].includes(ks[0])).map(pp=>`<h2 class="rv-h">${e(pp[0])}</h2>`).join('')+cardPl(ks[0])
+  +D.pracas.filter(pp=>pp[1].includes(ks[0])).map(pp=>`<h2 class="rv-h">${e(pp[0])}</h2>`).join('')+rvD(ks[0],cardPl(ks[0]),1)
   +`<div class="rv-2">`+box('Como foi feito',p.como)+`</div>`;return}
  let h=`<div class="rv-top"><p>Plano de ${e(D.plano)} para gastar toda a verba prevista até ${e(D.fim)}. A intenção de compra cai a partir do dia 23, então, por indicação da agência, 80% do que falta investir vai de ${e(D.ini)} a ${e(D.corte)} (${D.d1} dias, contando hoje) e 20% de 24 a ${e(D.fim)} (${D.d2} dias). As contas Google que ficaram paradas de 03 a 13/12 voltaram a rodar em ${e(D.volta)}. Use o filtro para escolher a gerente ou a loja antes de exportar.</p><button type="button" class="rv-x" data-rv-x data-html2canvas-ignore="true">Exportar PDF</button></div>`;
  if(!ks.length){w.innerHTML=h+'<p class="rv-n">Nenhuma loja com indicação para este filtro.</p>';return}
  h+=`<div class="ec-k"><div><span>Google: falta investir</span><b>${br(S('sG'))}</b><small>Planejado ${br(S('vG'))}, investido ${br(S('gi'))} até ${e(D.ate)}</small></div><div><span>Google: por dia até ${e(D.corte)}</span><b>${br(S('dG1'))}</b><small>De 24 a ${e(D.fim)}: ${br(S('dG2'))} por dia</small><small>Atual ${br(S('gA'))} por dia</small><small class="rv-df">${dfx(S('gA'),S('dG1'))} até ${e(D.corte)}</small></div><div><span>Meta: falta investir</span><b>${br(S('sM'))}</b><small>Planejado ${br(S('vM'))}, investido ${br(S('mi'))} até ${e(D.ate)}</small></div><div><span>Meta: por dia até ${e(D.corte)}</span><b>${br(S('dM1'))}</b><small>De 24 a ${e(D.fim)}: ${br(S('dM2'))} por dia</small><small>Atual ${br(S('mA'))} por dia</small><small class="rv-df">${dfx(S('mA'),S('dM1'))} até ${e(D.corte)}</small></div><div><span>Contas Google paradas</span><b>${par.length} de ${ks.length}</b><small>${par.length?'Paradas de 03 a 13/12/2026, voltaram em 14/12':'Nenhuma no filtro'}</small></div></div>`;
- D.pracas.forEach(p=>{const L=p[1].filter(ok);if(L.length)h+=`<h2 class="rv-h">${e(p[0])}</h2>`+L.map(card).join('')});
+ D.pracas.forEach(p=>{const L=p[1].filter(ok);if(L.length)h+=`<h2 class="rv-h">${e(p[0])}</h2>`+L.map(k=>rvD(k,card(k),ks.length===1)).join('')});
  h+=`<h2 class="rv-h">Como aplicar</h2><div class="rv-2">`+box('Ordem',['Subir a Pesquisa nas campanhas que perdem leilão por orçamento','Display e demais ficam como estão, salvo onde o plano indica','O que não couber no Google vai para a Meta da mesma loja','Nunca mover verba de uma loja para outra'])+box('Antes de aplicar',['Quem aplica é a agência','Mudança na divisão por linha da planilha só com o aval da gerente da loja','Os valores "para" são gasto por dia estimado: ajustar e acompanhar o gasto real','Trocar os valores no dia 24/12: de 24 a 31/12 vale o segundo valor','A maior sobra de procura está em Intenção, Guerrilha e Institucional'])+`</div>`;
  h+=`<div class="rv-2">`+box('Meta como válvula',['A Meta recebe só o que não cabe no Google da mesma loja',SOB,'Se alguma conta parar de novo, o plano da loja é recalculado','Subir a Meta no máximo 50% por vez e acompanhar o resultado','A divisão 60% Google e 40% Meta segue como referência'])+box('Como o cálculo foi feito',['Planejado: planilha de cada gerente, relida em '+D.lido,'Investido: gasto total da conta até '+D.ate,'Google e Meta: gasto real até 14/12','Divisão do que falta investir: 80% de 15 a 23/12 e 20% de 24 a 31/12, indicação da agência','Folga da Pesquisa: parcela de impressões perdida por orçamento em cada campanha','Contas que ficaram paradas: o valor "de" é o ritmo de novembro; as demais, o de 01 a 14/12'])+`</div>`;
  w.innerHTML=h}
@@ -14719,8 +14739,8 @@ render();
 function hook(){if(window.__rvPre)return;const old=window.PDFX_PRE;window.__rvPre=1;
  window.PDFX_PRE=function(){let p=null;try{if(typeof old==='function')p=old.apply(this,arguments)}catch(x){}
   let on=false;try{on=curTab==='redis'}catch(x){on=!P.hidden}
-  if(!on)return p;const H=document.documentElement;H.classList.add('rv-pdf');
-  return function(){H.classList.remove('rv-pdf');try{if(typeof p==='function')p()}catch(x){}}}}
+  if(!on)return p;const H=document.documentElement;H.classList.add('rv-pdf');const FC=[...P.querySelectorAll('details.rv-c:not([open])')];FC.forEach(d=>{d.open=true});
+  return function(){H.classList.remove('rv-pdf');FC.forEach(d=>{if(d.isConnected)d.open=false});try{if(typeof p==='function')p()}catch(x){}}}}
 setTimeout(hook,0);window.addEventListener('load',hook);
 try{const rf=renderFoot;renderFoot=function(){if(curTab==='redis'){const kk=keys(),pq=kk.length===1&&D.lojas[kk[0]].pl;if(pq){document.getElementById('foot').innerHTML='<p>'+e(pq.rodape)+'</p>';return}document.getElementById('foot').innerHTML='<p>Fonte: planilhas das gerentes (dezembro de 2026, relidas em 17/12/2026; nas lojas com 80/20 na planilha, valores da própria planilha), Google Ads e Meta Ads (investido até 14/12/2026; plano refeito em 15/12/2026: 80% do que falta de 15 a 23/12 e 20% de 24 a 31/12). Só leitura; nada foi alterado nas contas.</p>';return}return rf.apply(this,arguments)};if(curTab==='redis')renderFoot()}catch(x){}
 })();
