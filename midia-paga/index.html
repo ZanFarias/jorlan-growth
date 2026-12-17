@@ -2198,6 +2198,8 @@ function alcMacc(){try{const seen={};MACC.forEach(r=>{const n=seen[r[0]]||0;seen
 function alcKmmm(KMMM){try{Object.entries(KMMM).forEach(([lab,arr])=>{const o=(ALCX.mm||{})[lab+'#0'];if(!o)return;arr.forEach((x,k)=>{const v=o[12+k];if(!v||!x)return;const im=x[1];
  x[0]=Math.max(0,Math.round((x[0]-v[0])*100)/100);x[1]=Math.max(0,x[1]-v[1]);x[2]=im?Math.round(x[2]*x[1]/im):x[2];x[3]=Math.max(0,x[3]-v[2])})})}catch(e){console.warn('alcKmmm',e)}}
 </script>
+<script id="v-pe-full">/* v-pe-full 17/12/2026: guarda o CNS inteiro (com campanhas de alcance, Display e YouTube, com nome e linha) para o Planejado x executado */
+try{const _a0=alcCns;alcCns=function(){try{window.CNS_FULL=JSON.parse(JSON.stringify(CNS))}catch(e){}return _a0.apply(this,arguments)}}catch(e){console.warn("pe-full",e)}</script>
 <script>
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const brl=(v,d=0)=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -13290,7 +13292,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 .pe-lc{font:inherit;text-align:left;cursor:pointer;background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:7px;color:#fff;min-width:0}
 .pe-lc:hover{border-color:#d9c382}.pe-ln{font-size:13.5px;font-weight:700}
 .pe-sc{font-size:12px;font-weight:700}.pe-sc.ok{color:#5fd38d}.pe-sc.mid{color:#ffb454}.pe-sc.bad{color:#ff6b6b}
-.pe-dots{display:flex;gap:5px}.pe-dots i{width:10px;height:10px;border-radius:50%;display:block}.pe-dots i.ok{background:#3ddc84}.pe-dots i.bad{background:#ff5a5a}
+.pe-dots{display:flex;gap:5px}.pe-dots i{width:10px;height:10px;border-radius:50%;display:block}.pe-dots i.ok{background:#3ddc84}.pe-dots i.bad{background:#ff5a5a}.pe-dots i.na{background:#8a8a8a}.pe-c.na{border-color:var(--line)}.pe-c.na .pe-s{color:#a9a9a9;border:1px solid var(--line)}
 .pe-fl{font-size:11.5px;color:rgba(255,255,255,.68);line-height:1.4}
 .pe-bk{font:inherit;font-size:12.5px;font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid #d9c382;background:rgba(217,195,130,.08);color:#d9c382;cursor:pointer;margin:0 0 12px;display:inline-flex}.pe-bk:hover{background:rgba(217,195,130,.16)}.pe-bk2{margin:12px 0 0}
 .pe-ul li.pe-hd span,.pe-ul li.pe-hd b{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.68)}
@@ -13309,10 +13311,17 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
    Plano = planilha do mês da gerente gravada em plano_linhas (verba, pg, pc = campanhas planejadas, pfOk). Executado = CNS (todas as campanhas com gasto em novembro, até o último dia fechado).
    Gerado por /mnt/project-files/jorlan/plano-gerente/patch_pe.py */
 const PE_LN={DVN:'DVN · Novos',INST:'Institucional',DVU:'DVU · Seminovos',DVS:'DVS · Serviços',VD:'VD · Venda Direta',ALC:'Marca e alcance',CONS:'Consórcio',ECOM:'E-commerce'};
-const peN=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-const PE_GEN=new Set('dvn dvu dvs vd search display pmax youtube novos novo venda vendas direta diretas mes lp site institucional servicos seminovos intencao guerrilha whatsapp cadastro de do da e o a jorlan acoes especiais especial rede redes sociais videos video black'.split(' '));
+const peN=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').replace(/([a-z])\1+/g,'$1').trim();
+const PE_GEN=new Set('dvn dvu dvs vd search display pmax youtube novos novo venda vendas direta diretas mes lp site institucional servicos seminovos intencao guerrilha whatsapp cadastro de do da e o a jorlan acoes especiais especial rede redes sociais videos video black plano midia'.split(' '));
 function peStores(){return (typeof CN_LJ!=='undefined'?CN_LJ:[]).map(l=>l[0])}
 function peAct(k){const JK=n=>{try{return JF4.key(n)}catch(e){return ''}};const nd=(CNS&&CNS.nd)||0,R=[];
+ const F=window.CNS_FULL;if(F&&F.meta&&F.google){let hm=false;[['m',F.meta],['g',F.google]].forEach(([ch,src])=>Object.keys(src||{}).forEach(lb=>{if(JK(lb)!==k)return;(src[lb]||[]).forEach(r=>{const d=ch==='g'?r[3]:r[2];if(!Array.isArray(d))return;
+  const g=d.reduce((a,b)=>a+(+b||0),0),g3=d.slice(-3).reduce((a,b)=>a+(+b||0),0),g7=d.slice(-7).reduce((a,b)=>a+(+b||0),0);if(g<=0)return;
+  let ln=r[1]||'DVN';try{if(ch==='m'&&isAlc(r[0],'M',r[1],''))ln='ALC'}catch(e){}if(ch==='m'&&g>0)hm=true;R.push({ch,n:r[0],nn:peN(r[0]),ln,t:ch==='g'?r[2]:'',g,g3,g7,alc:ln==='ALC'?1:0,ia:(()=>{try{return isAlc(r[0],ch==='g'?'G':'M',r[1],ch==='g'?r[2]:'')}catch(e){return false}})()})})}));
+ /* o que o ALCX descontou e não aparece em campanha com nome entra numa linha de alcance, para o total ficar igual ao da Visão geral */
+ try{const I=typeof DLAST!=='undefined'?DLAST:0,i0=I-nd+1;[['m','meta'],['g','google']].forEach(([ch,c])=>{let g=0,g3=0,g7=0;Object.keys((ALCX||{})[c]||{}).forEach(lb=>{if(JK(lb)!==k)return;const D=ALCX[c][lb];for(let i=i0;i<=I;i++){const v=D[i]?(+D[i][0]||0):0;g+=v;if(i>I-3)g3+=v;if(i>I-7)g7+=v}});
+  R.filter(a=>a.ch===ch&&a.ia).forEach(a=>{g-=a.g;g3-=a.g3;g7-=a.g7});if(g>1)R.push({ch,n:'Alcance sem nome de campanha',nn:'alcance',ln:'ALC',t:'',g,g3:Math.max(g3,0),g7:Math.max(g7,0),alc:1,rs:1})})}catch(e){}
+ return {R,nd,full:1,hm}}
  [['m',CNS.meta],['g',CNS.google]].forEach(([ch,src])=>Object.keys(src||{}).forEach(lb=>{if(JK(lb)!==k)return;(src[lb]||[]).forEach(r=>{const d=ch==='g'?r[3]:r[2];if(!Array.isArray(d))return;
   const g=d.reduce((a,b)=>a+(+b||0),0),g3=d.slice(-3).reduce((a,b)=>a+(+b||0),0),g7=d.slice(-7).reduce((a,b)=>a+(+b||0),0);if(g<=0)return;
   R.push({ch,n:r[0],nn:peN(r[0]),ln:r[1]||'DVN',t:ch==='g'?r[2]:'',g,g3,g7})})}));
@@ -13320,20 +13329,24 @@ function peAct(k){const JK=n=>{try{return JF4.key(n)}catch(e){return ''}};const 
  try{const I=typeof DLAST!=='undefined'?DLAST:0,i0=I-nd+1;[['m','meta'],['g','google']].forEach(([ch,c])=>{let g=0,g3=0,g7=0;Object.keys((ALCX||{})[c]||{}).forEach(lb=>{if(JK(lb)!==k)return;const D=ALCX[c][lb];for(let i=i0;i<=I;i++){const v=D[i]?(+D[i][0]||0):0;g+=v;if(i>I-3)g3+=v;if(i>I-7)g7+=v}});
   if(g>0)R.push({ch,n:'Alcance, engajamento e redes sociais',nn:'alcance',ln:'ALC',t:'',g,g3,g7,alc:1})})}catch(e){}
  return {R,nd}}
-function peHit(t,nn){const w=nn.split(' '),need=[t[0]].concat(t.slice(1,2).filter(x=>/\d/.test(x)));return need.every(q=>w.some(x=>x===q||x.startsWith(q)))}
+function peHit(t,nn){const w=nn.split(' '),has=q=>w.some(x=>x===q||x.startsWith(q)),need=[t[0]].concat(t.slice(1,2).filter(x=>/\d/.test(x)));if(need.every(has))return true; /* nome escrito diferente (Haval Hev 2 x Haval H6 HEV 2): 1º nome igual e 2/3 das palavras */ return t.length>=3&&has(t[0])&&t.filter(has).length/t.length>=2/3}
 function peTok(p){return peN(p).split(' ').filter(w=>w&&!PE_GEN.has(w)&&!/^\d+$/.test(w)&&w.length>1)}
-function peMatch(p,a){if(p[0]!==a.ch)return false;if(a.alc||p[1]==='ALC')return !!a.alc&&p[1]==='ALC';if(p[3]&&peN(p[3])===a.nn)return true;
+function peMatch(p,a){if(p[0]!==a.ch)return false;if(p[3]&&peN(p[3])===a.nn)return true;if(a.alc||p[1]==='ALC')return !!a.alc&&p[1]==='ALC';
  const alt=String(p[5]||'').split('/').map(peTok).filter(t=>t.length);
  if(alt.length)return alt.some(t=>peHit(t,a.nn));
  if(p[1]!==a.ln)return false;const tp=peN(p[4]);
- if(a.ch==='g'){const T={search:'S',display:'D',pmax:'P',youtube:'V'};const want=Object.keys(T).find(x=>tp.includes(x));return !want||!a.t||T[want]===a.t||(want==='youtube'&&a.t==='G')}
+ if(a.ch==='g'){const T={search:'S',display:'D',pmax:'P',youtube:'V'};const want=Object.keys(T).find(x=>tp.includes(x));return !want||!a.t||T[want]===a.t||(want==='youtube'&&a.t==='G')||a.nn.split(' ').includes(want)}
  if(tp.includes('cadastro'))return /cadastro|lead|formul/.test(a.nn);if(tp.includes('whats'))return /whats|conversa|mensag/.test(a.nn);return true}
+function peLoose(p,a){if(p[0]!==a.ch||p[1]!==a.ln)return false;const t=peTok(p[5]||'');if(!t.length||!a.nn.split(' ').some(x=>x===t[0]||x.startsWith(t[0])))return false;const tp=peN(p[4]);
+ if(a.ch==='g'){const T={search:'S',display:'D',pmax:'P',youtube:'V'};const want=Object.keys(T).find(x=>tp.includes(x));return !want||!a.t||T[want]===a.t||(want==='youtube'&&a.t==='G')||a.nn.split(' ').includes(want)}return true}
 const PE_MN=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 function peMes(){try{const t=dDate(DLAST),y=t.getUTCFullYear(),m=t.getUTCMonth();return {k:y+'-'+String(m+1).padStart(2,'0'),m:m+1,n:PE_MN[m],dm:new Date(Date.UTC(y,m+1,0)).getUTCDate()}}catch(e){return {k:'2026-12',m:12,n:'dezembro',dm:31}}}
 function peLida(P){const f=String((P&&P.fonte)||''),d=f.match(/lida(?: em)? (\d{2}\/\d{2}\/\d{4})/),s=f.match(/situação: ([^,]+)/);return {d:d?d[1]:'',s:s?s[1].trim():''}}
 function peCheck(k){let P={};try{P=(PLDB||{})[k]||{}}catch(e){}const MS=peMes();if(!(+P.verba>0)||(P.mes||'2026-11')!==MS.k)return {np:1,P,MS};
- const {R,nd}=peAct(k),fr=nd/MS.dm,pc=Array.isArray(P.pc)?P.pc:[],C=[];
- const tot=R.reduce((a,x)=>a+x.g,0),gG=R.filter(x=>x.ch==='g').reduce((a,x)=>a+x.g,0),id=+P.verba*fr,pg=+P.pg||0;
+ const AA=peAct(k),{R,nd}=AA,fr=nd/MS.dm,pc0=Array.isArray(P.pc)?P.pc:[],C=[],nm=AA.full&&!AA.hm,pc=nm?pc0.filter(p=>p[0]!=='m'):pc0;
+ /* campanha com o nome escrito na planilha conta na linha da planilha */
+ R.forEach(a=>{const p=pc0.find(p=>p[0]===a.ch&&p[3]&&peN(p[3])===a.nn);if(p&&p[1]){a.ln=p[1];a.alc=p[1]==='ALC'?1:0}});
+ const tot=R.reduce((a,x)=>a+x.g,0),gG=R.filter(x=>x.ch==='g').reduce((a,x)=>a+x.g,0),pg=+P.pg||0,id=(nm?+P.verba*pg/100:+P.verba)*fr;
  const dv=tot&&id?(tot/id-1)*100:null;
  C.push({k:'verba',t:'Verba até agora',ok:dv!==null&&Math.abs(Math.round(dv))<=10,p:brlk(id)+' ideal',e:brlk(tot)+' investido',d:dv===null?'sem investimento':(Math.abs(Math.round(dv))+'% '+(dv>=0?'acima':'abaixo')),q:'Plano: verba do mês da planilha ('+brlk(+P.verba)+') ÷ '+MS.dm+' × '+nd+' dias fechados. Executado: tudo que as contas investiram em '+MS.n+', inclusive alcance. Verde dentro de 10% para mais ou para menos.'});
  const eg=tot?gG/tot*100:0;C.push({k:'div',t:'Divisão Google e Meta',ok:tot>0&&Math.abs(Math.round(eg)-Math.round(pg))<=2,p:int(Math.round(pg))+'% Google · '+int(Math.round(100-pg))+'% Meta',e:int(Math.round(eg))+'% Google · '+int(Math.round(100-eg))+'% Meta',d:tot?(Math.round(eg)-Math.round(pg)?Math.abs(Math.round(eg)-Math.round(pg))+' pontos '+(eg>=pg?'a mais':'a menos')+' no Google':'igual ao plano'):'sem investimento',q:'Plano: divisão da verba na planilha da gerente. Executado: divisão do que foi investido em '+MS.n+'. Verde até 2 pontos percentuais de diferença. Acima de 2 pontos, vermelho.'});
@@ -13351,14 +13364,15 @@ function peCheck(k){let P={};try{P=(PLDB||{})[k]||{}}catch(e){}const MS=peMes();
  const pp=pcad+pwa?pcad/(pcad+pwa)*100:null,ep=ecad+ewa?ecad/(ecad+ewa)*100:null;
  C.push({k:'cc',t:'Cadastro e conversa no Meta',ok:pp!==null&&ep!==null&&Math.abs(Math.round(pp)-Math.round(ep))<=2,p:pp===null?'sem divisão no plano':int(Math.round(pp))+'% cadastro · '+int(Math.round(100-pp))+'% conversa',e:ep===null?'sem campanha de cadastro ou conversa':int(Math.round(ep))+'% cadastro · '+int(Math.round(100-ep))+'% conversa',d:pp!==null&&ep!==null?Math.abs(Math.round(ep)-Math.round(pp))+' pontos de diferença':'',q:'Parte da verba do Meta em cadastro (formulário) e em conversa (WhatsApp): planilha da gerente contra o investido em '+MS.n+'. Regra do grupo: 70% cadastro e 30% conversa. Verde até 2 pontos percentuais de diferença. Acima de 2 pontos, vermelho.'});
  /* campanhas fora do plano e plano sem campanha */
- const fora=R.filter(a=>a.g7>0&&!pc.some(p=>peMatch(p,a))).sort((a,b)=>b.g-a.g);
+ const fora=R.filter(a=>a.g7>0&&!a.rs&&!pc.some(p=>peMatch(p,a)||peLoose(p,a))).sort((a,b)=>b.g-a.g);
  C.push({k:'fora',t:'Campanhas fora do plano',ok:!fora.length,p:int(pc.filter(p=>+p[6]>0).length)+' linhas planejadas',e:fora.length?int(fora.length)+' campanhas fora':'nenhuma fora',d:fora.length?brlk(fora.reduce((s,a)=>s+a.g,0))+' investidos fora do plano':'',fo:fora,q:'Campanhas que investiram nos últimos 7 dias fechados e que não aparecem na planilha da gerente (pelo nome, produto, linha e tipo).'});
  /* campanha com período no nome, ex. "(01 a 15/11)": só cobra investimento se o período pega os últimos 3 dias fechados */
  const peNoAr=p=>{const m=String((p[3]||'')+' '+(p[5]||'')).match(/\((\d{1,2})\s*a\s*(\d{1,2})\/(\d{1,2})\)/);if(!m||+m[3]!==MS.m)return true;return +m[2]>=nd-2&&+m[1]<=nd};
  const sem=pc.filter(p=>+p[6]>0&&/^(ativ|campanha ativa)/i.test(p[2]||'')&&peNoAr(p)&&!R.some(a=>a.g3>0&&peMatch(p,a)));
  C.push({k:'sem',t:'No plano e sem investimento',ok:!sem.length,p:int(pc.filter(p=>+p[6]>0&&/^(ativ|campanha ativa)/i.test(p[2]||'')&&peNoAr(p)).length)+' ativadas no plano',e:sem.length?int(sem.length)+' sem investir':'todas investindo',d:sem.length?brlk(sem.reduce((s,p)=>s+(+p[6]||0),0))+' de verba parada':'',se:sem,q:'Campanhas marcadas como ativadas na planilha, com verba, que não investiram nos últimos 3 dias fechados. Campanha com período no nome (ex.: 01 a 15/11) só entra se o período pega esses 3 dias.'});
+ if(nm){const NA={div:1,cc:1};C.forEach(c=>{if(NA[c.k]){c.na=1;c.ok=false;c.e='sem leitura do Meta';if(c.k==='cc'){const M0=pc0.filter(p=>p[0]==='m'),a1=M0.filter(p=>/cadastro/i.test(p[4])).reduce((x,p)=>x+(+p[6]||0),0),a2=M0.filter(p=>/whats/i.test(p[4])).reduce((x,p)=>x+(+p[6]||0),0);if(a1+a2)c.p=int(Math.round(a1/(a1+a2)*100))+'% cadastro · '+int(Math.round(a2/(a1+a2)*100))+'% conversa'}c.d='a conta Meta desta loja não está sendo lida';delete c.ls}else if(c.k==='verba'){c.t='Verba até agora (só Google)';c.q='Conta Meta desta loja sem leitura. Plano: verba do Google na planilha ÷ '+MS.dm+' × '+nd+' dias fechados. Executado: investido no Google.'}else if(c.k==='linha'||c.k==='sem'||c.k==='pf'){c.q=(c.q||'')+' Só Google: a conta Meta desta loja não está sendo lida.'}})}
  return {C,nd,P,MS}}
-function peCards(r){return `<div class="pe-g">${r.C.map(c=>`<div class="pe-c ${c.ok?'ok':'bad'}" data-pe="${c.k}"><span class="pe-s">${c.ok?'Cumprindo':'Fora do plano'}</span><span class="lbl"><span>${c.t}</span>${q(c.q)}</span>
+function peCards(r){return `<div class="pe-g">${r.C.map(c=>`<div class="pe-c ${c.na?'na':c.ok?'ok':'bad'}" data-pe="${c.k}"><span class="pe-s">${c.na?'Sem leitura':c.ok?'Cumprindo':'Fora do plano'}</span><span class="lbl"><span>${c.t}</span>${q(c.q)}</span>
   <dl class="pe-dl"><div><dt>Gerente</dt><dd>${esc(c.p)}</dd></div><div><dt>Agência</dt><dd>${esc(c.e)}</dd></div></dl>${c.d?`<em class="pe-d">${esc(c.d)}</em>`:''}${peDet(c)}</div>`).join('')}</div>`}
 function peDet(c){const L=(a,max)=>a.slice(0,max);
  if(c.ls)return `<ul class="pe-ul"><li class="pe-hd"><span>Linha</span><b>Planejado → Executado</b></li>${L(c.ls,8).map(x=>`<li class="${x.ok?'ok':'bad'}"><span>${esc(PE_LN[x.l]||x.l)}</span><b>${int(Math.round(x.pp))}% → ${int(Math.round(x.ep))}%</b></li>`).join('')}</ul>`;
@@ -13369,11 +13383,11 @@ function peDet(c){const L=(a,max)=>a.slice(0,max);
 const PE_GER={'chev-bh':'Gabriela Petten','gac-bh':'Gabriela Petten','gee-bh':'Raíssa Rezende','ren-bh':'Raíssa Rezende','kia':'Raíssa Rezende','chev-df':'Rafaela Paulino','orca':'Rafaela Paulino','ren-df':'Rafaela Paulino','gac-df':'Rafaela Paulino','hon':'Jaine Ferro','hd':'Jaine Ferro','gee-df':'Jaine Ferro','gwm':'Yanka Marinho','chev-go':'Vanessa Silva'};
 function peLj(k){const l=(typeof CN_LJ!=='undefined'?CN_LJ:[]).find(x=>x[0]===k);return l?l[1]:k}
 function peGrupo(ks){const all=ks.map(k=>({k,r:peCheck(k)})).filter(x=>!x.r.np||PE_GER[x.k]),rs=all.filter(x=>!x.r.np),np=all.filter(x=>x.r.np),MS=peMes();
- rs.sort((a,b)=>a.r.C.filter(c=>c.ok).length-b.r.C.filter(c=>c.ok).length);
+ rs.sort((a,b)=>a.r.C.filter(c=>c.ok).length-b.r.C.filter(c=>c.ok).length);const NN=r=>r.C.filter(c=>!c.na).length;
  const ds=[...new Set(rs.map(x=>peLida(x.r.P).d).filter(Boolean))];
  const hd=`<ul class="pe-rs"><li><span>Lojas com planilha de ${MS.n} preenchida</span><b>${int(rs.length)} de ${int(all.length)}</b></li><li><span>Planilhas das gerentes lidas em</span><b>${esc(ds.join(' e ')||'sem data')}</b></li><li><span>Execução das contas até</span><b>${esc(String((CNS&&CNS.upd)||''))}</b></li></ul>`;
  const npc=np.map(({k})=>`<button type="button" class="pe-lc pe-np" data-pek="${esc(k)}"><span class="pe-ln">${esc(peLj(k))}</span>${PE_GER[k]?`<span class="pe-gr">${esc(PE_GER[k])}</span>`:''}<span class="pe-sc np">Sem plano de ${MS.n} preenchido</span><span class="pe-fl">A gerente ainda não preencheu a planilha do mês. Não conta como falha da agência.</span></button>`).join('');
- return hd+`<div class="pe-lg">${rs.map(({k,r})=>{const ok=r.C.filter(c=>c.ok).length,li=peLida(r.P);return `<button type="button" class="pe-lc" data-pek="${esc(k)}"><span class="pe-ln">${esc(peLj(k))}</span>${PE_GER[k]?`<span class="pe-gr">${esc(PE_GER[k])}</span>`:''}<span class="pe-sc ${ok===r.C.length?'ok':ok>=r.C.length-2?'mid':'bad'}">${int(ok)} de ${int(r.C.length)} cumprindo</span><span class="pe-dots">${r.C.map(c=>`<i class="${c.ok?'ok':'bad'}" title="${esc(c.t)}"></i>`).join('')}</span><span class="pe-fl">${r.C.filter(c=>!c.ok).map(c=>esc(c.t)).join(' · ')||'Tudo dentro do plano'}</span><span class="pe-rd">Planilha lida em ${esc(li.d||'sem data')}${li.s?'<br>Situação: '+esc(li.s):''}</span></button>`}).join('')}${npc}</div>`}
+ return hd+`<div class="pe-lg">${rs.map(({k,r})=>{const ok=r.C.filter(c=>c.ok).length,li=peLida(r.P);return `<button type="button" class="pe-lc" data-pek="${esc(k)}"><span class="pe-ln">${esc(peLj(k))}</span>${PE_GER[k]?`<span class="pe-gr">${esc(PE_GER[k])}</span>`:''}<span class="pe-sc ${ok===NN(r)?'ok':ok>=NN(r)-2?'mid':'bad'}">${int(ok)} de ${int(NN(r))} cumprindo</span><span class="pe-dots">${r.C.map(c=>`<i class="${c.na?'na':c.ok?'ok':'bad'}" title="${esc(c.t)}"></i>`).join('')}</span><span class="pe-fl">${r.C.filter(c=>!c.ok&&!c.na).map(c=>esc(c.t)).join(' · ')||'Tudo dentro do plano'}${r.C.some(c=>c.na)?'<br>Sem leitura do Meta: '+r.C.filter(c=>c.na).map(c=>esc(c.t)).join(' · '):''}</span><span class="pe-rd">Planilha lida em ${esc(li.d||'sem data')}${li.s?'<br>Situação: '+esc(li.s):''}</span></button>`}).join('')}${npc}</div>`}
 function peSec(k,ks,dia){const MS=peMes();let r=k?peCheck(k):null;const nd=(CNS&&CNS.nd)||0,li=r?peLida(r.P):{d:'',s:''};
  const tt='Compara o que a gerente planejou na planilha de '+MS.n+' com o que a agência está executando nas contas, até o dia '+nd+'/'+String(MS.m).padStart(2,'0')+'. Verde = cumprindo; vermelho = fora do plano. Loja sem planilha do mês preenchida fica fora da conta.';
  const body=k?(r&&!r.np?`<ul class="pe-rs"><li><span>Planilha da gerente lida em</span><b>${esc(li.d||'sem data')}</b></li>${li.s?`<li><span>Situação da planilha</span><b>${esc(li.s)}</b></li>`:''}<li><span>Execução das contas até</span><b>${esc(String((CNS&&CNS.upd)||''))}</b></li></ul>`+peCards(r):'<p class="note keep">Esta loja ainda não tem a planilha de '+MS.n+' preenchida pela gerente. Sem plano do mês não há comparação, e isso não conta como falha da agência.</p>'):peGrupo(ks);if(r&&r.np)r=null;
