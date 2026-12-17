@@ -14813,6 +14813,7 @@ window.__mobvOn=on;window.__mobvOff=off;
 .cg-lr{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:4px 12px;align-items:baseline;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card-2)}
 .cg-ln{color:var(--fg);overflow-wrap:anywhere}
 @media (max-width:700px){.cg-lr{grid-template-columns:1fr}}
+@media (min-width:900px){#p-acomp .wp-f{grid-template-columns:repeat(4,minmax(0,1fr))}}
 #t-acomp,#t-audit{display:none!important}</style>
 <script id="v-aud-js">/* v-aud (Zan 17/12/2026): "devolver a auditoria para o artefato e replicar para o link... precisamos ajustar tudo nas contas o que for de whatsapp e duotalk" + "modelo de acompanhamento com a agência, os analistas fazem e dão check, prazo 1 dia".
    Abas: Acompanhamento (itens com analista Azzurra, prazo 18/12 e check salvo no Supabase), Auditoria 17/12, WhatsApp e Duotalk.
@@ -14823,7 +14824,7 @@ const SB='https://nhbxhkvvcfbtvbndzzbd.supabase.co',SK='sb_publishable_gd_0bAmac
 const PRAZO='18/12/2026';
 const E=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const uniq=a=>[...new Set(a)];
-const F={audit:{pr:'',ge:'',ma:'',lj:''},acomp:{pr:'',ge:'',ma:'',lj:'',an:'',st:''},whatsapp:{pr:'',ge:'',ma:'',lj:''},duotalk:{pr:'',ge:'',ma:'',lj:''}};
+const F={audit:{pr:'',ge:'',ma:'',lj:''},acomp:{pr:'',ge:'',ma:'',lj:'',pl:'',an:'',st:''},whatsapp:{pr:'',ge:'',ma:'',lj:''},duotalk:{pr:'',ge:'',ma:'',lj:''}};
 const OP={audit:new Set(),acomp:new Set(),whatsapp:new Set(),duotalk:new Set()},CL={audit:new Set(),acomp:new Set(),whatsapp:new Set(),duotalk:new Set()};
 const lojaFixa=()=>{const k=window.LOJA_FIXA;return k&&k!=='todas'?k:''};
 const podeMarcar=()=>!!CH&&CH.indexOf('__')!==0&&!lojaFixa();
@@ -14877,16 +14878,16 @@ const dt=s=>{try{const d=new Date(s);return d.toLocaleDateString('pt-BR',{day:'2
 const feito=i=>!!(CK[i.id]&&CK[i.id].f);
 function rAcomp(){const p=document.getElementById('p-acomp');if(!p)return;const f=F.acomp;
  const ans=uniq(IT.map(i=>i.an));
- const extra=`${sel('acomp','an','Analista Azzurra','Todos os analistas',ans.map(a=>[a,a]))}${sel('acomp','st','Situação','Todas',[['p','Pendentes'],['f','Feitas']])}`;
+ const extra=`${sel('acomp','pl','Plataforma','Meta e Google',[['Google','Google'],['Meta','Meta']])}${sel('acomp','an','Analista Azzurra','Todos os analistas',ans.map(a=>[a,a]))}${sel('acomp','st','Situação','Todas',[['p','Pendentes'],['f','Feitas']])}`;
  const {bar,sh}=filtro('acomp',LJA,extra);
- const its=i=>(!f.an||i.an===f.an)&&(!f.st||(f.st==='f')===feito(i));
+ const its=i=>(!f.pl||i.ca===f.pl)&&(!f.an||i.an===f.an)&&(!f.st||(f.st==='f')===feito(i));
  const vis=IT.filter(i=>sh.some(l=>l[0]===i.k)&&its(i));const tot=vis.length,fe=vis.filter(feito).length;
- const porAn=ans.map(a=>{const x=IT.filter(i=>i.an===a&&sh.some(l=>l[0]===i.k));const d=x.filter(feito).length;return [a,d,x.length]}).filter(x=>x[2]);
+ const porAn=ans.map(a=>{const x=IT.filter(i=>i.an===a&&sh.some(l=>l[0]===i.k)&&(!f.pl||i.ca===f.pl)&&(!f.st||(f.st==='f')===feito(i)));const d=x.filter(feito).length;return [a,d,x.length]}).filter(x=>x[2]);
  const st=CKst==='ok'?'':`<p class="au-av">${CKst==='carregando'?'Carregando as marcações...':'Não foi possível carregar as marcações agora. Os itens aparecem como pendentes.'}</p>`;
  const quem=podeMarcar()?`<div class="au-q"><label>Quem está marcando<select data-aq><option value="">Escolha seu nome</option>${AN.map(a=>`<option${a===QUEM?' selected':''}>${E(a)}</option>`).join('')}</select></label><p>O check fica salvo para todos que abrem este link, com nome, data e hora.</p></div>`:`<p class="au-nt">Para marcar como feito, use o link da agência. Aqui as marcações aparecem só para leitura.</p>`;
  const cards=sh.map(l=>{const x=IT.filter(i=>i.k===l[0]&&its(i));if(!x.length)return '';const d=x.filter(feito).length;
   const grp=['Contas','Verba','WhatsApp','Duotalk'].map(fr=>{const y=x.filter(i=>i.fr===fr);if(!y.length)return '';return `<h4>${fr==='Contas'?'Auditoria das contas':fr==='Verba'?'Verba do Google x planilha':fr}</h4><ul class="au-it">${y.map(i=>{const c=CK[i.id],ok=feito(i);return `<li class="${ok?'ok':''}"><span class="au-ic" aria-hidden="true">${ok?'✓':'⚠'}</span><div class="au-tx"><div class="au-tg"><span>${E(i.ca)}</span><span>${E(i.an)}</span><span>Prazo ${PRAZO}</span></div><b>${E(i.t)}</b>${i.cp?`<em class="au-cp">Campanha: ${E(i.cp)}</em>`:''}${c&&c.f?`<em class="au-ok">Feito por ${E(c.p||'')} em ${E(dt(c.e))}${c.o?' · '+E(c.o):''}</em>`:c&&c.p?`<em class="au-un">Desmarcado por ${E(c.p)} em ${E(dt(c.e))}${c.o?' · '+E(c.o):''}</em>`:''}${podeMarcar()?`<div class="au-ac"><input type="text" maxlength="300" placeholder="Observação (opcional)" data-ao="${E(i.id)}" aria-label="Observação"><button type="button" class="au-b${ok?' un':''}" data-ab="${E(i.id)}">${ok?'Desfazer':'Marcar como feito'}</button></div>`:''}</div></li>`}).join('')}</ul>`}).join('');
-  return card('acomp',l,`<span class="wp-p${d===x.length?' ok':''}">${d} de ${x.length} feitos</span>`,grp)}).join('');
+  const pp=['Google','Meta'].map(c=>{const y=x.filter(i=>i.ca===c);if(!y.length)return '';const n=y.filter(i=>!feito(i)).length;return `<span class="wp-p wp-m${n?'':' ok'}">${c} ${n?n+(n===1?' pendente':' pendentes'):'em dia'}</span>`}).join('');return card('acomp',l,`<span class="wp-p${d===x.length?' ok':''}">${d} de ${x.length} feitos</span>${pp}`,grp)}).join('');
  p.innerHTML=`<div class="au-w"><div class="wp-d"><b>Prazo ${PRAZO}</b><span>pendências da auditoria de 17/12, do WhatsApp e do Duotalk · quem ajusta nas contas é a agência</span></div>${st}<div class="au-k"><div class="au-kc"><b>${tot}</b><span>itens no filtro</span></div><div class="au-kc ok"><b>${fe}</b><span>feitos</span></div><div class="au-kc"><b>${tot-fe}</b><span>pendentes</span></div><div class="au-kc"><b>${tot?Math.round(100*fe/tot):0}%</b><span>executado</span></div></div><div class="au-an">${porAn.map(a=>`<div><b>${E(a[0])}</b><span>${a[1]} de ${a[2]} feitos</span><i style="--p:${a[2]?Math.round(100*a[1]/a[2]):0}%"></i></div>`).join('')}</div>${quem}${bar}<div class="wp-l">${cards||'<p class="wp-e">Nenhum item no filtro.</p>'}</div></div>`}
 async function api(fn,body){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify(body||{})});if(!r.ok)throw new Error(await r.text());return r.json()}
 async function carregar(){try{CK=await api('acomp_lista')||{};CKst='ok'}catch(e){CKst='erro';console.warn('acomp',e)}if(curOn('acomp'))rAcomp()}
