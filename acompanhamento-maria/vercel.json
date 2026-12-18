@@ -1,1 +1,1 @@
-{"redirects":[{"source":"/acompanhamento-yjvx0e","destination":"https://jorlan-midia-paga.vercel.app/acompanhamento-yjvx","permanent":false}]}
+{"redirects":[{"source":"/(.*)","destination":"https://midia-paga-checklist.vercel.app/","permanent":false}]}
