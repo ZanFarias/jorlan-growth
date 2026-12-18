@@ -18,6 +18,35 @@ var k=v?HS[sha256(v)]:null;
 if(!k){window.LOJA_FIXA=null;window.LOJA_NEG=1;document.documentElement.className+=' loja-neg';
   var st=document.createElement('style');st.textContent='html.loja-neg body>*{display:none!important}html.loja-neg body::before{content:"Este endereço está incompleto. Abra o link da sua loja, do jeito que você recebeu.";display:block;max-width:520px;margin:18vh auto 0;padding:0 24px;font:600 18px/1.5 Montserrat,system-ui,sans-serif;color:#fff;text-align:center}html.loja-neg,html.loja-neg body{background:#060608}';
   document.head.appendChild(st);document.title='Mídia Paga';return}
+/* v-login (Zan 17/12/2026): o link geral pede login. Só entra quem tem e-mail + código de acesso (Zan, Eliane, Vanessa, Welliton).
+   Aqui só ficam os resumos sha256(email|CODIGO) em logins.json; os códigos são entregues ao Zan no chat e não ficam guardados. */
+if(k==='todas'&&window.__MPJ_TESTE!==1){var LG={"f4f293ba3f95c71f8027185a33191e064195e86ee4dd2f14bb5ec973b859bf61":"Zan","f1e009e851d71c357c9bc4533301971bbd2879d89004ed6d66ca51f8678e150f":"Zan","1e5ee6a9920081b0d0874ea22e08f04228388d9b6d29329f4d512b3c246dd1e6":"Eliane","df78e1cb0503dcbddd121405e6a095a65e810b8be96c03b5c5ef641b0500a43c":"Vanessa","3eb81ecd3dc134d8352c88b349d9305a73961d6ab0e38bbffe97432c02700162":"Welliton","b9bb122b32ef73fa9910addba5cf0b681fb24717ca35e3bb45c95784971cdcc0":"Welliton"},SK='mpj-login',DIAS=30,ses=null;
+  try{ses=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
+  if(!(ses&&LG[ses.h]&&Date.now()-ses.t<DIAS*864e5)){
+   try{localStorage.removeItem(SK)}catch(e){}
+   window.LOJA_FIXA=null;window.LOJA_NEG=1;document.documentElement.className+=' mp-lg';document.title='Mídia Paga · Entrar';
+   var cs=document.createElement('style');cs.textContent='html.mp-lg,html.mp-lg body{background:#060608!important}html.mp-lg body>*:not(#mp-lg){display:none!important}html.mp-lg::after{display:none!important}'+
+   '#mp-lg{visibility:visible!important;position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#060608;font-family:Montserrat,system-ui,sans-serif;color:#fff;padding:24px;box-sizing:border-box}'+
+   '#mp-lg form{width:100%;max-width:380px;background:#0f0f12;border:1px solid #2a2a2e;border-top:3px solid #d4af37;border-radius:14px;padding:32px 28px;box-sizing:border-box}'+
+   '#mp-lg h1{margin:0 0 6px;font-size:22px;font-weight:700;color:#d4af37}#mp-lg p{margin:0 0 22px;font-size:14px;line-height:1.5;color:#c9c9c9}'+
+   '#mp-lg label{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:#fff}#mp-lg input{display:block;width:100%;box-sizing:border-box;margin:0 0 16px;padding:12px 14px;font:500 15px Montserrat,system-ui,sans-serif;color:#fff;background:#060608;border:1px solid #3a3a3e;border-radius:10px;outline:none}'+
+   '#mp-lg input:focus{border-color:#d4af37}#mp-lg button{width:100%;padding:13px;font:700 15px Montserrat,system-ui,sans-serif;color:#060608;background:#d4af37;border:0;border-radius:10px;cursor:pointer}'+
+   '#mp-lg .er{min-height:20px;margin:-4px 0 12px;font-size:13px;color:#ff8a7a}';
+   document.head.appendChild(cs);
+   var mk=function(){if(document.getElementById('mp-lg'))return;var d=document.createElement('div');d.id='mp-lg';
+    d.innerHTML='<form autocomplete="on"><h1>Mídia Paga Jorlan</h1><p>Entre com o seu e-mail e o código de acesso que você recebeu.</p>'+
+     '<label for="mp-e">E-mail</label><input id="mp-e" type="email" autocomplete="username" required>'+
+     '<label for="mp-c">Código de acesso</label><input id="mp-c" type="text" autocomplete="current-password" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX" required>'+
+     '<div class="er" id="mp-er"></div><button type="submit">Entrar</button></form>';
+    document.body.appendChild(d);document.documentElement.classList.add('v-ok');
+    d.querySelector('form').addEventListener('submit',function(ev){ev.preventDefault();
+     var e=(document.getElementById('mp-e').value||'').trim().toLowerCase(),c=(document.getElementById('mp-c').value||'').toUpperCase().replace(/[^A-Z0-9]/g,''),h=sha256(e+'|'+c);
+     if(LG[h]){try{localStorage.setItem(SK,JSON.stringify({h:h,n:LG[h],t:Date.now()}))}catch(x){}location.reload()}
+     else document.getElementById('mp-er').textContent='E-mail ou código não confere. Confira e tente de novo.'});
+    setTimeout(function(){try{document.getElementById('mp-e').focus()}catch(x){}},50)};
+   if(document.body)mk();else document.addEventListener('DOMContentLoaded',mk);
+   return}
+  window.MPJ_USUARIO=ses.n}
 window.LOJA_FIXA=k==='todas'?'':k;window.LOJA_OK=1;
 /* Zan 11/12 17h35: endereço limpo, sem #aba aparecendo. A página continua trocando de aba, só não escreve no endereço. */
 try{var lp=function(u){return(typeof u==='string'&&u.charAt(0)==='#')?location.pathname+location.search:u};
