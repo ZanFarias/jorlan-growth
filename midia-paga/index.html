@@ -13,7 +13,7 @@ function sha256(s){var K=[],H=[],i,j,n=2,p=0;function fr(x){return((x-Math.floor
    h=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0}
   H[0]=(H[0]+a)|0;H[1]=(H[1]+bb)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0}
  var o='';for(i=0;i<8;i++)o+=('00000000'+(H[i]>>>0).toString(16)).slice(-8);return o}
-var HS={"29988912edb51d41ae74fa6564610591d53395eb65b63d628912e69abeaef4de":"chev-go","702624d7ae42608dacdbc59429622aa4b79ff9de411556a5f6c29fe129a31ca4":"chev-bh","9fbc437d5c2cb8bdcc316b9b943fd205b60491209d9698df8786cf985ec175e8":"gac-bh","6ed857e0a7b82c6b55d4d74d8b60c0f4c2fee4e764608475e7ea89e6ed81fb6b":"gee-bh","ec1cb0e394c74c312bc4a8e626482b86d70bc92dace7579721cce18d30e1989b":"ren-bh","408c64569fcc243a26d225b15f179d01d23a20f46f6760ac3279599f09ea6646":"kia","c49af73024b7aef9391bf7baccbfe4c30a1609c7ad606b34faf46af5d8cac311":"orca","b94d7699840bc93b6d4d555eb7c588e6531cbc865486b9df6eb692355d494ae3":"chev-df","344f105c1b2bb27073142e4a58d65660347d6ce6160a17d7a58c793ec2671249":"gac-df","26f8c043ccc6e512a36e1209e590f95232c25e7da3a9d1496978877cc301057b":"ren-df","03d06bceb25e43ab9bb436ea4c9685125b1fc982041ebc0b6c9d14ae8f04a625":"gee-df","41d5e124b6d9ea6eb1277dc806dbfbbb549dbc3b4d9056c71855b3562330b3f4":"hd","b81766f4f58c70478511735a18e2d90fd0191408e921dff90ea644e69c3d0641":"hon","0c2b5f8c44851e29045c6b2db105fd51c472a30bd905a575f5856e49e2e3bc98":"gwm","bbbc710f5a487f4f7ed9812b25cb8a807ba553ddb0b733ec0d1633ab6a6df362":"todas","49463400b9aa4f1229da31b3362225aee8134e4e6b384f7006fb7c0a04a7a639":"chev-go","590ea9da169067a94e0e194c33e82369cbd5be072c9b0d57ec3750719623850a":"chev-bh","1b555e1d0d0d8f8477c649522aca5199fa30a708fbea55da9703a0efd9de7b9c":"gac-bh","6a455c25b802bd782c7dbf3c71efb98e5e3ce642c348b4bb53d75c2388f47f65":"gee-bh","94fbb94eeac6179965302c1b4987c6b40d7e52fc634fd98a0ee890d1495d03a0":"ren-bh","b8b0f9ffc55dde7cbd0c726c141655e970dbefb0331d31fcad91df7c28f396dc":"kia","47114412343979e6c0b4797a651cd916bec5b067bc5151bfff65807333853b1c":"orca","b84bb41bdefe480752cb6d8c183cb606dcd4e4b5c1d4e78f230b6bc750ab166a":"chev-df","bb1ea37ead7caa0fdac21fd8e2607ffe4e990bd9be22b67e06ddd3558fee7c40":"gac-df","af3444b4f8054cd875fb86a9a57cd0ae3216f823d67d5f25901042aab277ec4c":"ren-df","08c718eff95fe3820c5dd39a7bfd7cacf04499185eb64ca50237f2ee03a64da1":"gee-df","ca43b4088aeae516cbc5d9aa8559bdc2dc42d4d0c2c5253af0c62c7e0dbd9897":"hd","1fcb6f480419517f353ebf2dc21006ea161b8aa367d42877fd95d7b20775a543":"hon","442f5e893d17a7a1cb10bdb22d453741d44b9baccc04197b0462bfd6c73b73f3":"gwm","447b3ef33d1e952656ffd330bcec626d7ab2d301d2817b4ca42fdbb88312fe39":"todas"};var v='';try{v=decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g,'').toLowerCase().trim();if(!v||v==='index.html')v=(new URLSearchParams(location.search).get('loja')||'').toLowerCase().trim()}catch(e){}
+var HS={"29988912edb51d41ae74fa6564610591d53395eb65b63d628912e69abeaef4de":"chev-go","702624d7ae42608dacdbc59429622aa4b79ff9de411556a5f6c29fe129a31ca4":"chev-bh","9fbc437d5c2cb8bdcc316b9b943fd205b60491209d9698df8786cf985ec175e8":"gac-bh","6ed857e0a7b82c6b55d4d74d8b60c0f4c2fee4e764608475e7ea89e6ed81fb6b":"gee-bh","ec1cb0e394c74c312bc4a8e626482b86d70bc92dace7579721cce18d30e1989b":"ren-bh","408c64569fcc243a26d225b15f179d01d23a20f46f6760ac3279599f09ea6646":"kia","c49af73024b7aef9391bf7baccbfe4c30a1609c7ad606b34faf46af5d8cac311":"orca","b94d7699840bc93b6d4d555eb7c588e6531cbc865486b9df6eb692355d494ae3":"chev-df","344f105c1b2bb27073142e4a58d65660347d6ce6160a17d7a58c793ec2671249":"gac-df","26f8c043ccc6e512a36e1209e590f95232c25e7da3a9d1496978877cc301057b":"ren-df","03d06bceb25e43ab9bb436ea4c9685125b1fc982041ebc0b6c9d14ae8f04a625":"gee-df","41d5e124b6d9ea6eb1277dc806dbfbbb549dbc3b4d9056c71855b3562330b3f4":"hd","b81766f4f58c70478511735a18e2d90fd0191408e921dff90ea644e69c3d0641":"hon","0c2b5f8c44851e29045c6b2db105fd51c472a30bd905a575f5856e49e2e3bc98":"gwm","bbbc710f5a487f4f7ed9812b25cb8a807ba553ddb0b733ec0d1633ab6a6df362":"todas","49463400b9aa4f1229da31b3362225aee8134e4e6b384f7006fb7c0a04a7a639":"chev-go","590ea9da169067a94e0e194c33e82369cbd5be072c9b0d57ec3750719623850a":"chev-bh","1b555e1d0d0d8f8477c649522aca5199fa30a708fbea55da9703a0efd9de7b9c":"gac-bh","6a455c25b802bd782c7dbf3c71efb98e5e3ce642c348b4bb53d75c2388f47f65":"gee-bh","94fbb94eeac6179965302c1b4987c6b40d7e52fc634fd98a0ee890d1495d03a0":"ren-bh","b8b0f9ffc55dde7cbd0c726c141655e970dbefb0331d31fcad91df7c28f396dc":"kia","47114412343979e6c0b4797a651cd916bec5b067bc5151bfff65807333853b1c":"orca","b84bb41bdefe480752cb6d8c183cb606dcd4e4b5c1d4e78f230b6bc750ab166a":"chev-df","bb1ea37ead7caa0fdac21fd8e2607ffe4e990bd9be22b67e06ddd3558fee7c40":"gac-df","af3444b4f8054cd875fb86a9a57cd0ae3216f823d67d5f25901042aab277ec4c":"ren-df","08c718eff95fe3820c5dd39a7bfd7cacf04499185eb64ca50237f2ee03a64da1":"gee-df","ca43b4088aeae516cbc5d9aa8559bdc2dc42d4d0c2c5253af0c62c7e0dbd9897":"hd","1fcb6f480419517f353ebf2dc21006ea161b8aa367d42877fd95d7b20775a543":"hon","442f5e893d17a7a1cb10bdb22d453741d44b9baccc04197b0462bfd6c73b73f3":"gwm","447b3ef33d1e952656ffd330bcec626d7ab2d301d2817b4ca42fdbb88312fe39":"todas","d06a2761604c1b6c5135636c8986d5ec585e76001c61c463b3c9792bea2e7310":"maria"};var v='';try{v=decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g,'').toLowerCase().trim();if(!v||v==='index.html')v=(new URLSearchParams(location.search).get('loja')||'').toLowerCase().trim()}catch(e){}
 var k=v?HS[sha256(v)]:null;
 if(!k){window.LOJA_FIXA=null;window.LOJA_NEG=1;document.documentElement.className+=' loja-neg';
   var st=document.createElement('style');st.textContent='html.loja-neg body>*{display:none!important}html.loja-neg body::before{content:"Este endereço está incompleto. Abra o link da sua loja, do jeito que você recebeu.";display:block;max-width:520px;margin:18vh auto 0;padding:0 24px;font:600 18px/1.5 Montserrat,system-ui,sans-serif;color:#fff;text-align:center}html.loja-neg,html.loja-neg body{background:#060608}';
@@ -47,6 +47,8 @@ if(k==='todas'&&window.__MPJ_TESTE!==1){var LG={"f4f293ba3f95c71f8027185a33191e0
    if(document.body)mk();else document.addEventListener('DOMContentLoaded',mk);
    return}
   window.MPJ_USUARIO=ses.n}
+/* Zan 18/12/2026: link da Maria (k='maria'): todas as lojas, sem login, só Qualificação, Acompanhamento, Auditoria, WhatsApp e Duotalk (Mídia Paga fora; loja.js, bloco maria) */
+if(k==='maria'){window.MPJ_MODO='maria';k='todas'}
 window.LOJA_FIXA=k==='todas'?'':k;window.LOJA_OK=1;
 /* Zan 11/12 17h35: endereço limpo, sem #aba aparecendo. A página continua trocando de aba, só não escreve no endereço. */
 try{var lp=function(u){return(typeof u==='string'&&u.charAt(0)==='#')?location.pathname+location.search:u};
@@ -15253,6 +15255,29 @@ carregar();setInterval(()=>{const p=document.getElementById('p-qual');if(p&&!p.h
    Zan 17/12: Acompanhamento, Auditoria 17/12, WhatsApp e Duotalk também ficam fora da página da loja (só no link geral) até o Zan decidir.
    Zan 18/12: Qualificação (briefings das gerentes) também só no link geral, por ora.
    Só existe na cópia do Vercel (build.py em /mnt/project-files/jorlan/vercel-por-loja/); o artefato não muda. */
+/* v-maria (Zan 18/12/2026: "Separe essa parte de acompanhamento que é nela que a Maria poderá ter acesso", "Ela n pode ver essa parte aqui" = Mídia Paga, "tem q ter tudo isso aqui inclusive esse menu lateral").
+   Link /acompanhamento-yjvx: menu lateral só com Qualificação, Acompanhamento, Auditoria 17/12, WhatsApp e Duotalk; o grupo Mídia Paga some e a página abre na Qualificação.
+   Limite: os dados da Mídia Paga seguem dentro do arquivo (invisíveis na tela), igual aos links de loja. */
+(function(){
+if(window.MPJ_MODO!=='maria')return;
+var r=document.documentElement;r.classList.add('mpj-maria');
+var st=document.createElement('style');st.id='v-maria-css';
+st.textContent='html.mpj-maria .snav li.sn-g[data-g="midia"]{display:none!important}';
+document.head.appendChild(st);
+var busy=0;
+function fix(){if(busy)return;busy=1;try{
+  var g=document.querySelector('.snav li.sn-g[data-g="midia"]');if(g&&!g.hasAttribute('data-loja-off'))g.setAttribute('data-loja-off','');
+  var br=document.querySelector('.snav .sn-brand b');if(br&&br.textContent!=='Jorlan')br.textContent='Jorlan';
+  var lg=document.querySelector('.snav .sn-logo');if(lg&&lg.textContent!=='J')lg.textContent='J';
+  var h1=document.querySelector('h1');
+  if(h1&&/^Mídia Paga ·/.test(h1.textContent.trim())&&!/· (Agência|Auditoria|17\/12|WhatsApp|Duotalk|Briefings das gerentes)/.test(h1.textContent)){
+    var q=document.querySelector('.snav li.sn-g[data-g="qual"] > button');if(q)q.click()}
+  if(document.title.indexOf('Mídia Paga')===0)document.title='Jorlan · Acompanhamento';
+  h1=document.querySelector('h1');if(h1){var w=document.createTreeWalker(h1.parentElement||h1,NodeFilter.SHOW_TEXT),t;while(t=w.nextNode()){if(t.nodeValue.indexOf('Mídia Paga · ')>=0)t.nodeValue=t.nodeValue.replace('Mídia Paga · Grupo Jorlan','Grupo Jorlan').replace(/^(\s*)Mídia Paga · /,'$1Jorlan · ')}}
+ }catch(e){console.warn('v-maria',e)}finally{busy=0}}
+fix();document.addEventListener('DOMContentLoaded',fix);window.addEventListener('load',fix);
+setInterval(fix,300);document.addEventListener('click',function(){setTimeout(fix,80)},true);
+})();
 (function(){
 var k=window.LOJA_FIXA;if(!window.LOJA_OK||!k)return;
 document.documentElement.classList.add('loja-fixa');
