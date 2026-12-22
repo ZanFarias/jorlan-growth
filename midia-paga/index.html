@@ -15340,5 +15340,51 @@ fix();document.addEventListener('DOMContentLoaded',fix);window.addEventListener(
 setInterval(fix,300);
 document.addEventListener('click',function(){setTimeout(fix,80)},true);
 })();
+/* v-chk1 (Zan 21/12/2026 20h54: "Resuma isso aqui tudo em uma única aba chamada de Checklist", print do menu Acompanhamento, Auditoria 21/12, Qualificação, WhatsApp, Duotalk).
+   Só no link do Checklist (midia-paga-checklist): o menu fica com uma aba só, "Checklist".
+   A página abre com o resumo e os passos 1 a 7 (antigo Acompanhamento) e, embaixo, 4 blocos retráteis fechados: Qualificação (passo 8), WhatsApp, Duotalk e Auditoria 21/12.
+   Um filtro só (Praça, Gerente, Marca, Loja do topo) vale para os 4 blocos; o filtro próprio de cada bloco fica escondido.
+   Os painéis originais (p-audit, p-qual, p-whatsapp, p-duotalk) são movidos para dentro dos blocos: os ids e as marcações não mudam. */
+(function(){
+if(!window.LOJA_OK||window.LOJA_FIXA||window.MPJ_MODO!=='checklist')return;
+var OUT=['qual','whatsapp','duotalk','audit'],NM={qual:['Qualificação · Passo 8','segmentação por loja seguindo o briefing de cada gerente, com os itens de Meta e Google para marcar'],whatsapp:['WhatsApp nos anúncios','número certo e WhatsApp no Duotalk em cada campanha, por loja, Google e Meta'],duotalk:['Duotalk','modelo do carro na mensagem do WhatsApp (hashtag que o Duotalk lê), por loja'],audit:['Auditoria 21/12','auditoria das 14 contas: números, prioridades, conversões do Google e detalhe por conta']};
+var st=document.createElement('style');st.id='v-chk1-css';
+st.textContent=OUT.map(function(g){return 'html.mpj-chk .snav li.sn-g[data-g="'+g+'"]'}).join(',')+'{display:none!important}'
+ +'#p-acomp[hidden]+#chk-uni{display:none!important}#chk-uni{display:grid;gap:12px;margin-top:22px;min-width:0}'
+ +'#chk-uni .pane[hidden],#chk-uni #p-qual[hidden]{display:block!important}#chk-uni .pane{padding:0;margin:0}'
+ +'#chk-uni .au-f{display:none!important}'
+ +'#chk-uni .chk-s>summary{display:block;position:relative;padding:16px 48px 16px 18px}#chk-uni .chk-s>summary::after{position:absolute;right:20px;top:16px;float:none}#chk-uni .chk-s>summary b{display:block;font-size:15px}#chk-uni .chk-s>summary span{display:block;margin-top:4px;font-weight:500;font-size:12.5px;color:var(--mut,#9a9a9a);overflow-wrap:anywhere}'
+ +'#chk-uni .chk-s>.au-sb{padding:4px 18px 18px;min-width:0}#chk-uni .chk-h{margin:0;font-size:15px;color:var(--fg)}';
+document.head.appendChild(st);
+function tab(){var t=document.querySelector('#topnav [aria-selected="true"]');return t?t.dataset.k:''}
+function abrir(g){var d=document.querySelector('#chk-uni details[data-cg="'+g+'"]');if(d){d.open=true;setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'start'})},60)}}
+function monta(){var a=document.getElementById('p-acomp');if(!a||document.getElementById('chk-uni'))return !!a;
+ for(var i=0;i<OUT.length;i++)if(!document.getElementById('p-'+OUT[i]))return false;
+ var w=document.createElement('div');w.id='chk-uni';
+ w.innerHTML='<h3 class="chk-h">Mais detalhes</h3>'+OUT.map(function(g){return '<details class="au-s chk-s" data-cg="'+g+'"><summary><b>'+NM[g][0]+'</b><span>'+NM[g][1]+'</span></summary><div class="au-sb"></div></details>'}).join('');
+ a.parentNode.insertBefore(w,a.nextSibling);
+ OUT.forEach(function(g){var p=document.getElementById('p-'+g);w.querySelector('details[data-cg="'+g+'"] .au-sb').appendChild(p);p.hidden=false});
+ return true}
+function setS(s,v){if(!s)return;var nv=[].some.call(s.options,function(o){return o.value===v})?v:'';if(s.value===nv)return;s.value=nv;s.dispatchEvent(new Event('change',{bubbles:true}))}
+function prop(){var K=['pr','ge','ma','lj'],src={};K.forEach(function(k){var s=document.querySelector('#p-acomp select[data-af="acomp.'+k+'"]');src[k]=s?s.value:''});
+ K.forEach(function(k){['audit','whatsapp','duotalk'].forEach(function(t){setS(document.querySelector('#p-'+t+' select[data-af="'+t+'.'+k+'"]'),src[k])});setS(document.querySelector('#p-qual select[data-qf="'+k+'"]'),src[k])})}
+document.addEventListener('change',function(e){var s=e.target;if(s&&s.dataset&&/^acomp\.(pr|ge|ma|lj)$/.test(s.dataset.af||''))setTimeout(prop,0)});
+/* "Abrir a Qualificação" do passo 8 abre o bloco aqui embaixo, sem trocar de aba */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-goqual]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();abrir('qual')},true);
+var busy=0;
+function fix(){if(busy)return;busy=1;try{
+  if(!monta())return;
+  var k=tab();if(OUT.indexOf(k)>=0){var q=document.getElementById('t-acomp');if(q)q.click();abrir(k)}
+  OUT.forEach(function(g){var p=document.getElementById('p-'+g);if(p&&p.hidden)p.hidden=false});
+  var m=document.querySelector('.snav li.sn-g[data-g="acomp"]');
+  if(m){var lb=m.querySelector('.sn-m .lb');if(lb&&lb.textContent!=='Checklist')lb.textContent='Checklist';var bt=m.querySelector('.sn-m');if(bt&&bt.title!=='Checklist')bt.title='Checklist';var fb=m.querySelector('.sn-fl b');if(fb&&fb.textContent!=='Checklist')fb.textContent='Checklist'}
+  var a=document.getElementById('p-acomp'),t=document.getElementById('title');if(a&&!a.hidden&&t&&t.textContent!=='Checklist')t.textContent='Checklist';
+  var b=document.querySelector('#p-acomp [data-goqual]');if(b&&b.textContent!=='Ver a Qualificação aqui embaixo')b.textContent='Ver a Qualificação aqui embaixo';
+  var o=document.querySelectorAll('#p-acomp .ap-8 .ap-o');for(var i=0;i<o.length;i++){var x=o[i].textContent;if(x.indexOf('na aba Qualificação')>=0)o[i].textContent=x.replace('Os itens estão na aba Qualificação, pílulas Meta Ads, Google Ads e Checklist.','Os itens estão no bloco Qualificação, logo abaixo dos passos.')}
+  var n=document.querySelectorAll('#chk-uni .au-nt');for(var j=0;j<n.length;j++){var y=n[j].textContent;if(y.indexOf('na aba Acompanhamento')>=0)n[j].textContent=y.replace('na aba Acompanhamento','nos passos acima')}
+ }catch(e){console.warn('v-chk1',e)}finally{busy=0}}
+fix();document.addEventListener('DOMContentLoaded',fix);window.addEventListener('load',fix);
+setInterval(fix,300);document.addEventListener('click',function(){setTimeout(fix,80)},true);
+})();
 </script>
 </body></html>
