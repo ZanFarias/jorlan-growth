@@ -15350,6 +15350,7 @@ if(!window.LOJA_OK||window.LOJA_FIXA||window.MPJ_MODO!=='checklist')return;
 var OUT=['qual','whatsapp','duotalk','audit'],NM={qual:['Qualificação · Passo 8','segmentação por loja seguindo o briefing de cada gerente, com os itens de Meta e Google para marcar'],whatsapp:['WhatsApp nos anúncios','número certo e WhatsApp no Duotalk em cada campanha, por loja, Google e Meta'],duotalk:['Duotalk','modelo do carro na mensagem do WhatsApp (hashtag que o Duotalk lê), por loja'],audit:['Auditoria 21/12','auditoria das 14 contas: números, prioridades, conversões do Google e detalhe por conta']};
 var st=document.createElement('style');st.id='v-chk1-css';
 st.textContent=OUT.map(function(g){return 'html.mpj-chk .snav li.sn-g[data-g="'+g+'"]'}).join(',')+'{display:none!important}'
+ +'#p-acomp>.au-w>.au-k,#p-acomp>.au-w>.au-an{display:none!important}'/* Zan 22/12 00h04: "De onde vc tirou isso? apague agora" (print dos cards 285 itens/feitos/pendentes/% e dos cards por analista): resumo do topo apagado */
  +'#p-acomp[hidden]+#chk-uni{display:none!important}#chk-uni{display:grid;gap:12px;margin-top:22px;min-width:0}'
  +'#chk-uni .pane[hidden],#chk-uni #p-qual[hidden]{display:block!important}#chk-uni .pane{padding:0;margin:0}'
  +'#chk-uni .au-f{display:none!important}'
