@@ -15281,264 +15281,6 @@ try{render()}catch(e){console.warn('qual',e)}
 carregar();setInterval(()=>{const p=document.getElementById('p-qual');if(p&&!p.hidden&&PIL!=='brief')carregar()},60000);
 })();
 </script>
-<script id="v-cent">/* v-cent (Zan 22/12/2026 00h08: "vamos trabalhar só com esse aqui e centralizar tudo. Tudo da Mídia Paga vc mantém e centralize o restante na aba de Acompanhamento. Retire informações repetidas. A ideia é que a gente tenha de forma simplificada tudo que foi feito nas contas de acordo com a planilha das gerentes. Se não foi feito vamos saber também.. em todas as contas tanto em Google quanto em Meta").
-   Menu: Mídia Paga (igual) + Acompanhamento. Auditoria, Qualificação, WhatsApp e Duotalk saem do menu e entram no Acompanhamento.
-   Acompanhamento, de cima para baixo:
-   1. "Planilha da gerente × contas": cada linha da planilha de cada loja (plano_linhas.pc), Google e Meta, com Feito / Parado / Não feito pelo que a conta investiu (peAct e peMatch do v-pe-js; mesmo critério do Planejado x executado), e as campanhas que investem fora da planilha.
-   2. Passos 1 a 7 (correções pedidas à agência, com o botão de feito). Sem os cards de números do topo (Zan 22/12 00h04: "apague agora").
-   3. Blocos retráteis fechados: Qualificação · Passo 8 e Auditoria 21/12 (só as explicações e o detalhe por conta).
-   Retirado por repetir: abas WhatsApp e Duotalk (cada pendência já é item do Passo 3), Prioridades, números do topo e "Resumo por conta" da Auditoria (os passos e o bloco 1 cobrem).
-   Não age no link do Checklist (MPJ_MODO 'checklist'), que segue com as 5 abas. Gerado por /mnt/project-files/jorlan/centralizar-acompanhamento-2026-12-22/. */
-(function(){
-if(window.MPJ_MODO==='checklist')return;
-var OUT=['qual','audit'],GONE=['whatsapp','duotalk'],ALLOFF=OUT.concat(GONE);
-var NM={qual:['Qualificação · Passo 8','briefing de cada gerente e a segmentação de Meta e Google por loja, com itens para marcar'],audit:['Auditoria 21/12','explicações (conversões do Google, DealerUp, Duotalk) e o detalhe por conta']};
-var PR={'chev-go':'Goiânia','chev-bh':'Belo Horizonte','gac-bh':'Belo Horizonte','gee-bh':'Belo Horizonte','ren-bh':'Belo Horizonte','kia':'Belo Horizonte','orca':'Brasília','chev-df':'Brasília','gac-df':'Brasília','ren-df':'Brasília','gee-df':'Brasília','hd':'Brasília','hon':'Brasília','gwm':'Brasília'};
-var MA={'chev-go':'Chevrolet','chev-bh':'Chevrolet','orca':'Chevrolet','chev-df':'Chevrolet','gac-bh':'GAC','gac-df':'GAC','gee-bh':'Geely','gee-df':'Geely','ren-bh':'Renault','ren-df':'Renault','kia':'Kia','hd':'Harley-Davidson','hon':'Honda','gwm':'GWM'};
-var LN={DVN:'Novos',INST:'Institucional',DVU:'Seminovos',DVS:'Serviços',VD:'Venda Direta',ALC:'Marca e alcance',CONS:'Consórcio',ECOM:'E-commerce'};
-var st=document.createElement('style');st.id='v-cent-css';
-st.textContent=ALLOFF.map(function(g){return '.snav li.sn-g[data-g="'+g+'"]'}).join(',')+'{display:none!important}'
- +'#p-acomp>.au-w>.au-k,#p-acomp>.au-w>.au-an{display:none!important}'
- +'#p-acomp[hidden]~#cent-mais{display:none!important}#cent-mais{display:grid;gap:12px;margin-top:22px;min-width:0}'
- +'#cent-mais .pane[hidden],#cent-mais #p-qual[hidden],#cent-mais #p-audit[hidden]{display:block!important}#cent-mais .pane{padding:0;margin:0}'
- +'#cent-mais .au-f,#cent-mais #p-qual .qf-f,#cent-mais #p-audit>.au-w>.au-k{display:none!important}'
- +'#cent-mais .cent-s{background:var(--card);border:1px solid var(--line);border-radius:14px;min-width:0}'
- +'#cent-mais .cent-s>summary{list-style:none;cursor:pointer;display:block;position:relative;padding:16px 48px 16px 18px}#cent-mais .cent-s>summary::-webkit-details-marker{display:none}'
- +'#cent-mais .cent-s>summary::after{content:"";position:absolute;right:22px;top:22px;width:8px;height:8px;border-right:2px solid var(--gold-2);border-bottom:2px solid var(--gold-2);transform:rotate(45deg);transition:transform .15s}#cent-mais .cent-s[open]>summary::after{transform:rotate(225deg)}'
- +'#cent-mais .cent-s>summary b{display:block;font-size:15px;color:var(--gold)}#cent-mais .cent-s>summary span{display:block;margin-top:4px;font-weight:500;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}'
- +'#cent-mais .cent-s>.cent-b{padding:4px 18px 18px;min-width:0}.cent-h{margin:8px 0 0;font-size:15px;font-weight:800;color:var(--fg)}'
- +'#pg-x{display:grid;gap:12px;min-width:0}#pg-x .pg-in{margin:0;font-size:12.5px;line-height:1.6;color:var(--muted)}#pg-x .pg-in b{color:var(--gold-2)}'
- +'#pg-x .pg-lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}#pg-x .pg-lg i,#pg-x .pg-ln i.pg-dt{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle;flex:none}'
- +'#pg-x .ok{color:#1fbf4a}#pg-x .no{color:#ff5a5a}#pg-x .pa{color:#e8a33d}#pg-x .wt{color:var(--muted)}'
- +'#pg-x i.ok{background:#1fbf4a}#pg-x i.no{background:#ff5a5a}#pg-x i.pa{background:#e8a33d}#pg-x i.wt{background:var(--dim)}'
- +'#pg-x .wp-p.no{border-color:rgba(255,90,90,.6)}#pg-x .wp-p.pa{border-color:rgba(232,163,61,.6)}#pg-x .wp-p.ok{border-color:rgba(31,191,74,.6)}#pg-x .wp-p+.wp-p{margin-left:0}'
- +'#pg-x .pg-ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px;min-width:0}'
- +'#pg-x .pg-ch h4{margin:0 0 8px}#pg-x .pg-ch ul{display:grid;gap:8px}'
- +'#pg-x .pg-ln{display:grid;gap:3px;min-width:0}#pg-x .pg-ln .pg-t{display:flex;align-items:baseline;gap:0;font-weight:700;font-size:13.5px;color:var(--fg);overflow-wrap:anywhere}'
- +'#pg-x .pg-ln .pg-s{font-size:12.5px;font-weight:700}#pg-x .pg-ln .pg-d{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere;line-height:1.5}'
- +'#pg-x .pg-sub{margin:14px 0 6px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-2)}'
- +'#pg-x .pg-vz{font-size:13px;color:var(--muted)}#pg-x .wp-p{white-space:normal;max-width:100%;overflow-wrap:anywhere}';
-document.head.appendChild(st);
-function esc_(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function R$(v){try{return brlk(v)}catch(e){return 'R$ '+Math.round(+v||0).toLocaleString('pt-BR')}}
-function fval(k){var s=document.querySelector('#p-acomp select[data-af="acomp.'+k+'"]');return s?s.value:''}
-function lojas(){var s=document.querySelector('#p-acomp select[data-af="acomp.lj"]');if(!s)return [];
- return [].slice.call(s.options).filter(function(o){return o.value}).map(function(o){var p=o.text.split(' · ');return {k:o.value,n:p[0],g:p[1]||''}})}
-var ESP=/^(ativ|campanha ativa|veiculando|conta|campanha site|$)/i,PAU=/^(pausad|finaliz)/i;
-var STOP={de:1,do:1,da:1,dos:1,das:1,e:1,o:1,a:1,as:1,os:1,com:1,para:1,todas:1,todos:1,versoes:1,versao:1,campanha:1,nova:1,novo:1,geral:1,lp:1,site:1,search:1,display:1,rmkt:1,pmax:1,p:1,max:1,youtube:1,videos:1,video:1,jorlan:1,mes:1,anterior:1,ofertas:1,oferta:1,acoes:1,especiais:1,especial:1,plano:1,midia:1};
-function al(x){return peN(x).replace(/\bvendas? diretas?\b/g,'vd').replace(/\bsociais\b/g,'social').replace(/\bp max\b/g,'pmax').replace(/\bem i\b/g,'emi')}
-function stem(w){return w.length>=5&&!/\d/.test(w)?w.replace(/s$/,'').replace(/[aeo]$/,''):w}
-function toks(x){var w=al(x).split(' ').filter(Boolean),o=[];w.forEach(function(t){if(/^\d+$/.test(t)&&o.length&&!/\d$/.test(o[o.length-1]))o[o.length-1]+=t;else o.push(t)});
- var r=[];o.forEach(function(t){if(!STOP[t]&&!/^\d+$/.test(t)&&t.length>1){t=stem(t);if(r.indexOf(t)<0)r.push(t)}});return r}
-function cmp(a){return a._c||(a._c=al(a.n).replace(/ /g,''))}
-function sc(T,a){if(!T.length)return 0;var c=cmp(a);return T.filter(function(t){return c.indexOf(t)>=0}).length/T.length}
-function kind(a){var n=a.nn;if(/display|rmkt|remarket/.test(n))return 'display';if(/youtube|video|demand/.test(n))return 'youtube';if(/pmax|p max|performance max/.test(n))return 'pmax';return {S:'search',P:'pmax',G:'youtube',V:'dv',D:'display'}[a.t]||''}
-function tipoOk(p,a){var tp=peN(p[4]);if(a.ch==='g'){var want=['search','display','pmax','youtube'].filter(function(x){return tp.indexOf(x)>=0})[0];if(!want)return true;var k=kind(a);
-  return k===want||(k==='dv'&&(want==='display'||want==='youtube'))||(!k&&a.nn.indexOf(want)>=0)}
- var n=a.nn;if(/cadastro|lead/.test(tp))return /cadastro|lead|formul/.test(n);if(tp.indexOf('whats')>=0)return /whats|conversa|mensag/.test(n);
- if(/trafego|visita|perfil/.test(tp))return /trafego|visita|perfil|impuls|instagram|seguidor|social/.test(n);if(/envolv|engaj/.test(tp))return /engaj|envolv|interac/.test(n);
- if(/alcance|reconhec/.test(tp))return /alcance|reconhec|impacto|branding/.test(n);if(/video/.test(tp))return /video|thruplay|view/.test(n);return true}
-function achar(p,R){var C=R.filter(function(a){return a.ch===p[0]&&!a.rs}),ex=[];
- if(p[3]){var nn=peN(p[3]);ex=C.filter(function(a){return a.nn===nn});if(ex.some(function(a){return a.g3>0}))return {m:ex,q:1}}
- var T=toks(p[5]||''),TT=C.filter(function(a){return tipoOk(p,a)}),best=0;TT.forEach(function(a){a._s=sc(T,a);if(a._s>best)best=a._s});
- var forte=[];if(!T.length&&!String(p[5]||'').trim())forte=TT.filter(function(a){return a.ln===p[1]});else if(best===1||(best>=0.66&&T.length>=3))forte=TT.filter(function(a){return a._s===best});
- if(!forte.length&&best===0&&p[1]==='ALC')forte=TT.filter(function(a){return a.ln==='ALC'&&peN(p[4])});
- if(ex.length){var nv=forte.filter(function(a){return a.g3>0&&ex.indexOf(a)<0});return nv.length?{m:nv,q:1,tr:ex}:{m:ex,q:1}}
- if(forte.length)return {m:forte,q:1};
- var par=best>0?TT.filter(function(a){return a._s===best}):[];if(par.length)return {m:par,q:0,why:'nome'};
- var ot=T.length?C.filter(function(a){return sc(T,a)===1}):[];return {m:ot,q:0,why:'tipo'}}
-function linha(p,R,mOk){var ch=p[0];if(ch==='m'&&!mOk)return {c:'wt',s:'Sem leitura do Meta',d:'A conta Meta desta loja não está sendo lida.'};
- var st=String(p[2]||'').trim(),A=achar(p,R),m=A.m,on=m.filter(function(a){return a.g3>0}),gm=m.reduce(function(x,a){return x+a.g},0);
- var nm=function(L){return L.slice(0,2).map(function(a){return a.n}).join(' · ')+(L.length>2?' e mais '+(L.length-2):'')};
- var falta=A.q?'':A.why==='tipo'?' (tipo diferente do da planilha: '+String(p[4]||'')+')':' (nome diferente do da planilha)';
- if(PAU.test(st)){if(on.length&&A.q)return {c:'pa',s:'Rodando, mas a planilha diz '+st.toLowerCase(),d:'Campanha: '+nm(on)+' · investiu '+R$(on.reduce(function(x,a){return x+a.g3},0))+' nos últimos 3 dias'};
-  return {c:'ok',s:st+' na planilha e parada na conta',d:gm&&A.q?'Investiu '+R$(gm)+' no mês antes de parar':'Sem investimento nos últimos 3 dias'}}
- if(/site seminovos/i.test(st))return {c:'wt',s:'Na conta do site de Seminovos',d:'A planilha põe esta linha na conta do site de Seminovos, fora desta conta'};
- if(!ESP.test(st)){if(on.length&&A.q)return {c:'ok',s:'Feito',d:'Planilha: '+st+' · Campanha: '+nm(on)+' · '+R$(gm)+' no mês'};return {c:'wt',s:st+' (planilha)',d:'Ainda não precisa estar no ar'}}
- if(!A.q&&on.length)return {c:'pa',s:A.why==='tipo'?'Conferir: campanha do produto com outro tipo':'Conferir: só campanha parecida',d:'Campanha: '+nm(on)+falta+' · '+R$(gm)+' no mês'};
- if(on.length&&A.tr)return {c:'ok',s:'Feito em outra campanha',d:'Rodando: '+nm(on)+' · '+R$(gm)+' no mês. A campanha da planilha ('+nm(A.tr)+') parou.'};
- if(on.length)return {c:'ok',s:'Feito',d:'Campanha: '+nm(on)+' · '+R$(gm)+' no mês'};
- if(m.length&&A.q)return {c:'pa',s:'Parado',d:'Campanha: '+nm(m)+' · investiu '+R$(gm)+' no mês, nada nos últimos 3 dias'};
- return {c:'no',s:'Não feito',d:'Nenhuma campanha investindo na conta para esta linha'}}
-function loja(L){var P={};try{P=(PLDB||{})[L.k]||{}}catch(e){}var MS=peMes();
- if(!(+P.verba>0)||(P.mes||'')!==MS.k)return {L:L,np:1};
- var A=peAct(L.k),R=A.R,mOk=!(A.full&&!A.hm),pc=(Array.isArray(P.pc)?P.pc:[]).filter(function(p){return +p[6]>0});
- var out={L:L,P:P,g:[],m:[],fg:[],fm:[]};
- pc.forEach(function(p){var r=linha(p,R,mOk);(p[0]==='g'?out.g:out.m).push({p:p,r:r})});
- R.filter(function(a){return a.g7>0&&!a.rs&&!pc.some(function(p){var A=achar(p,R);return A.m.indexOf(a)>=0})}).sort(function(a,b){return b.g-a.g}).forEach(function(a){if(a.ch==='m'&&!mOk)return;(a.ch==='g'?out.fg:out.fm).push(a)});
- return out}
-function cnt(a,c){return a.filter(function(x){return x.r.c===c}).length}
-function pil(nm,a,f,show){if(!show)return '';if(!a.length&&!f.length)return '<span class="wp-p wt">'+nm+': sem linha na planilha</span>';
- var n=cnt(a,'no'),pa=cnt(a,'pa'),ok=cnt(a,'ok'),c=n?'no':pa||f.length?'pa':'ok';
- var t=[ok+' feito'+(ok===1?'':'s')];if(n)t.push(n+' não feito'+(n===1?'':'s'));if(pa)t.push(pa+' parado'+(pa===1?'':'s')+' ou divergente'+(pa===1?'':'s'));if(f.length)t.push(f.length+' fora da planilha');
- return '<span class="wp-p '+c+'">'+nm+': '+t.join(' · ')+'</span>'}
-var ORD={no:0,pa:1,wt:3,ok:2};
-function col(nm,a,f){var s=a.slice().sort(function(x,y){return ORD[x.r.c]-ORD[y.r.c]});
- return '<div><h4>'+nm+'</h4>'+(s.length?'<ul>'+s.map(function(x){var p=x.p,t=[p[5]||p[3]||'Sem produto',p[4]].filter(Boolean).join(' · ');
-  return '<li class="pg-ln"><span class="pg-t"><i class="pg-dt '+x.r.c+'"></i>'+esc_(t)+'</span><span class="pg-s '+x.r.c+'">'+esc_(x.r.s)+'</span><span class="pg-d">Planilha: '+esc_(LN[p[1]]||p[1])+' · '+esc_(String(p[2]||'sem situação'))+' · '+R$(+p[6]||0)+' no mês'+(p[3]?' · campanha na planilha: '+esc_(p[3]):'')+'</span><span class="pg-d">'+esc_(x.r.d)+'</span></li>'}).join('')+'</ul>':'<p class="pg-vz">Nenhuma linha de '+nm+' na planilha.</p>')
-  +(f.length?'<p class="pg-sub">Investindo e fora da planilha</p><ul>'+f.map(function(a){return '<li class="pg-ln"><span class="pg-t"><i class="pg-dt pa"></i>'+esc_(a.n)+'</span><span class="pg-d">'+R$(a.g)+' no mês · '+R$(a.g7)+' nos últimos 7 dias</span></li>'}).join('')+'</ul>':'')+'</div>'}
-var SIG='';
-function render(force){var a=document.getElementById('p-acomp');if(!a)return;var w=a.querySelector(':scope>.au-w')||a,f=w.querySelector(':scope>.wp-f');if(!f)return;
- var x=document.getElementById('pg-x');var pl=fval('pl');
- var sig=[fval('pr'),fval('ge'),fval('ma'),fval('lj'),pl,(typeof CNS!=='undefined'&&CNS.upd)||'',(function(){try{return Object.keys(PLDB||{}).length}catch(e){return 0}})()].join('|');
- if(x&&x.previousElementSibling===f&&sig===SIG&&!force)return;SIG=sig;
- if(!x){x=document.createElement('section');x.id='pg-x'}if(x.previousElementSibling!==f)f.after(x);
- var LS=lojas().filter(function(L){return (!fval('lj')||L.k===fval('lj'))&&(!fval('pr')||PR[L.k]===fval('pr'))&&(!fval('ma')||MA[L.k]===fval('ma'))&&(!fval('ge')||L.g===fval('ge'))});
- var sG=pl!=='Meta',sM=pl!=='Google',one=LS.length===1,MS=peMes(),datas={};
- var body=LS.map(function(L){var o=loja(L);
-  if(o.np)return '<details class="wp-c"'+(one?' open':'')+'><summary><span class="wp-n">'+esc_(L.n)+'</span><span class="wp-g">'+esc_(L.g)+'</span><span class="wp-p wt">Planilha de '+MS.n+' não preenchida</span></summary><div class="wp-b"><p>A gerente ainda não preencheu a planilha do mês. Sem planilha não há o que conferir nas contas.</p></div></details>';
-  try{var li=peLida(o.P);if(li.d)datas[li.d]=1}catch(e){}
-  return '<details class="wp-c"'+(one?' open':'')+'><summary><span class="wp-n">'+esc_(L.n)+'</span><span class="wp-g">'+esc_(L.g)+'</span>'+pil('Google',o.g,o.fg,sG)+pil('Meta',o.m,o.fm,sM)+'</summary><div class="wp-b"><div class="pg-ch">'+(sG?col('Google',o.g,o.fg):'')+(sM?col('Meta',o.m,o.fm):'')+'</div></div></details>'}).join('');
- var up=(typeof CNS!=='undefined'&&CNS.upd)||'';
- x.innerHTML='<h3 class="cent-h">Planilha da gerente × contas</h3><p class="pg-in">Cada linha da planilha de '+MS.n+' de cada gerente, no Google e no Meta, e o que a agência fez na conta. Contas lidas até <b>'+esc_(up)+'</b>'+(Object.keys(datas).length?' · planilhas lidas em <b>'+esc_(Object.keys(datas).join(' e '))+'</b>':'')+'.</p>'
-  +'<div class="pg-lg"><span><i class="ok"></i>Feito: campanha investindo nos últimos 3 dias</span><span><i class="pa"></i>Parado ou divergente: campanha parou, roda contra a planilha ou investe fora dela</span><span><i class="no"></i>Não feito: nenhuma campanha na conta</span><span><i class="wt"></i>Aguardando oferta ou em criação na planilha</span></div>'
-  +'<div class="wp-l">'+(body||'<p class="pg-vz">Nenhuma loja no filtro.</p>')+'</div><h3 class="cent-h">Correções pedidas à agência · Passos 1 a 7</h3>'}
-function tab(){var t=document.querySelector('#topnav [aria-selected="true"]');return t?t.dataset.k:''}
-function abrir(g){var d=document.querySelector('#cent-mais details[data-cg="'+g+'"]');if(d){d.open=true;setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'start'})},60)}}
-function monta(){var a=document.getElementById('p-acomp');if(!a)return false;if(document.getElementById('cent-mais'))return true;
- for(var i=0;i<OUT.length;i++)if(!document.getElementById('p-'+OUT[i]))return false;
- var w=document.createElement('div');w.id='cent-mais';
- w.innerHTML='<h3 class="cent-h">Mais detalhes</h3>'+OUT.map(function(g){return '<details class="cent-s" data-cg="'+g+'"><summary><b>'+NM[g][0]+'</b><span>'+NM[g][1]+'</span></summary><div class="cent-b"></div></details>'}).join('');
- a.parentNode.insertBefore(w,a.nextSibling);
- OUT.forEach(function(g){var p=document.getElementById('p-'+g);w.querySelector('details[data-cg="'+g+'"] .cent-b').appendChild(p);p.hidden=false});
- return true}
-/* Auditoria: some o que repete os passos e o bloco da planilha */
-function limpaAud(){var a=document.getElementById('p-audit');if(!a)return;[].forEach.call(a.querySelectorAll('details.au-s'),function(d){var s=d.querySelector('summary');var t=s?s.textContent.trim():'';if(/^(Prioridades|Resumo por conta)/.test(t)&&d.style.display!=='none')d.style.display='none'})}
-function setS(s,v){if(!s)return;var nv=[].some.call(s.options,function(o){return o.value===v})?v:'';if(s.value===nv)return;s.value=nv;s.dispatchEvent(new Event('change',{bubbles:true}))}
-function prop(){['pr','ge','ma','lj'].forEach(function(k){var v=fval(k);setS(document.querySelector('#p-audit select[data-af="audit.'+k+'"]'),v);setS(document.querySelector('#p-qual select[data-qf="'+k+'"]'),v)})}
-document.addEventListener('change',function(e){var s=e.target;if(s&&s.dataset&&/^acomp\./.test(s.dataset.af||'')){setTimeout(prop,0);setTimeout(function(){render(1)},0)}});
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-goqual]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();abrir('qual')},true);
-var busy=0;
-function fix(){if(busy)return;busy=1;try{
-  if(!monta())return;
-  var k=tab();if(ALLOFF.indexOf(k)>=0){var q=document.getElementById('t-acomp');if(q)q.click();if(OUT.indexOf(k)>=0)abrir(k)}
-  OUT.forEach(function(g){var p=document.getElementById('p-'+g);if(p&&p.hidden)p.hidden=false});
-  limpaAud();
-  var a=document.getElementById('p-acomp');if(a&&!a.hidden)render(0);
-  var b=document.querySelector('#p-acomp [data-goqual]');if(b&&b.textContent!=='Ver a Qualificação aqui embaixo')b.textContent='Ver a Qualificação aqui embaixo';
-  var o=document.querySelectorAll('#p-acomp .ap-8 .ap-o');for(var i=0;i<o.length;i++){var x=o[i].textContent;if(x.indexOf('na aba Qualificação')>=0)o[i].textContent=x.replace('Os itens estão na aba Qualificação, pílulas Meta Ads, Google Ads e Checklist.','Os itens estão no bloco Qualificação, no fim desta página.')}
-  var tx=document.querySelectorAll('#p-acomp .ap-o');for(var j=0;j<tx.length;j++){var y=tx[j].textContent;if(y.indexOf('abas WhatsApp e Duotalk mostrarem 100%')>=0)tx[j].textContent=y.replace('Pronto quando as abas WhatsApp e Duotalk mostrarem 100%.','Pronto quando todos os itens deste passo estiverem feitos.')}
-  var n=document.querySelectorAll('#cent-mais .au-nt');for(var m=0;m<n.length;m++){var z=n[m].textContent;if(z.indexOf('na aba Acompanhamento')>=0)n[m].textContent=z.replace('na aba Acompanhamento','nos passos acima')}
- }catch(e){console.warn('v-cent',e)}finally{busy=0}}
-fix();document.addEventListener('DOMContentLoaded',fix);window.addEventListener('load',fix);
-window.CENT_LOJA=function(k,n,g){return loja({k:k,n:n,g:g||""})};/* usado pelo v-acs (23/12) */
-setInterval(fix,400);document.addEventListener('click',function(){setTimeout(fix,80)},true);
-})();
-</script>
-<script id="v-acs">/* v-acs (Zan 23/12/2026 13h40: "vamos simplificar o acompanhamento... deixe o filtro de marca / região / gerente. Os cards só abrem quando a gente seleciona marca / região / gerente nessa sequência... duas colunas uma pra google e outra meta... o que queremos ver é o que precisa ser feito de ajuste nas contas e se realmente foi feito").
-   Acompanhamento simples: filtro Região > Gerente > Marca (um libera o outro). Só com a marca escolhida abre o card da loja, com duas colunas, Google e Meta.
-   Cada coluna: 1) ajustes pedidos à agência (itens do v-aud-js, check salvo no Supabase + releitura da conta) e 2) cada linha da planilha da gerente x conta (window.CENT_LOJA do v-cent).
-   A página antiga (filtros, passos 1 a 7, Qualificação e Auditoria) fica escondida, não apagada. Não age no link do Checklist. Fonte: /mnt/project-files/jorlan/acompanhamento-simples-2026-12-23/. */
-(function(){
-if(window.MPJ_MODO==='checklist')return;
-var ARV=[['Goiânia',[['Vanessa Silva',[['chev-go','Chevrolet Goiânia']]]]],
- ['Belo Horizonte',[['Gabriela Van Petten',[['chev-bh','Chevrolet BH'],['gac-bh','GAC BH']]],['Raíssa Rezende',[['gee-bh','Geely BH'],['ren-bh','Renault BH'],['kia','Kia BH']]]]],
- ['Brasília DF',[['Yanka Marinho',[['gwm','GWM Brasília']]],['Rafaela Paulino (Férias)',[['orca','Orca'],['chev-df','Chevrolet DF e Valparaíso'],['gac-df','GAC DF'],['ren-df','Renault DF']]],['Jaíne Ferro (Férias)',[['gee-df','Geely DF - Giovanna'],['hd','Harley - Matheus'],['hon','Honda (Jorlan Plaza) - Matheus']]]]]];
-var PN={1:'Conversões e região do Google',2:'Phonetrack',3:'Números e WhatsApp',4:'Anúncios com erro',5:'Nome, UTM e tracking',6:'Formulários do Meta',7:'Verba igual à planilha'};
-var F={r:'',g:'',m:''},IT=null,SB='',SK='',CH='',CK={},CKst='carregando',QUEM='',SIG='';
-try{QUEM=localStorage.getItem('aud-quem')||''}catch(e){}
-var AN=['Ana Paula','Enio','John Vitor','Vinícius Dutra','Eliane (Azzurra)','Vanessa (Azzurra)','Zan'];
-var st=document.createElement('style');st.id='v-acs-css';
-st.textContent='#p-acomp{display:none!important}#cent-mais{display:none!important}#p-acomp[hidden]~#acs{display:none!important}'
- +'#acs{display:grid;gap:18px;min-width:0}#acs .wp-f{grid-template-columns:repeat(3,minmax(0,1fr))}#acs select:disabled{opacity:.45;cursor:not-allowed}'
- +'#acs .wp-f{display:grid;gap:12px;margin:0}#acs .wp-f label{display:grid;gap:6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);min-width:0}'
- +'#acs .wp-f select{font:600 14px var(--f);color:var(--fg);background:var(--card-2);border:1px solid var(--line-2);border-radius:8px;padding:11px 12px;width:100%;min-width:0;text-transform:none;letter-spacing:0}#acs .acs-q{grid-template-columns:minmax(0,360px)!important}'
- +'#acs .acs-in{margin:0;font-size:13px;line-height:1.6;color:var(--muted)}#acs .acs-in b{color:var(--gold-2)}'
- +'#acs .acs-vz{background:var(--card);border:1px dashed var(--line-2,var(--line));border-radius:14px;padding:28px 20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6}'
- +'#acs .acs-vz b{display:block;color:var(--fg);font-size:15px;margin-bottom:4px}'
- +'#acs .acs-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0;display:grid;gap:16px}'
- +'#acs .acs-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;min-width:0}#acs .acs-h b{font-size:19px;color:var(--gold);overflow-wrap:anywhere}#acs .acs-h span{font-size:13px;font-weight:600;color:var(--muted)}'
- +'#acs .acs-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;min-width:0}@media (max-width:760px){#acs .acs-cols,#acs .wp-f{grid-template-columns:minmax(0,1fr)}}'
- +'#acs .acs-col{background:var(--card-2,var(--bg));border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0;display:grid;gap:12px;align-content:start}'
- +'#acs .acs-ct{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}#acs .acs-ct h4{margin:0;font-size:17px;color:var(--fg)}'
- +'#acs .acs-pl{font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:normal}'
- +'#acs .acs-bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}#acs .acs-bar i{display:block;height:100%;background:#1fbf4a;border-radius:99px}'
- +'#acs .acs-sb{margin:6px 0 0;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-2)}'
- +'#acs ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}'
- +'#acs li{position:relative;display:grid;gap:4px;padding:10px 12px 10px 32px;border:1px solid var(--line);border-radius:10px;min-width:0}'
- +'#acs li>i{position:absolute;left:13px;top:16px;width:10px;height:10px;border-radius:50%}'
- +'#acs li .t{font-size:13.5px;font-weight:600;color:var(--fg);line-height:1.5;overflow-wrap:anywhere}'
- +'#acs li .s{font-size:12.5px;font-weight:700}#acs li .d{font-size:12px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}'
- +'#acs .ok{color:#1fbf4a}#acs .no{color:#ff5a5a}#acs .pa{color:#e8a33d}#acs .wt{color:var(--muted)}'
- +'#acs i.ok{background:#1fbf4a}#acs i.no{background:#ff5a5a}#acs i.pa{background:#e8a33d}#acs i.wt{background:var(--dim,var(--muted))}'
- +'#acs .acs-pl.ok{border-color:rgba(31,191,74,.6)}#acs .acs-pl.no{border-color:rgba(255,90,90,.6)}#acs .acs-pl.pa{border-color:rgba(232,163,61,.6)}'
- +'#acs .acs-ac{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;min-width:0}#acs .acs-ac input{flex:1 1 160px;min-width:0;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:12.5px}'
- +'#acs .acs-b{appearance:none;border:1px solid var(--gold);background:none;color:var(--gold-2);border-radius:8px;padding:7px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}#acs .acs-b.un{border-color:var(--line);color:var(--muted)}#acs .acs-b:disabled{opacity:.6;cursor:wait}'
- +'#acs .acs-q select.err{outline:2px solid #ff5a5a}#acs .acs-e{font-size:13px;color:var(--muted);margin:0}';
-document.head.appendChild(st);
-function E(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function R$(v){try{return brlk(v)}catch(e){return 'R$ '+Math.round(+v||0).toLocaleString('pt-BR')}}
-function dt(s){try{var d=new Date(s);return d.toLocaleDateString('pt-BR')+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
-/* lê itens, Supabase e chave do próprio bloco v-aud-js, para nunca ficar desatualizado */
-function ler(){if(IT)return true;var el=document.getElementById('v-aud-js');if(!el)return false;var s=el.textContent;
- var i=s.indexOf('IT=[');if(i<0)return false;i+=3;var d=0,q=0,j;
- for(j=i;j<s.length;j++){var c=s[j];if(q){if(c==='\\'){j++;continue}if(c==='"')q=0;continue}if(c==='"'){q=1;continue}if(c==='[')d++;else if(c===']'){d--;if(!d)break}}
- try{IT=JSON.parse(s.slice(i,j+1))}catch(e){console.warn('v-acs IT',e);IT=[];return false}
- var m=s.match(/const SB='([^']*)',SK='([^']*)',CH='([^']*)'/);if(m){SB=m[1];SK=m[2];CH=m[3]}
- carregar();return true}
-function pode(){return !!CH&&CH.indexOf('__')!==0}
-function api(fn,b){return fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(function(r){if(!r.ok)return r.text().then(function(t){throw new Error(t)});return r.json()})}
-function carregar(){if(!SB){CKst='erro';return}api('acomp_lista').then(function(r){CK=r||{};CKst='ok';render(1)}).catch(function(e){CKst='erro';console.warn('v-acs',e);render(1)})}
-function gers(){var r=ARV.filter(function(x){return x[0]===F.r})[0];return r?r[1]:[]}
-function marcas(){var g=gers().filter(function(x){return x[0]===F.g})[0];return g?g[1]:[]}
-function sel(k,lab,all,ops,dis){return '<label>'+lab+'<select data-acs="'+k+'"'+(dis?' disabled':'')+'><option value="">'+all+'</option>'+ops.map(function(o){return '<option value="'+E(o[0])+'"'+(o[0]===F[k]?' selected':'')+'>'+E(o[1])+'</option>'}).join('')+'</select></label>'}
-function auto(){if(F.r&&!F.g&&gers().length===1)F.g=gers()[0][0];if(F.g&&!F.m&&marcas().length===1)F.m=marcas()[0][0]}
-/* status de um ajuste: feito se a agência marcou ou se a releitura da conta já mostra corrigido */
-function stA(i){var c=CK[i.id],r=i.rl||'',conf=/^(Corrigido|Em dia)/.test(r);
- if(c&&c.f)return {c:'ok',s:'Feito · marcado por '+(c.p||'agência')+' em '+dt(c.e)+(conf?' · conferido na conta':'')};
- if(conf)return {c:'ok',s:'Feito · conferido na conta'};
- if(/^Quase/.test(r))return {c:'pa',s:'Quase feito'};
- return {c:'no',s:'Não feito'}}
-function liA(i){var a=stA(i),c=CK[i.id];
- var nota=i.rl&&!/^Item novo/.test(i.rl)?'<span class="d">Conta: '+E(i.rl)+'</span>':'';
- return '<li><i class="'+a.c+'"></i><span class="t">'+E(i.t)+'</span><span class="s '+a.c+'">'+E(a.s)+'</span>'
-  +(i.cp?'<span class="d">Campanha: '+E(i.cp)+'</span>':'')+nota
-  +(c&&c.o?'<span class="d">Observação: '+E(c.o)+'</span>':'')
-  +'<span class="d">'+E(PN[i.p]||'')+' · '+E(i.an||'')+'</span>'
-  +(pode()?'<span class="acs-ac"><input type="text" maxlength="300" placeholder="Observação (opcional)" data-acs-o="'+E(i.id)+'" aria-label="Observação"><button type="button" class="acs-b'+(c&&c.f?' un':'')+'" data-acs-b="'+E(i.id)+'">'+(c&&c.f?'Desfazer':'Marcar como feito')+'</button></span>':'')+'</li>'}
-var NC={ok:'Feito',no:'Não feito',pa:'Parado ou divergente',wt:'Aguardando'};
-function liP(x){var p=x.p,r=x.r,t=[p[5]||p[3]||'Sem produto',p[4]].filter(Boolean).join(' · ');
- return '<li><i class="'+r.c+'"></i><span class="t">'+E(t)+'</span><span class="s '+r.c+'">'+E(r.s)+'</span><span class="d">Planilha: '+E(String(p[2]||'sem situação'))+' · '+R$(+p[6]||0)+' no mês</span><span class="d">'+E(r.d)+'</span></li>'}
-var ORD={no:0,pa:1,ok:2,wt:3};
-function col(nm,its,pl,fora,np){
- var a=its.map(function(i){return {i:i,r:stA(i)}}).sort(function(x,y){return ORD[x.r.c]-ORD[y.r.c]});
- var b=(pl||[]).slice().sort(function(x,y){return ORD[x.r.c]-ORD[y.r.c]});
- var tot=a.length+b.filter(function(x){return x.r.c!=='wt'}).length,ok=a.filter(function(x){return x.r.c==='ok'}).length+b.filter(function(x){return x.r.c==='ok'}).length,pct=tot?Math.round(100*ok/tot):0;
- var c=!tot?'wt':ok===tot?'ok':ok?'pa':'no';
- return '<div class="acs-col"><div class="acs-ct"><h4>'+nm+'</h4><span class="acs-pl '+c+'">'+ok+' de '+tot+' feitos</span></div><div class="acs-bar" aria-hidden="true"><i style="width:'+pct+'%"></i></div>'
-  +'<p class="acs-sb">Ajustes pedidos à agência</p>'+(a.length?'<ul>'+a.map(function(x){return liA(x.i)}).join('')+'</ul>':'<p class="acs-e">Nenhum ajuste pedido no '+nm+'.</p>')
-  +'<p class="acs-sb">Planilha da gerente × conta</p>'+(np?'<p class="acs-e">'+E(np)+'</p>':b.length?'<ul>'+b.map(liP).join('')+'</ul>':'<p class="acs-e">Nenhuma linha de '+nm+' na planilha.</p>')
-  +(fora&&fora.length?'<p class="acs-sb">Investindo fora da planilha</p><ul>'+fora.map(function(a){return '<li><i class="pa"></i><span class="t">'+E(a.n)+'</span><span class="d">'+R$(a.g)+' no mês · '+R$(a.g7)+' nos últimos 7 dias</span></li>'}).join('')+'</ul>':'')+'</div>'}
-function card(k,nome){var its=(IT||[]).filter(function(i){return i.k===k});var o=null,np='';
- try{if(typeof window.CENT_LOJA==='function')o=window.CENT_LOJA(k,nome,F.g)}catch(e){console.warn('v-acs planilha',e)}
- if(!o)np='Carregando a planilha...';else if(o.np)np='A gerente ainda não preencheu a planilha do mês.';
- return '<div class="acs-c"><div class="acs-h"><b>'+E(nome)+'</b><span>'+E(F.g)+' · '+E(F.r)+'</span></div><div class="acs-cols">'
-  +col('Google',its.filter(function(i){return i.ca==='Google'}),o&&!o.np?o.g:[],o&&!o.np?o.fg:[],np)
-  +col('Meta',its.filter(function(i){return i.ca==='Meta'}),o&&!o.np?o.m:[],o&&!o.np?o.fm:[],np)+'</div></div>'}
-function host(){var a=document.getElementById('p-acomp');if(!a)return null;var x=document.getElementById('acs');
- if(!x){x=document.createElement('section');x.id='acs';x.setAttribute('aria-label','Acompanhamento da agência')}
- if(x.previousElementSibling!==a)a.after(x);return x}
-function render(force){var a=document.getElementById('p-acomp');if(!a||a.hidden)return;if(!ler())return;var x=host();if(!x)return;
- var up=(typeof CNS!=='undefined'&&CNS.upd)||'',pl=0;try{pl=Object.keys(PLDB||{}).length}catch(e){}
- var sig=[F.r,F.g,F.m,CKst,up,pl,!!window.CENT_LOJA,Object.keys(CK).length].join('|');if(sig===SIG&&!force&&x.firstChild)return;SIG=sig;
- auto();var gs=gers(),ms=marcas(),lj=ms.filter(function(l){return l[0]===F.m})[0];
- var aviso=CKst==='carregando'?'<p class="acs-in">Carregando o que a agência já marcou...</p>':CKst==='erro'?'<p class="acs-in">Não foi possível carregar as marcações da agência agora. Os ajustes aparecem pela releitura das contas.</p>':'';
- var quem=pode()&&lj?'<div class="wp-f acs-q"><label>Quem está marcando<select data-acs-q class="'+(x.dataset.err?'err':'')+'"><option value="">Escolha seu nome</option>'+AN.map(function(n){return '<option'+(n===QUEM?' selected':'')+'>'+E(n)+'</option>'}).join('')+'</select></label></div>':'';
- x.innerHTML='<p class="acs-in">O que precisa ser ajustado em cada conta, no Google e no Meta, e se foi feito. <b>Feito</b> = a agência marcou ou a releitura da conta já mostra a correção. Contas lidas até <b>'+E(up)+'</b>.</p>'
-  +'<div class="wp-f">'+sel('r','Região','Escolha a região',ARV.map(function(r){return [r[0],r[0]]}),false)+sel('g','Gerente',F.r?'Escolha a gerente':'Escolha a região antes',gs.map(function(g){return [g[0],g[0]]}),!F.r)+sel('m','Marca',F.g?'Escolha a marca':'Escolha a gerente antes',ms.map(function(m){return [m[0],m[1]]}),!F.g)+'</div>'
-  +quem+aviso+(lj?card(lj[0],lj[1]):'<div class="acs-vz"><b>Escolha a região, a gerente e a marca, nessa ordem</b>O card da loja abre com o Google e o Meta lado a lado.</div>')}
-document.addEventListener('change',function(e){var s=e.target;if(!s||!s.dataset)return;
- if(s.dataset.acs){var k=s.dataset.acs;F[k]=s.value;if(k==='r'){F.g='';F.m=''}if(k==='g')F.m='';render(1)}
- else if(s.hasAttribute('data-acs-q')){QUEM=s.value;try{localStorage.setItem('aud-quem',QUEM)}catch(e){}var h=document.getElementById('acs');if(h)delete h.dataset.err;s.classList.remove('err')}},true);
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-acs-b]');if(!b)return;e.preventDefault();e.stopPropagation();
- var id=b.dataset.acsB,i=(IT||[]).filter(function(x){return x.id===id})[0];if(!i)return;
- if(!QUEM){var q=document.querySelector('[data-acs-q]');if(q){q.classList.add('err');q.focus()}b.textContent='Escolha seu nome no topo';return}
- var ob=document.querySelector('[data-acs-o="'+CSS.escape(id)+'"]'),o=ob&&ob.value.trim()||null,novo=!(CK[id]&&CK[id].f);b.disabled=true;b.textContent='Salvando...';
- api('acomp_marcar',{chave:CH,item:id,conta:i.k,frente:i.fr,feito:novo,por:QUEM,obs:o}).then(function(){CK[id]={f:novo,p:QUEM,o:o,e:new Date().toISOString()};render(1);carregar()})
-  .catch(function(err){console.warn('v-acs',err);b.disabled=false;b.textContent='Não salvou, tente de novo'})},true);
-setInterval(function(){try{render(0)}catch(e){console.warn('v-acs',e)}},500);
-})();
-</script>
 <style id="v-pct-css">.vx-ldt .vx-pct{font-weight:600;color:var(--muted);white-space:nowrap}.vx-ldt span>b{white-space:nowrap}.vx-ldt>span{white-space:nowrap}</style>
 <script id="v-div">
 /* v-div (Zan 23/12/2026: "Na estrutura de campanhas oq eu quero ver é isso.. quero ver essa divisão por cada conta"): na pílula Estrutura de Campanha
@@ -15825,6 +15567,268 @@ document.addEventListener('click',function(){setTimeout(fix,80)},true);
 (function(){
 if(!window.LOJA_OK||window.LOJA_FIXA||window.MPJ_MODO!=='checklist')return;
 var st=document.createElement('style');st.id='v-chk2-css';st.textContent='#p-acomp>.au-w>.au-k,#p-acomp>.au-w>.au-an{display:none!important}';document.head.appendChild(st);
+})();
+</script>
+<script id="v-cent">/* v-cent (Zan 22/12/2026 00h08: "vamos trabalhar só com esse aqui e centralizar tudo. Tudo da Mídia Paga vc mantém e centralize o restante na aba de Acompanhamento. Retire informações repetidas. A ideia é que a gente tenha de forma simplificada tudo que foi feito nas contas de acordo com a planilha das gerentes. Se não foi feito vamos saber também.. em todas as contas tanto em Google quanto em Meta").
+   Menu: Mídia Paga (igual) + Acompanhamento. Auditoria, Qualificação, WhatsApp e Duotalk saem do menu e entram no Acompanhamento.
+   Acompanhamento, de cima para baixo:
+   1. "Planilha da gerente × contas": cada linha da planilha de cada loja (plano_linhas.pc), Google e Meta, com Feito / Parado / Não feito pelo que a conta investiu (peAct e peMatch do v-pe-js; mesmo critério do Planejado x executado), e as campanhas que investem fora da planilha.
+   2. Passos 1 a 7 (correções pedidas à agência, com o botão de feito). Sem os cards de números do topo (Zan 22/12 00h04: "apague agora").
+   3. Blocos retráteis fechados: Qualificação · Passo 8 e Auditoria 21/12 (só as explicações e o detalhe por conta).
+   Retirado por repetir: abas WhatsApp e Duotalk (cada pendência já é item do Passo 3), Prioridades, números do topo e "Resumo por conta" da Auditoria (os passos e o bloco 1 cobrem).
+   Não age no link do Checklist (MPJ_MODO 'checklist'), que segue com as 5 abas. Gerado por /mnt/project-files/jorlan/centralizar-acompanhamento-2026-12-22/. */
+(function(){
+if(window.MPJ_MODO==='checklist')return;
+var OUT=['qual','audit'],GONE=['whatsapp','duotalk'],ALLOFF=OUT.concat(GONE);
+var NM={qual:['Qualificação · Passo 8','briefing de cada gerente e a segmentação de Meta e Google por loja, com itens para marcar'],audit:['Auditoria 21/12','explicações (conversões do Google, DealerUp, Duotalk) e o detalhe por conta']};
+var PR={'chev-go':'Goiânia','chev-bh':'Belo Horizonte','gac-bh':'Belo Horizonte','gee-bh':'Belo Horizonte','ren-bh':'Belo Horizonte','kia':'Belo Horizonte','orca':'Brasília','chev-df':'Brasília','gac-df':'Brasília','ren-df':'Brasília','gee-df':'Brasília','hd':'Brasília','hon':'Brasília','gwm':'Brasília'};
+var MA={'chev-go':'Chevrolet','chev-bh':'Chevrolet','orca':'Chevrolet','chev-df':'Chevrolet','gac-bh':'GAC','gac-df':'GAC','gee-bh':'Geely','gee-df':'Geely','ren-bh':'Renault','ren-df':'Renault','kia':'Kia','hd':'Harley-Davidson','hon':'Honda','gwm':'GWM'};
+var LN={DVN:'Novos',INST:'Institucional',DVU:'Seminovos',DVS:'Serviços',VD:'Venda Direta',ALC:'Marca e alcance',CONS:'Consórcio',ECOM:'E-commerce'};
+var st=document.createElement('style');st.id='v-cent-css';
+st.textContent=ALLOFF.map(function(g){return '.snav li.sn-g[data-g="'+g+'"]'}).join(',')+'{display:none!important}'
+ +'#p-acomp>.au-w>.au-k,#p-acomp>.au-w>.au-an{display:none!important}'
+ +'#p-acomp[hidden]~#cent-mais{display:none!important}#cent-mais{display:grid;gap:12px;margin-top:22px;min-width:0}'
+ +'#cent-mais .pane[hidden],#cent-mais #p-qual[hidden],#cent-mais #p-audit[hidden]{display:block!important}#cent-mais .pane{padding:0;margin:0}'
+ +'#cent-mais .au-f,#cent-mais #p-qual .qf-f,#cent-mais #p-audit>.au-w>.au-k{display:none!important}'
+ +'#cent-mais .cent-s{background:var(--card);border:1px solid var(--line);border-radius:14px;min-width:0}'
+ +'#cent-mais .cent-s>summary{list-style:none;cursor:pointer;display:block;position:relative;padding:16px 48px 16px 18px}#cent-mais .cent-s>summary::-webkit-details-marker{display:none}'
+ +'#cent-mais .cent-s>summary::after{content:"";position:absolute;right:22px;top:22px;width:8px;height:8px;border-right:2px solid var(--gold-2);border-bottom:2px solid var(--gold-2);transform:rotate(45deg);transition:transform .15s}#cent-mais .cent-s[open]>summary::after{transform:rotate(225deg)}'
+ +'#cent-mais .cent-s>summary b{display:block;font-size:15px;color:var(--gold)}#cent-mais .cent-s>summary span{display:block;margin-top:4px;font-weight:500;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}'
+ +'#cent-mais .cent-s>.cent-b{padding:4px 18px 18px;min-width:0}.cent-h{margin:8px 0 0;font-size:15px;font-weight:800;color:var(--fg)}'
+ +'#pg-x{display:grid;gap:12px;min-width:0}#pg-x .pg-in{margin:0;font-size:12.5px;line-height:1.6;color:var(--muted)}#pg-x .pg-in b{color:var(--gold-2)}'
+ +'#pg-x .pg-lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}#pg-x .pg-lg i,#pg-x .pg-ln i.pg-dt{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle;flex:none}'
+ +'#pg-x .ok{color:#1fbf4a}#pg-x .no{color:#ff5a5a}#pg-x .pa{color:#e8a33d}#pg-x .wt{color:var(--muted)}'
+ +'#pg-x i.ok{background:#1fbf4a}#pg-x i.no{background:#ff5a5a}#pg-x i.pa{background:#e8a33d}#pg-x i.wt{background:var(--dim)}'
+ +'#pg-x .wp-p.no{border-color:rgba(255,90,90,.6)}#pg-x .wp-p.pa{border-color:rgba(232,163,61,.6)}#pg-x .wp-p.ok{border-color:rgba(31,191,74,.6)}#pg-x .wp-p+.wp-p{margin-left:0}'
+ +'#pg-x .pg-ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px;min-width:0}'
+ +'#pg-x .pg-ch h4{margin:0 0 8px}#pg-x .pg-ch ul{display:grid;gap:8px}'
+ +'#pg-x .pg-ln{display:grid;gap:3px;min-width:0}#pg-x .pg-ln .pg-t{display:flex;align-items:baseline;gap:0;font-weight:700;font-size:13.5px;color:var(--fg);overflow-wrap:anywhere}'
+ +'#pg-x .pg-ln .pg-s{font-size:12.5px;font-weight:700}#pg-x .pg-ln .pg-d{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere;line-height:1.5}'
+ +'#pg-x .pg-sub{margin:14px 0 6px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-2)}'
+ +'#pg-x .pg-vz{font-size:13px;color:var(--muted)}#pg-x .wp-p{white-space:normal;max-width:100%;overflow-wrap:anywhere}';
+document.head.appendChild(st);
+function esc_(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function R$(v){try{return brlk(v)}catch(e){return 'R$ '+Math.round(+v||0).toLocaleString('pt-BR')}}
+function fval(k){var s=document.querySelector('#p-acomp select[data-af="acomp.'+k+'"]');return s?s.value:''}
+function lojas(){var s=document.querySelector('#p-acomp select[data-af="acomp.lj"]');if(!s)return [];
+ return [].slice.call(s.options).filter(function(o){return o.value}).map(function(o){var p=o.text.split(' · ');return {k:o.value,n:p[0],g:p[1]||''}})}
+var ESP=/^(ativ|campanha ativa|veiculando|conta|campanha site|$)/i,PAU=/^(pausad|finaliz)/i;
+var STOP={de:1,do:1,da:1,dos:1,das:1,e:1,o:1,a:1,as:1,os:1,com:1,para:1,todas:1,todos:1,versoes:1,versao:1,campanha:1,nova:1,novo:1,geral:1,lp:1,site:1,search:1,display:1,rmkt:1,pmax:1,p:1,max:1,youtube:1,videos:1,video:1,jorlan:1,mes:1,anterior:1,ofertas:1,oferta:1,acoes:1,especiais:1,especial:1,plano:1,midia:1};
+function al(x){return peN(x).replace(/\bvendas? diretas?\b/g,'vd').replace(/\bsociais\b/g,'social').replace(/\bp max\b/g,'pmax').replace(/\bem i\b/g,'emi')}
+function stem(w){return w.length>=5&&!/\d/.test(w)?w.replace(/s$/,'').replace(/[aeo]$/,''):w}
+function toks(x){var w=al(x).split(' ').filter(Boolean),o=[];w.forEach(function(t){if(/^\d+$/.test(t)&&o.length&&!/\d$/.test(o[o.length-1]))o[o.length-1]+=t;else o.push(t)});
+ var r=[];o.forEach(function(t){if(!STOP[t]&&!/^\d+$/.test(t)&&t.length>1){t=stem(t);if(r.indexOf(t)<0)r.push(t)}});return r}
+function cmp(a){return a._c||(a._c=al(a.n).replace(/ /g,''))}
+function sc(T,a){if(!T.length)return 0;var c=cmp(a);return T.filter(function(t){return c.indexOf(t)>=0}).length/T.length}
+function kind(a){var n=a.nn;if(/display|rmkt|remarket/.test(n))return 'display';if(/youtube|video|demand/.test(n))return 'youtube';if(/pmax|p max|performance max/.test(n))return 'pmax';return {S:'search',P:'pmax',G:'youtube',V:'dv',D:'display'}[a.t]||''}
+function tipoOk(p,a){var tp=peN(p[4]);if(a.ch==='g'){var want=['search','display','pmax','youtube'].filter(function(x){return tp.indexOf(x)>=0})[0];if(!want)return true;var k=kind(a);
+  return k===want||(k==='dv'&&(want==='display'||want==='youtube'))||(!k&&a.nn.indexOf(want)>=0)}
+ var n=a.nn;if(/cadastro|lead/.test(tp))return /cadastro|lead|formul/.test(n);if(tp.indexOf('whats')>=0)return /whats|conversa|mensag/.test(n);
+ if(/trafego|visita|perfil/.test(tp))return /trafego|visita|perfil|impuls|instagram|seguidor|social/.test(n);if(/envolv|engaj/.test(tp))return /engaj|envolv|interac/.test(n);
+ if(/alcance|reconhec/.test(tp))return /alcance|reconhec|impacto|branding/.test(n);if(/video/.test(tp))return /video|thruplay|view/.test(n);return true}
+function achar(p,R){var C=R.filter(function(a){return a.ch===p[0]&&!a.rs}),ex=[];
+ if(p[3]){var nn=peN(p[3]);ex=C.filter(function(a){return a.nn===nn});if(ex.some(function(a){return a.g3>0}))return {m:ex,q:1}}
+ var T=toks(p[5]||''),TT=C.filter(function(a){return tipoOk(p,a)}),best=0;TT.forEach(function(a){a._s=sc(T,a);if(a._s>best)best=a._s});
+ var forte=[];if(!T.length&&!String(p[5]||'').trim())forte=TT.filter(function(a){return a.ln===p[1]});else if(best===1||(best>=0.66&&T.length>=3))forte=TT.filter(function(a){return a._s===best});
+ if(!forte.length&&best===0&&p[1]==='ALC')forte=TT.filter(function(a){return a.ln==='ALC'&&peN(p[4])});
+ if(ex.length){var nv=forte.filter(function(a){return a.g3>0&&ex.indexOf(a)<0});return nv.length?{m:nv,q:1,tr:ex}:{m:ex,q:1}}
+ if(forte.length)return {m:forte,q:1};
+ var par=best>0?TT.filter(function(a){return a._s===best}):[];if(par.length)return {m:par,q:0,why:'nome'};
+ var ot=T.length?C.filter(function(a){return sc(T,a)===1}):[];return {m:ot,q:0,why:'tipo'}}
+function linha(p,R,mOk){var ch=p[0];if(ch==='m'&&!mOk)return {c:'wt',s:'Sem leitura do Meta',d:'A conta Meta desta loja não está sendo lida.'};
+ var st=String(p[2]||'').trim(),A=achar(p,R),m=A.m,on=m.filter(function(a){return a.g3>0}),gm=m.reduce(function(x,a){return x+a.g},0);
+ var nm=function(L){return L.slice(0,2).map(function(a){return a.n}).join(' · ')+(L.length>2?' e mais '+(L.length-2):'')};
+ var falta=A.q?'':A.why==='tipo'?' (tipo diferente do da planilha: '+String(p[4]||'')+')':' (nome diferente do da planilha)';
+ if(PAU.test(st)){if(on.length&&A.q)return {c:'pa',s:'Rodando, mas a planilha diz '+st.toLowerCase(),d:'Campanha: '+nm(on)+' · investiu '+R$(on.reduce(function(x,a){return x+a.g3},0))+' nos últimos 3 dias'};
+  return {c:'ok',s:st+' na planilha e parada na conta',d:gm&&A.q?'Investiu '+R$(gm)+' no mês antes de parar':'Sem investimento nos últimos 3 dias'}}
+ if(/site seminovos/i.test(st))return {c:'wt',s:'Na conta do site de Seminovos',d:'A planilha põe esta linha na conta do site de Seminovos, fora desta conta'};
+ if(!ESP.test(st)){if(on.length&&A.q)return {c:'ok',s:'Feito',d:'Planilha: '+st+' · Campanha: '+nm(on)+' · '+R$(gm)+' no mês'};return {c:'wt',s:st+' (planilha)',d:'Ainda não precisa estar no ar'}}
+ if(!A.q&&on.length)return {c:'pa',s:A.why==='tipo'?'Conferir: campanha do produto com outro tipo':'Conferir: só campanha parecida',d:'Campanha: '+nm(on)+falta+' · '+R$(gm)+' no mês'};
+ if(on.length&&A.tr)return {c:'ok',s:'Feito em outra campanha',d:'Rodando: '+nm(on)+' · '+R$(gm)+' no mês. A campanha da planilha ('+nm(A.tr)+') parou.'};
+ if(on.length)return {c:'ok',s:'Feito',d:'Campanha: '+nm(on)+' · '+R$(gm)+' no mês'};
+ if(m.length&&A.q)return {c:'pa',s:'Parado',d:'Campanha: '+nm(m)+' · investiu '+R$(gm)+' no mês, nada nos últimos 3 dias'};
+ return {c:'no',s:'Não feito',d:'Nenhuma campanha investindo na conta para esta linha'}}
+function loja(L){var P={};try{P=(PLDB||{})[L.k]||{}}catch(e){}var MS=peMes();
+ if(!(+P.verba>0)||(P.mes||'')!==MS.k)return {L:L,np:1};
+ var A=peAct(L.k),R=A.R,mOk=!(A.full&&!A.hm),pc=(Array.isArray(P.pc)?P.pc:[]).filter(function(p){return +p[6]>0});
+ var out={L:L,P:P,g:[],m:[],fg:[],fm:[]};
+ pc.forEach(function(p){var r=linha(p,R,mOk);(p[0]==='g'?out.g:out.m).push({p:p,r:r})});
+ R.filter(function(a){return a.g7>0&&!a.rs&&!pc.some(function(p){var A=achar(p,R);return A.m.indexOf(a)>=0})}).sort(function(a,b){return b.g-a.g}).forEach(function(a){if(a.ch==='m'&&!mOk)return;(a.ch==='g'?out.fg:out.fm).push(a)});
+ return out}
+function cnt(a,c){return a.filter(function(x){return x.r.c===c}).length}
+function pil(nm,a,f,show){if(!show)return '';if(!a.length&&!f.length)return '<span class="wp-p wt">'+nm+': sem linha na planilha</span>';
+ var n=cnt(a,'no'),pa=cnt(a,'pa'),ok=cnt(a,'ok'),c=n?'no':pa||f.length?'pa':'ok';
+ var t=[ok+' feito'+(ok===1?'':'s')];if(n)t.push(n+' não feito'+(n===1?'':'s'));if(pa)t.push(pa+' parado'+(pa===1?'':'s')+' ou divergente'+(pa===1?'':'s'));if(f.length)t.push(f.length+' fora da planilha');
+ return '<span class="wp-p '+c+'">'+nm+': '+t.join(' · ')+'</span>'}
+var ORD={no:0,pa:1,wt:3,ok:2};
+function col(nm,a,f){var s=a.slice().sort(function(x,y){return ORD[x.r.c]-ORD[y.r.c]});
+ return '<div><h4>'+nm+'</h4>'+(s.length?'<ul>'+s.map(function(x){var p=x.p,t=[p[5]||p[3]||'Sem produto',p[4]].filter(Boolean).join(' · ');
+  return '<li class="pg-ln"><span class="pg-t"><i class="pg-dt '+x.r.c+'"></i>'+esc_(t)+'</span><span class="pg-s '+x.r.c+'">'+esc_(x.r.s)+'</span><span class="pg-d">Planilha: '+esc_(LN[p[1]]||p[1])+' · '+esc_(String(p[2]||'sem situação'))+' · '+R$(+p[6]||0)+' no mês'+(p[3]?' · campanha na planilha: '+esc_(p[3]):'')+'</span><span class="pg-d">'+esc_(x.r.d)+'</span></li>'}).join('')+'</ul>':'<p class="pg-vz">Nenhuma linha de '+nm+' na planilha.</p>')
+  +(f.length?'<p class="pg-sub">Investindo e fora da planilha</p><ul>'+f.map(function(a){return '<li class="pg-ln"><span class="pg-t"><i class="pg-dt pa"></i>'+esc_(a.n)+'</span><span class="pg-d">'+R$(a.g)+' no mês · '+R$(a.g7)+' nos últimos 7 dias</span></li>'}).join('')+'</ul>':'')+'</div>'}
+var SIG='';
+function render(force){var a=document.getElementById('p-acomp');if(!a)return;var w=a.querySelector(':scope>.au-w')||a,f=w.querySelector(':scope>.wp-f');if(!f)return;
+ var x=document.getElementById('pg-x');var pl=fval('pl');
+ var sig=[fval('pr'),fval('ge'),fval('ma'),fval('lj'),pl,(typeof CNS!=='undefined'&&CNS.upd)||'',(function(){try{return Object.keys(PLDB||{}).length}catch(e){return 0}})()].join('|');
+ if(x&&x.previousElementSibling===f&&sig===SIG&&!force)return;SIG=sig;
+ if(!x){x=document.createElement('section');x.id='pg-x'}if(x.previousElementSibling!==f)f.after(x);
+ var LS=lojas().filter(function(L){return (!fval('lj')||L.k===fval('lj'))&&(!fval('pr')||PR[L.k]===fval('pr'))&&(!fval('ma')||MA[L.k]===fval('ma'))&&(!fval('ge')||L.g===fval('ge'))});
+ var sG=pl!=='Meta',sM=pl!=='Google',one=LS.length===1,MS=peMes(),datas={};
+ var body=LS.map(function(L){var o=loja(L);
+  if(o.np)return '<details class="wp-c"'+(one?' open':'')+'><summary><span class="wp-n">'+esc_(L.n)+'</span><span class="wp-g">'+esc_(L.g)+'</span><span class="wp-p wt">Planilha de '+MS.n+' não preenchida</span></summary><div class="wp-b"><p>A gerente ainda não preencheu a planilha do mês. Sem planilha não há o que conferir nas contas.</p></div></details>';
+  try{var li=peLida(o.P);if(li.d)datas[li.d]=1}catch(e){}
+  return '<details class="wp-c"'+(one?' open':'')+'><summary><span class="wp-n">'+esc_(L.n)+'</span><span class="wp-g">'+esc_(L.g)+'</span>'+pil('Google',o.g,o.fg,sG)+pil('Meta',o.m,o.fm,sM)+'</summary><div class="wp-b"><div class="pg-ch">'+(sG?col('Google',o.g,o.fg):'')+(sM?col('Meta',o.m,o.fm):'')+'</div></div></details>'}).join('');
+ var up=(typeof CNS!=='undefined'&&CNS.upd)||'';
+ x.innerHTML='<h3 class="cent-h">Planilha da gerente × contas</h3><p class="pg-in">Cada linha da planilha de '+MS.n+' de cada gerente, no Google e no Meta, e o que a agência fez na conta. Contas lidas até <b>'+esc_(up)+'</b>'+(Object.keys(datas).length?' · planilhas lidas em <b>'+esc_(Object.keys(datas).join(' e '))+'</b>':'')+'.</p>'
+  +'<div class="pg-lg"><span><i class="ok"></i>Feito: campanha investindo nos últimos 3 dias</span><span><i class="pa"></i>Parado ou divergente: campanha parou, roda contra a planilha ou investe fora dela</span><span><i class="no"></i>Não feito: nenhuma campanha na conta</span><span><i class="wt"></i>Aguardando oferta ou em criação na planilha</span></div>'
+  +'<div class="wp-l">'+(body||'<p class="pg-vz">Nenhuma loja no filtro.</p>')+'</div><h3 class="cent-h">Correções pedidas à agência · Passos 1 a 7</h3>'}
+function tab(){var t=document.querySelector('#topnav [aria-selected="true"]');return t?t.dataset.k:''}
+function abrir(g){var d=document.querySelector('#cent-mais details[data-cg="'+g+'"]');if(d){d.open=true;setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'start'})},60)}}
+function monta(){var a=document.getElementById('p-acomp');if(!a)return false;if(document.getElementById('cent-mais'))return true;
+ for(var i=0;i<OUT.length;i++)if(!document.getElementById('p-'+OUT[i]))return false;
+ var w=document.createElement('div');w.id='cent-mais';
+ w.innerHTML='<h3 class="cent-h">Mais detalhes</h3>'+OUT.map(function(g){return '<details class="cent-s" data-cg="'+g+'"><summary><b>'+NM[g][0]+'</b><span>'+NM[g][1]+'</span></summary><div class="cent-b"></div></details>'}).join('');
+ a.parentNode.insertBefore(w,a.nextSibling);
+ OUT.forEach(function(g){var p=document.getElementById('p-'+g);w.querySelector('details[data-cg="'+g+'"] .cent-b').appendChild(p);p.hidden=false});
+ return true}
+/* Auditoria: some o que repete os passos e o bloco da planilha */
+function limpaAud(){var a=document.getElementById('p-audit');if(!a)return;[].forEach.call(a.querySelectorAll('details.au-s'),function(d){var s=d.querySelector('summary');var t=s?s.textContent.trim():'';if(/^(Prioridades|Resumo por conta)/.test(t)&&d.style.display!=='none')d.style.display='none'})}
+function setS(s,v){if(!s)return;var nv=[].some.call(s.options,function(o){return o.value===v})?v:'';if(s.value===nv)return;s.value=nv;s.dispatchEvent(new Event('change',{bubbles:true}))}
+function prop(){['pr','ge','ma','lj'].forEach(function(k){var v=fval(k);setS(document.querySelector('#p-audit select[data-af="audit.'+k+'"]'),v);setS(document.querySelector('#p-qual select[data-qf="'+k+'"]'),v)})}
+document.addEventListener('change',function(e){var s=e.target;if(s&&s.dataset&&/^acomp\./.test(s.dataset.af||'')){setTimeout(prop,0);setTimeout(function(){render(1)},0)}});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-goqual]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();abrir('qual')},true);
+var busy=0;
+function fix(){if(busy)return;busy=1;try{
+  if(!monta())return;
+  var k=tab();if(ALLOFF.indexOf(k)>=0){var q=document.getElementById('t-acomp');if(q)q.click();if(OUT.indexOf(k)>=0)abrir(k)}
+  OUT.forEach(function(g){var p=document.getElementById('p-'+g);if(p&&p.hidden)p.hidden=false});
+  limpaAud();
+  var a=document.getElementById('p-acomp');if(a&&!a.hidden)render(0);
+  var b=document.querySelector('#p-acomp [data-goqual]');if(b&&b.textContent!=='Ver a Qualificação aqui embaixo')b.textContent='Ver a Qualificação aqui embaixo';
+  var o=document.querySelectorAll('#p-acomp .ap-8 .ap-o');for(var i=0;i<o.length;i++){var x=o[i].textContent;if(x.indexOf('na aba Qualificação')>=0)o[i].textContent=x.replace('Os itens estão na aba Qualificação, pílulas Meta Ads, Google Ads e Checklist.','Os itens estão no bloco Qualificação, no fim desta página.')}
+  var tx=document.querySelectorAll('#p-acomp .ap-o');for(var j=0;j<tx.length;j++){var y=tx[j].textContent;if(y.indexOf('abas WhatsApp e Duotalk mostrarem 100%')>=0)tx[j].textContent=y.replace('Pronto quando as abas WhatsApp e Duotalk mostrarem 100%.','Pronto quando todos os itens deste passo estiverem feitos.')}
+  var n=document.querySelectorAll('#cent-mais .au-nt');for(var m=0;m<n.length;m++){var z=n[m].textContent;if(z.indexOf('na aba Acompanhamento')>=0)n[m].textContent=z.replace('na aba Acompanhamento','nos passos acima')}
+ }catch(e){console.warn('v-cent',e)}finally{busy=0}}
+fix();document.addEventListener('DOMContentLoaded',fix);window.addEventListener('load',fix);
+window.CENT_LOJA=function(k,n,g){return loja({k:k,n:n,g:g||""})};/* usado pelo v-acs (23/12) */
+setInterval(fix,400);document.addEventListener('click',function(){setTimeout(fix,80)},true);
+})();
+</script>
+<script id="v-acs">/* v-acs (Zan 23/12/2026 14h42: filtro trocado para o MESMO filtro de loja da Mídia Paga, uma escolha só. Antes, 13h40: "vamos simplificar o acompanhamento... deixe o filtro de marca / região / gerente. Os cards só abrem quando a gente seleciona marca / região / gerente nessa sequência... duas colunas uma pra google e outra meta... o que queremos ver é o que precisa ser feito de ajuste nas contas e se realmente foi feito").
+   Acompanhamento simples: filtro Região > Gerente > Marca (um libera o outro). Só com a marca escolhida abre o card da loja, com duas colunas, Google e Meta.
+   Cada coluna: 1) ajustes pedidos à agência (itens do v-aud-js, check salvo no Supabase + releitura da conta) e 2) cada linha da planilha da gerente x conta (window.CENT_LOJA do v-cent).
+   A página antiga (filtros, passos 1 a 7, Qualificação e Auditoria) fica escondida, não apagada. Não age no link do Checklist. Fonte: /mnt/project-files/jorlan/acompanhamento-simples-2026-12-23/. */
+(function(){
+if(window.MPJ_MODO==='checklist')return;
+var ARV=[['Goiânia',[['Vanessa Silva',[['chev-go','Chevrolet Goiânia']]]]],
+ ['Belo Horizonte',[['Gabriela Van Petten',[['chev-bh','Chevrolet BH'],['gac-bh','GAC BH']]],['Raíssa Rezende',[['gee-bh','Geely BH'],['ren-bh','Renault BH'],['kia','Kia BH']]]]],
+ ['Brasília DF',[['Yanka Marinho',[['gwm','GWM Brasília']]],['Rafaela Paulino (Férias)',[['orca','Orca'],['chev-df','Chevrolet DF e Valparaíso'],['gac-df','GAC DF'],['ren-df','Renault DF']]],['Jaíne Ferro (Férias)',[['gee-df','Geely DF - Giovanna'],['hd','Harley - Matheus'],['hon','Honda (Jorlan Plaza) - Matheus']]]]]];
+var PN={1:'Conversões e região do Google',2:'Phonetrack',3:'Números e WhatsApp',4:'Anúncios com erro',5:'Nome, UTM e tracking',6:'Formulários do Meta',7:'Verba igual à planilha'};
+var F={k:'',ini:0},IT=null,SB='',SK='',CH='',CK={},CKst='carregando',QUEM='',SIG='';
+try{QUEM=localStorage.getItem('aud-quem')||''}catch(e){}
+var AN=['Ana Paula','Enio','John Vitor','Vinícius Dutra','Eliane (Azzurra)','Vanessa (Azzurra)','Zan'];
+var st=document.createElement('style');st.id='v-acs-css';
+st.textContent='#p-acomp{display:none!important}#cent-mais{display:none!important}#p-acomp[hidden]~#acs{display:none!important}'
+ +'#acs{display:grid;gap:18px;min-width:0}#acs .acs-f{grid-template-columns:minmax(0,460px)}#acs .acs-f .ljd{display:block;width:100%}#acs .acs-f .jf4-f{display:block}#acs select:disabled{opacity:.45;cursor:not-allowed}'
+ +'#acs .wp-f{display:grid;gap:12px;margin:0}#acs .wp-f label{display:grid;gap:6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);min-width:0}'
+ +'#acs .wp-f select{font:600 14px var(--f);color:var(--fg);background:var(--card-2);border:1px solid var(--line-2);border-radius:8px;padding:11px 12px;width:100%;min-width:0;text-transform:none;letter-spacing:0}#acs .acs-q{grid-template-columns:minmax(0,360px)!important}'
+ +'#acs .acs-in{margin:0;font-size:13px;line-height:1.6;color:var(--muted)}#acs .acs-in b{color:var(--gold-2)}'
+ +'#acs .acs-vz{background:var(--card);border:1px dashed var(--line-2,var(--line));border-radius:14px;padding:28px 20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6}'
+ +'#acs .acs-vz b{display:block;color:var(--fg);font-size:15px;margin-bottom:4px}'
+ +'#acs .acs-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0;display:grid;gap:16px}'
+ +'#acs .acs-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;min-width:0}#acs .acs-h b{font-size:19px;color:var(--gold);overflow-wrap:anywhere}#acs .acs-h span{font-size:13px;font-weight:600;color:var(--muted)}'
+ +'#acs .acs-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;min-width:0}@media (max-width:760px){#acs .acs-cols,#acs .wp-f{grid-template-columns:minmax(0,1fr)}}'
+ +'#acs .acs-col{background:var(--card-2,var(--bg));border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0;display:grid;gap:12px;align-content:start}'
+ +'#acs .acs-ct{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}#acs .acs-ct h4{margin:0;font-size:17px;color:var(--fg)}'
+ +'#acs .acs-pl{font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:normal}'
+ +'#acs .acs-bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}#acs .acs-bar i{display:block;height:100%;background:#1fbf4a;border-radius:99px}'
+ +'#acs .acs-sb{margin:6px 0 0;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-2)}'
+ +'#acs ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}'
+ +'#acs li{position:relative;display:grid;gap:4px;padding:10px 12px 10px 32px;border:1px solid var(--line);border-radius:10px;min-width:0}'
+ +'#acs li>i{position:absolute;left:13px;top:16px;width:10px;height:10px;border-radius:50%}'
+ +'#acs li .t{font-size:13.5px;font-weight:600;color:var(--fg);line-height:1.5;overflow-wrap:anywhere}'
+ +'#acs li .s{font-size:12.5px;font-weight:700}#acs li .d{font-size:12px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}'
+ +'#acs .ok{color:#1fbf4a}#acs .no{color:#ff5a5a}#acs .pa{color:#e8a33d}#acs .wt{color:var(--muted)}'
+ +'#acs i.ok{background:#1fbf4a}#acs i.no{background:#ff5a5a}#acs i.pa{background:#e8a33d}#acs i.wt{background:var(--dim,var(--muted))}'
+ +'#acs .acs-pl.ok{border-color:rgba(31,191,74,.6)}#acs .acs-pl.no{border-color:rgba(255,90,90,.6)}#acs .acs-pl.pa{border-color:rgba(232,163,61,.6)}'
+ +'#acs .acs-ac{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;min-width:0}#acs .acs-ac input{flex:1 1 160px;min-width:0;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:12.5px}'
+ +'#acs .acs-b{appearance:none;border:1px solid var(--gold);background:none;color:var(--gold-2);border-radius:8px;padding:7px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}#acs .acs-b.un{border-color:var(--line);color:var(--muted)}#acs .acs-b:disabled{opacity:.6;cursor:wait}'
+ +'#acs .acs-q select.err{outline:2px solid #ff5a5a}#acs .acs-e{font-size:13px;color:var(--muted);margin:0}';
+document.head.appendChild(st);
+function E(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function R$(v){try{return brlk(v)}catch(e){return 'R$ '+Math.round(+v||0).toLocaleString('pt-BR')}}
+function dt(s){try{var d=new Date(s);return d.toLocaleDateString('pt-BR')+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
+/* lê itens, Supabase e chave do próprio bloco v-aud-js, para nunca ficar desatualizado */
+function ler(){if(IT)return true;var el=document.getElementById('v-aud-js');if(!el)return false;var s=el.textContent;
+ var i=s.indexOf('IT=[');if(i<0)return false;i+=3;var d=0,q=0,j;
+ for(j=i;j<s.length;j++){var c=s[j];if(q){if(c==='\\'){j++;continue}if(c==='"')q=0;continue}if(c==='"'){q=1;continue}if(c==='[')d++;else if(c===']'){d--;if(!d)break}}
+ try{IT=JSON.parse(s.slice(i,j+1))}catch(e){console.warn('v-acs IT',e);IT=[];return false}
+ var m=s.match(/const SB='([^']*)',SK='([^']*)',CH='([^']*)'/);if(m){SB=m[1];SK=m[2];CH=m[3]}
+ carregar();return true}
+function pode(){return !!CH&&CH.indexOf('__')!==0}
+function api(fn,b){return fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SK,Authorization:'Bearer '+SK,'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(function(r){if(!r.ok)return r.text().then(function(t){throw new Error(t)});return r.json()})}
+function carregar(){if(!SB){CKst='erro';return}api('acomp_lista').then(function(r){CK=r||{};CKst='ok';render(1)}).catch(function(e){CKst='erro';console.warn('v-acs',e);render(1)})}
+var REG={'chev-go':'Chevrolet GO','gwm':'GWM Brasília','chev-bh':'Chevrolet BH','gac-bh':'GAC BH','gee-bh':'Geely BH','ren-bh':'Renault BH','kia':'Kia BH','chev-df':'Chevrolet DF','orca':'Chevrolet Orca DF','gac-df':'GAC DF','ren-df':'Renault DF','gee-df':'Geely DF','hon':'Honda Jorlan Plaza','hd':'Harley-Davidson'};
+/* mesmo filtro da Mídia Paga (Zan 23/12 14h42: "Mesmo filtro"): copia as opções do seletor de loja da Visão geral (select.vg-ls: "Conta · Gerente" e "Lojas:" embaixo) */
+function opcoes(){var v=document.querySelector('select.vg-ls'),o=[];
+ if(v)[].forEach.call(v.options,function(x){if(x.value&&REG[x.value])o.push([x.value,x.text,x.dataset.sub||''])});
+ if(!o.length)ARV.forEach(function(r){r[1].forEach(function(g){g[1].forEach(function(l){o.push([l[0],(REG[l[0]]||l[1])+' · '+g[0],''])})})});
+ return o}
+function regiao(k){var r='';ARV.forEach(function(x){x[1].forEach(function(g){g[1].forEach(function(l){if(l[0]===k)r=x[0]})})});return r}
+/* status de um ajuste: feito se a agência marcou ou se a releitura da conta já mostra corrigido */
+function stA(i){var c=CK[i.id],r=i.rl||'',conf=/^(Corrigido|Em dia)/.test(r);
+ if(c&&c.f)return {c:'ok',s:'Feito · marcado por '+(c.p||'agência')+' em '+dt(c.e)+(conf?' · conferido na conta':'')};
+ if(conf)return {c:'ok',s:'Feito · conferido na conta'};
+ if(/^Quase/.test(r))return {c:'pa',s:'Quase feito'};
+ return {c:'no',s:'Não feito'}}
+function liA(i){var a=stA(i),c=CK[i.id];
+ var nota=i.rl&&!/^Item novo/.test(i.rl)?'<span class="d">Conta: '+E(i.rl)+'</span>':'';
+ return '<li><i class="'+a.c+'"></i><span class="t">'+E(i.t)+'</span><span class="s '+a.c+'">'+E(a.s)+'</span>'
+  +(i.cp?'<span class="d">Campanha: '+E(i.cp)+'</span>':'')+nota
+  +(c&&c.o?'<span class="d">Observação: '+E(c.o)+'</span>':'')
+  +'<span class="d">'+E(PN[i.p]||'')+' · '+E(i.an||'')+'</span>'
+  +(pode()?'<span class="acs-ac"><input type="text" maxlength="300" placeholder="Observação (opcional)" data-acs-o="'+E(i.id)+'" aria-label="Observação"><button type="button" class="acs-b'+(c&&c.f?' un':'')+'" data-acs-b="'+E(i.id)+'">'+(c&&c.f?'Desfazer':'Marcar como feito')+'</button></span>':'')+'</li>'}
+var NC={ok:'Feito',no:'Não feito',pa:'Parado ou divergente',wt:'Aguardando'};
+function liP(x){var p=x.p,r=x.r,t=[p[5]||p[3]||'Sem produto',p[4]].filter(Boolean).join(' · ');
+ return '<li><i class="'+r.c+'"></i><span class="t">'+E(t)+'</span><span class="s '+r.c+'">'+E(r.s)+'</span><span class="d">Planilha: '+E(String(p[2]||'sem situação'))+' · '+R$(+p[6]||0)+' no mês</span><span class="d">'+E(r.d)+'</span></li>'}
+var ORD={no:0,pa:1,ok:2,wt:3};
+function col(nm,its,pl,fora,np){
+ var a=its.map(function(i){return {i:i,r:stA(i)}}).sort(function(x,y){return ORD[x.r.c]-ORD[y.r.c]});
+ var b=(pl||[]).slice().sort(function(x,y){return ORD[x.r.c]-ORD[y.r.c]});
+ var tot=a.length+b.filter(function(x){return x.r.c!=='wt'}).length,ok=a.filter(function(x){return x.r.c==='ok'}).length+b.filter(function(x){return x.r.c==='ok'}).length,pct=tot?Math.round(100*ok/tot):0;
+ var c=!tot?'wt':ok===tot?'ok':ok?'pa':'no';
+ return '<div class="acs-col"><div class="acs-ct"><h4>'+nm+'</h4><span class="acs-pl '+c+'">'+ok+' de '+tot+' feitos</span></div><div class="acs-bar" aria-hidden="true"><i style="width:'+pct+'%"></i></div>'
+  +'<p class="acs-sb">Ajustes pedidos à agência</p>'+(a.length?'<ul>'+a.map(function(x){return liA(x.i)}).join('')+'</ul>':'<p class="acs-e">Nenhum ajuste pedido no '+nm+'.</p>')
+  +'<p class="acs-sb">Planilha da gerente × conta</p>'+(np?'<p class="acs-e">'+E(np)+'</p>':b.length?'<ul>'+b.map(liP).join('')+'</ul>':'<p class="acs-e">Nenhuma linha de '+nm+' na planilha.</p>')
+  +(fora&&fora.length?'<p class="acs-sb">Investindo fora da planilha</p><ul>'+fora.map(function(a){return '<li><i class="pa"></i><span class="t">'+E(a.n)+'</span><span class="d">'+R$(a.g)+' no mês · '+R$(a.g7)+' nos últimos 7 dias</span></li>'}).join('')+'</ul>':'')+'</div>'}
+function card(k,nome,txt){var its=(IT||[]).filter(function(i){return i.k===k});var o=null,np='';
+ try{if(typeof window.CENT_LOJA==='function')o=window.CENT_LOJA(k,nome,'')}catch(e){console.warn('v-acs planilha',e)}
+ if(!o)np='Carregando a planilha...';else if(o.np)np='A gerente ainda não preencheu a planilha do mês.';
+ return '<div class="acs-c"><div class="acs-h"><b>'+E(nome)+'</b><span>'+E(txt)+'</span></div><div class="acs-cols">'
+  +col('Google',its.filter(function(i){return i.ca==='Google'}),o&&!o.np?o.g:[],o&&!o.np?o.fg:[],np)
+  +col('Meta',its.filter(function(i){return i.ca==='Meta'}),o&&!o.np?o.m:[],o&&!o.np?o.fm:[],np)+'</div></div>'}
+function host(){var a=document.getElementById('p-acomp');if(!a)return null;var x=document.getElementById('acs');
+ if(!x){x=document.createElement('section');x.id='acs';x.setAttribute('aria-label','Acompanhamento da agência')}
+ if(x.previousElementSibling!==a)a.after(x);return x}
+function render(force){var a=document.getElementById('p-acomp');if(!a||a.hidden)return;if(!ler())return;var x=host();if(!x)return;
+ var up=(typeof CNS!=='undefined'&&CNS.upd)||'',pl=0;try{pl=Object.keys(PLDB||{}).length}catch(e){}
+ var sig=[F.k,CKst,up,pl,!!window.CENT_LOJA,Object.keys(CK).length].join('|');if(sig===SIG&&!force&&x.firstChild)return;SIG=sig;
+ var OP=opcoes();if(!F.ini){F.ini=1;var vg=document.querySelector('select.vg-ls');if(vg&&REG[vg.value])F.k=vg.value}
+ var lj=OP.filter(function(o){return o[0]===F.k})[0];
+ var aviso=CKst==='carregando'?'<p class="acs-in">Carregando o que a agência já marcou...</p>':CKst==='erro'?'<p class="acs-in">Não foi possível carregar as marcações da agência agora. Os ajustes aparecem pela releitura das contas.</p>':'';
+ var quem=pode()&&lj?'<div class="wp-f acs-q"><label>Quem está marcando<select data-acs-q class="'+(x.dataset.err?'err':'')+'"><option value="">Escolha seu nome</option>'+AN.map(function(n){return '<option'+(n===QUEM?' selected':'')+'>'+E(n)+'</option>'}).join('')+'</select></span></label></div>':'';
+ x.innerHTML='<p class="acs-in">O que precisa ser ajustado em cada conta, no Google e no Meta, e se foi feito. <b>Feito</b> = a agência marcou ou a releitura da conta já mostra a correção. Contas lidas até <b>'+E(up)+'</b>.</p>'
+  +'<div class="wp-f acs-f"><label>Loja<span class="jf4-f"><select data-acs="k" data-lj30="1" aria-label="Selecionar loja"><option value="">Escolha a loja</option>'+OP.map(function(o){return '<option value="'+E(o[0])+'"'+(o[0]===F.k?' selected':'')+(o[2]?' data-sub="'+E(o[2])+'"':'')+'>'+E(o[1])+'</option>'}).join('')+'</select></label></div>'
+  +quem+aviso+(lj?card(lj[0],lj[1].split(' · ')[0],[lj[1].split(' · ').slice(1).join(' · '),regiao(lj[0])].filter(Boolean).join(' · ')):'<div class="acs-vz"><b>Escolha a loja no filtro acima</b>O card da loja abre com o Google e o Meta lado a lado.</div>')}
+document.addEventListener('change',function(e){var s=e.target;if(!s||!s.dataset)return;
+ if(s.dataset.acs){F.k=s.value;render(1)}
+ else if(s.hasAttribute('data-acs-q')){QUEM=s.value;try{localStorage.setItem('aud-quem',QUEM)}catch(e){}var h=document.getElementById('acs');if(h)delete h.dataset.err;s.classList.remove('err')}},true);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-acs-b]');if(!b)return;e.preventDefault();e.stopPropagation();
+ var id=b.dataset.acsB,i=(IT||[]).filter(function(x){return x.id===id})[0];if(!i)return;
+ if(!QUEM){var q=document.querySelector('[data-acs-q]');if(q){q.classList.add('err');q.focus()}b.textContent='Escolha seu nome no topo';return}
+ var ob=document.querySelector('[data-acs-o="'+CSS.escape(id)+'"]'),o=ob&&ob.value.trim()||null,novo=!(CK[id]&&CK[id].f);b.disabled=true;b.textContent='Salvando...';
+ api('acomp_marcar',{chave:CH,item:id,conta:i.k,frente:i.fr,feito:novo,por:QUEM,obs:o}).then(function(){CK[id]={f:novo,p:QUEM,o:o,e:new Date().toISOString()};render(1);carregar()})
+  .catch(function(err){console.warn('v-acs',err);b.disabled=false;b.textContent='Não salvou, tente de novo'})},true);
+setInterval(function(){try{render(0)}catch(e){console.warn('v-acs',e)}},500);
 })();
 </script>
 </body></html>
