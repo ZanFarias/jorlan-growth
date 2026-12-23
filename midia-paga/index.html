@@ -14126,7 +14126,7 @@ html body #p-meta:has(>#p-meta-w:not([hidden]))>.vx-ofh{display:block!important}
 .vx-chh>.vx-wa{font-size:13px;font-weight:600;color:var(--fg);border-left:3px solid var(--gold-2);padding:6px 10px;background:rgba(217,195,130,.08);border-radius:0 6px 6px 0}
 .vx-chh>.vx-wa b{font-size:16px;color:var(--gold-2)}
 
-/* Zan 02/12/2026: Investimento por modelo (Visão geral), seção retrátil, aberta por padrão */
+/* Zan 02/12/2026: Investimento por modelo (Visão geral), seção retrátil; desde 23/12 FECHADA por padrão */
 .vx-mod .vx-lns>summary.vx-lnsh{padding:0;align-items:flex-start;gap:10px}
 .vx-mod .vx-lns>summary .vx-chev{flex:none;margin-top:6px}
 .vx-mod .vx-lns>summary .vx-chh{gap:3px;min-width:0}
@@ -14292,7 +14292,7 @@ function modBlock(B,fr){try{const M={},mg=(lj,n)=>{const k=lj+'|'+n;return M[k]|
   const card=o=>`<div class="pfo-c vx-pdc"><span>${E(o.n)}</span><b>${R(t(o))}</b><div class="vx-pdv"><small>Projetado na planilha da gerente</small><strong>${tp(o)?R(tp(o)):'Sem verba na planilha'}</strong></div>${tp(o)?barX(t(o)/tp(o),fr,1,o.n+': investido '+R(t(o))+' de '+R(tp(o))+' projetados'):''}${chl('Google Ads',o.google,o.pv.google)}${chl('Meta Ads',o.meta,o.pv.meta)}</div>`;
   const grp=lj=>{const a=L.filter(o=>o.lj===lj).sort((x,y)=>Math.max(t(y),tp(y))-Math.max(t(x),tp(x))),g=`<div class="pfo-g">${a.map(card).join('')}</div>`;
     return B.K?g:`<div class="vx-modl"><div class="vx-modh"><b>${E(ljNm(lj))}</b><span>Investido ${R(sum(a,t))}${sum(a,tp)?' de '+R(sum(a,tp))+' projetados':''} · ${a.length} ${a.length>1?'modelos':'modelo'}</span></div>${g}</div>`};
-  return `<section class="vx-ch vx-prd vx-mod"><details open class="vx-ln vx-lns" data-vsl="MOD|S"><summary class="vx-lnsh">${CHV}<div class="vx-chh"><h2>Investimento por modelo</h2><small>Google Ads e Meta Ads · campanhas com o modelo no nome, de todas as linhas de negócio · investido <b>${R(tot)}</b>${totp?(B.PARC?' · projetado <b>'+R(totp)+'</b> só nas lojas que já têm a planilha do mês':' de <b>'+R(totp)+'</b> projetados nas planilhas das gerentes'):' · projetado aguardando as planilhas das gerentes'} · a barra mostra o alcançado sobre o projetado e o traço marca o ideal até hoje · ações isoladas e campanhas sem modelo no nome ficam fora</small></div></summary><div class="vx-lnsb">${ljs.map(grp).join('')}</div></details></section>`}catch(e){console.warn('modBlock',e);return ''}}
+  return `<section class="vx-ch vx-prd vx-mod"><details class="vx-ln vx-lns" data-vsl="MOD|S"><summary class="vx-lnsh">${CHV}<div class="vx-chh"><h2>Investimento por modelo</h2><small>Google Ads e Meta Ads · campanhas com o modelo no nome, de todas as linhas de negócio · investido <b>${R(tot)}</b>${totp?(B.PARC?' · projetado <b>'+R(totp)+'</b> só nas lojas que já têm a planilha do mês':' de <b>'+R(totp)+'</b> projetados nas planilhas das gerentes'):' · projetado aguardando as planilhas das gerentes'} · a barra mostra o alcançado sobre o projetado e o traço marca o ideal até hoje · ações isoladas e campanhas sem modelo no nome ficam fora</small></div></summary><div class="vx-lnsb">${ljs.map(grp).join('')}</div></details></section>`}catch(e){console.warn('modBlock',e);return ''}}
 function prBlock(B,fr,CHS,TT,SB){CHS=CHS||['google','meta'];const M={},gt=(n,lj)=>{const k=B.K?n:lj+'|'+n;return M[k]||(M[k]={n,ljk:lj,g:{google:0,meta:0},l:{google:0,meta:0},pv:{google:0,meta:0},pl:{google:0,meta:0},lj:new Set()})};
   CHS.forEach(ch=>{B.C[ch].forEach(c=>{if(!VEND.has(c.ln))return;const o=gt(prdOf(c.nm,c.ln),c.lj);o.g[ch]+=c.g;o.l[ch]+=c.f+c.c;o.lj.add(c.lj)});
     B.PR[ch].forEach(p=>{const ln=lnOf(p.pd,p.ln);if(!VEND.has(ln))return;const o=gt(prdOf(p.pd,ln),p.lj);o.pv[ch]+=p.v;o.pl[ch]+=p.l;o.lj.add(p.lj)})});
@@ -14399,11 +14399,11 @@ function vsView(){const B=base(),nd=B.nd,vy=+B.X.k.slice(0,4),vm=+B.X.k.slice(5,
   /* Zan 30/11 ("Aqui pode deixar o investimento total"): o card do TOPO volta ao investimento total (venda + outros departamentos) x verba total da planilha; ações isoladas seguem fora. Os cards Google Ads e Meta Ads continuam só com geração de leads. */
   /* Zan 30/11 19h36 ("Adicione aqui mais 6 mil do autolet"): SÓ o card do topo soma também as ações isoladas (investido real e verba da planilha). Cards Google Ads e Meta Ads, leads e custo por lead seguem sem elas. */
   const AG=sum(B.A.google,c=>c.g),AM=sum(B.A.meta,c=>c.g),PG=sum(B.PA.google,p=>p.v),PM=sum(B.PA.meta,p=>p.v),ANM=[...new Set([...B.A.google,...B.A.meta,...B.PA.google,...B.PA.meta].map(x=>x.act))].sort();
-  /*VS-INVT*/const ICT=a=>{const x={f:0,w:0,t:0};a.forEach(c=>{const k=tpOf(c);x.t+=c.g;if(k==='fo')x.f+=c.g;else if(k==='wa')x.w+=c.g});return x},ICG=ICT([...B.C.google,...B.A.google]),ICM=ICT([...B.C.meta,...B.A.meta]),IDT=(x,sm)=>{const f=Math.round(x.f),w=Math.round(x.w),o=Math.round(x.t)-f-w;return `<div class="vx-ldt${sm?' sm':''}"><span><i class="f"></i>Formulário <b>${R(f)}</b></span><span><i class="w"></i>Conversa no WhatsApp <b>${R(w)}</b></span>${o>0?`<span><i class="o"></i>Outras campanhas <b>${R(o)}</b></span>`:''}</div>`};
+  /*VS-INVT*/const ICT=a=>{const x={f:0,w:0,t:0};a.forEach(c=>{const k=tpOf(c);x.t+=c.g;if(k==='fo')x.f+=c.g;else if(k==='wa')x.w+=c.g});return x},ICG=ICT([...B.C.google,...B.A.google]),ICM=ICT([...B.C.meta,...B.A.meta]),IDT=(x,sm)=>{const f=Math.round(x.f),w=Math.round(x.w),o=Math.round(x.t)-f-w,tt=f+w+Math.max(o,0);/*VS-PCT*/const pc=v=>tt>0?`&nbsp;<span class="vx-pct">(${P(v/tt)})</span>`:'';return `<div class="vx-ldt${sm?' sm':''}"><span><i class="f"></i>Formulário <b>${R(f)}</b>${pc(f)}</span><span><i class="w"></i>Conversa no WhatsApp <b>${R(w)}</b>${pc(w)}</span>${o>0?`<span><i class="o"></i>Outras campanhas <b>${R(o)}</b>${pc(o)}</span>`:''}</div>`};
   const inv=bigCard({ldt:IDT,ldc:{f:ICG.f+ICM.f,w:ICG.w+ICM.w,t:ICG.t+ICM.t},idv:1,lb:'Investimento total',real:T+AG+AM,meta:B.MI.g+B.MI.m+PG+PM,fr,dl,fmtBig:RM,fmt:R,mlb:'Meta do mês (total)',rlb:'Investido',ft:'Geração de leads + outros departamentos'+(ANM.length?' + '+ANM.join(', ')+' ('+R(AG+AM)+')':'')+' · '+ft,
     sp:[{ldc:ICG,n:'Google',real:TG+AG,meta:B.MI.g+PG,rm:B.PARC?pg_(B.C.google)+pg_(B.A.google):null},{ldc:ICM,n:'Meta',real:TM+AM,meta:B.MI.m+PM,rm:B.PARC?pg_(B.C.meta)+pg_(B.A.meta):null}],
     rm:B.PARC?pg_(B.C.google)+pg_(B.C.meta)+pg_(B.A.google)+pg_(B.A.meta):null,rmlb:'nas '+NV+' lojas com verba na planilha',pn:PNT});
-  const LDC=a=>({f:sum(a.filter(c=>VEND.has(c.ln)),c=>+c.f||0),c:sum(a.filter(c=>VEND.has(c.ln)),c=>+c.c||0)}),LCG=LDC(B.C.google),LCM=LDC(B.C.meta),LDT=(x,sm)=>`<div class="vx-ldt${sm?' sm':''}"><span><i class="f"></i>Formulário <b>${N(x.f)}</b></span><span><i class="w"></i>Conversa no WhatsApp <b>${N(Math.round(x.f+x.c)-Math.round(x.f))}</b></span></div>`;
+  const LDC=a=>({f:sum(a.filter(c=>VEND.has(c.ln)),c=>+c.f||0),c:sum(a.filter(c=>VEND.has(c.ln)),c=>+c.c||0)}),LCG=LDC(B.C.google),LCM=LDC(B.C.meta),LDT=(x,sm)=>{const tt=Math.round(x.f+x.c),ff=Math.round(x.f),ww=tt-ff,pc=v=>tt>0?`&nbsp;<span class="vx-pct">(${P(v/tt)})</span>`:'';return `<div class="vx-ldt${sm?' sm':''}"><span><i class="f"></i>Formulário <b>${N(x.f)}</b>${pc(ff)}</span><span><i class="w"></i>Conversa no WhatsApp <b>${N(ww)}</b>${pc(ww)}</span></div>`};
   const ld=bigCard({ldt:LDT,ldc:{f:LCG.f+LCM.f,c:LCG.c+LCM.c},idv:1,idu:['lead','leads'],lb:'Meta de leads de venda do mês',real:L,meta:B.MI.ld,fr,dl,fmtBig:N,fmt:N,mlb:'Meta do mês (total)',rlb:'Alcançado',ft:'Só campanhas de venda (DVN, DVU, VD, Institucional, Intenção e Guerrilha) · '+ft,
     sp:[{ldc:LCG,n:'Google',real:LG,meta:B.MI.lg,rm:B.PARC?pl_(B.C.google):null},{ldc:LCM,n:'Meta',real:LM,meta:B.MI.ld-B.MI.lg-B.MI.ln,rm:B.PARC?pl_(B.C.meta):null}],
     rm:B.PARC?plL(B.C.google)+plL(B.C.meta):null,rmlb:'nas '+NLd+' lojas com planilha',pn:PNL});
@@ -15279,49 +15279,6 @@ try{render()}catch(e){console.warn('qual',e)}
 carregar();setInterval(()=>{const p=document.getElementById('p-qual');if(p&&!p.hidden&&PIL!=='brief')carregar()},60000);
 })();
 </script>
-<script id="v-simp">
-/* v-simp (Zan 23/12/2026 13h17: "Vamos retirar esses 3, deixe só visão geral... e vamos jogar meta ads e google ads como filtros ou abas dentro de visão geral ok?" + "a ideia é simplificar").
-   Menu Mídia Paga = só Visão geral. Saem do menu: Plano de Mídia, Estrutura de Contas, Redistribuição Verba (não recolocar) e Meta Ads e Google Ads, que viraram abas no topo da Visão geral (Visão geral | Meta Ads | Google Ads).
-   16h44 (Zan: "não precisa ter visão geral ali na aba lateral.. a visão já é geral... deixe só midia paga e acompanhamento"): o menu lateral fica só Mídia Paga e Acompanhamento, sem subitem; clicar em Mídia Paga abre a Visão geral.
-   As páginas antigas seguem no arquivo (só fora do menu). Não age no link do Checklist. Gerado por /mnt/project-files/jorlan/menu-simples-2026-12-23/. */
-(function(){
-if(window.MPJ_MODO==='checklist')return;
-var OFF=['meta','google','plano','contas','redis'],ABAS=[['geral','Visão geral'],['meta','Meta Ads'],['google','Google Ads']],IN={geral:1,meta:1,google:1};
-var st=document.createElement('style');st.id='v-simp-css';
-st.textContent=OFF.map(function(k){return '.snav button[data-sk="'+k+'"],.snav li:has(>button[data-sk="'+k+'"])'}).join(',')+'{display:none!important}'
- +'.snav li.sn-g[data-g="midia"] .sn-subs,.snav li.sn-g[data-g="midia"] .sn-fl button,.snav li.sn-g[data-g="midia"] .sn-m svg.ch{display:none!important}'
- +'#vs-tb{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px;border-bottom:1px solid var(--line);min-width:0}#vs-tb[hidden]{display:none!important}'
- +'#vs-tb button{appearance:none;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:10px 18px 11px;font:inherit;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap}'
- +'#vs-tb button:hover{color:var(--fg)}#vs-tb button[aria-selected="true"]{color:var(--gold-2);border-bottom-color:var(--gold)}'
- +'#vs-tb button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}'
- +'@media (max-width:600px){#vs-tb button{padding:9px 12px 10px;font-size:14px}}';
-document.head.appendChild(st);
-function sel(){var b=document.querySelector('#subnav [aria-selected="true"]');return b?b.dataset.k:''}
-function topMidia(){var t=document.querySelector('#topnav [aria-selected="true"]');return !t||t.dataset.k==='midia'}
-function init(){
- var sn=document.getElementById('subnav');if(!sn||document.getElementById('vs-tb'))return !!sn;
- var tb=document.createElement('div');tb.id='vs-tb';tb.setAttribute('role','tablist');tb.setAttribute('aria-label','Visão geral, Meta Ads e Google Ads');
- tb.innerHTML=ABAS.map(function(a){return '<button type="button" role="tab" data-vs="'+a[0]+'" aria-controls="p-'+a[0]+'">'+a[1]+'</button>'}).join('');
- sn.parentNode.insertBefore(tb,sn.nextSibling);
- tb.addEventListener('click',function(e){var b=e.target.closest('[data-vs]');if(!b)return;var t=document.getElementById('t-'+b.dataset.vs);if(t&&t.getAttribute('aria-selected')!=='true')t.click();upd()});
- tb.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var bs=[].slice.call(tb.querySelectorAll('button')),i=bs.indexOf(document.activeElement);if(i<0)return;
-  var n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();n.click();e.preventDefault()});
- new MutationObserver(upd).observe(sn,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
- var tn=document.getElementById('topnav');tn&&new MutationObserver(upd).observe(tn,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
- document.addEventListener('click',function(){setTimeout(upd,10)});
- /* Mídia Paga sem subitens: o clique no item abre a Visão geral (ou fica na aba em que está) */
- document.addEventListener('click',function(e){var m=e.target.closest&&e.target.closest('.snav .sn-m[data-g="midia"]');if(!m)return;e.stopPropagation();e.preventDefault();
-  var k=sel(),t=document.getElementById('t-'+(topMidia()&&IN[k]?k:'geral'));if(t&&t.getAttribute('aria-selected')!=='true')t.click();
-  var tp=document.getElementById('t-midia');if(tp&&tp.getAttribute('aria-selected')!=='true'){tp.click();var g=document.getElementById('t-geral');g&&g.click()}
-  window.scrollTo({top:0});document.documentElement.classList.remove('sn-mob');setTimeout(upd,10)},true);
- var k=sel();if(k==='plano'||k==='contas'||k==='redis'){var g=document.getElementById('t-geral');g&&g.click()}
- upd();setTimeout(upd,400);return true}
-function upd(){var tb=document.getElementById('vs-tb');if(!tb)return;var k=sel(),on=topMidia()&&!!IN[k];tb.hidden=!on;
- tb.querySelectorAll('[data-vs]').forEach(function(b){var s=b.dataset.vs===k;b.setAttribute('aria-selected',String(s));b.tabIndex=s?0:-1});
- var mm=document.querySelector('.snav .sn-m[data-g="midia"]');if(mm)mm.setAttribute('aria-current',on?'page':'false')}
-if(!init()){var n=0,iv=setInterval(function(){if(init()||++n>60)clearInterval(iv)},250)}
-})();
-</script>
 <script id="v-cent">/* v-cent (Zan 22/12/2026 00h08: "vamos trabalhar só com esse aqui e centralizar tudo. Tudo da Mídia Paga vc mantém e centralize o restante na aba de Acompanhamento. Retire informações repetidas. A ideia é que a gente tenha de forma simplificada tudo que foi feito nas contas de acordo com a planilha das gerentes. Se não foi feito vamos saber também.. em todas as contas tanto em Google quanto em Meta").
    Menu: Mídia Paga (igual) + Acompanhamento. Auditoria, Qualificação, WhatsApp e Duotalk saem do menu e entram no Acompanhamento.
    Acompanhamento, de cima para baixo:
@@ -15578,6 +15535,56 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
  api('acomp_marcar',{chave:CH,item:id,conta:i.k,frente:i.fr,feito:novo,por:QUEM,obs:o}).then(function(){CK[id]={f:novo,p:QUEM,o:o,e:new Date().toISOString()};render(1);carregar()})
   .catch(function(err){console.warn('v-acs',err);b.disabled=false;b.textContent='Não salvou, tente de novo'})},true);
 setInterval(function(){try{render(0)}catch(e){console.warn('v-acs',e)}},500);
+})();
+</script>
+<style id="v-pct-css">.vx-ldt .vx-pct{font-weight:600;color:var(--muted);white-space:nowrap}.vx-ldt span>b{white-space:nowrap}</style>
+<script id="v-simp">
+/* v-simp (Zan 23/12/2026 13h17: "Vamos retirar esses 3, deixe só visão geral... e vamos jogar meta ads e google ads como filtros ou abas dentro de visão geral ok?" + "a ideia é simplificar").
+   Menu Mídia Paga = só Visão geral. Saem do menu: Plano de Mídia, Estrutura de Contas, Redistribuição Verba (não recolocar) e Meta Ads e Google Ads, que viraram abas no topo da Visão geral (Visão geral | Meta Ads | Google Ads).
+   16h44 (Zan: "não precisa ter visão geral ali na aba lateral.. a visão já é geral... deixe só midia paga e acompanhamento"): o menu lateral fica só Mídia Paga e Acompanhamento, sem subitem; clicar em Mídia Paga abre a Visão geral.
+   14h01 (Zan, print do seletor de loja: "deixe o filtro assim mesmo... só esse é melhor"): em Visão geral, Meta Ads e Google Ads o filtro é SÓ o de Loja ("Conta · Gerente" com "Lojas:" embaixo); Praça, Gerente e Marca escondidos e zerados. O Acompanhamento tem filtro próprio e não muda.
+   14h04 (Zan: "pode retirar funil de conversão e diagnóstico"): pílulas Funil de Conversão e Diagnóstico fora de Meta Ads e Google Ads (não recolocar).
+   As páginas antigas seguem no arquivo (só fora do menu). Não age no link do Checklist. Gerado por /mnt/project-files/jorlan/menu-simples-2026-12-23/. */
+(function(){
+if(window.MPJ_MODO==='checklist')return;
+var OFF=['meta','google','plano','contas','redis'],ABAS=[['geral','Visão geral'],['meta','Meta Ads'],['google','Google Ads']],IN={geral:1,meta:1,google:1};
+var st=document.createElement('style');st.id='v-simp-css';
+st.textContent=OFF.map(function(k){return '.snav button[data-sk="'+k+'"],.snav li:has(>button[data-sk="'+k+'"])'}).join(',')+'{display:none!important}'
+ +'.snav li.sn-g[data-g="midia"] .sn-subs,.snav li.sn-g[data-g="midia"] .sn-fl button,.snav li.sn-g[data-g="midia"] .sn-m svg.ch{display:none!important}'
+ +'#p-midia .jf4-s:has(>select[data-jf]){display:none!important}'
+ +'#mst [data-ms="fc"],#mst [data-ms="d"],#gst [data-gs="fc"],#gst [data-gs="d"]{display:none!important}'
+ +'#vs-tb{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px;border-bottom:1px solid var(--line);min-width:0}#vs-tb[hidden]{display:none!important}'
+ +'#vs-tb button{appearance:none;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:10px 18px 11px;font:inherit;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap}'
+ +'#vs-tb button:hover{color:var(--fg)}#vs-tb button[aria-selected="true"]{color:var(--gold-2);border-bottom-color:var(--gold)}'
+ +'#vs-tb button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}'
+ +'@media (max-width:600px){#vs-tb button{padding:9px 12px 10px;font-size:14px}}';
+document.head.appendChild(st);
+function sel(){var b=document.querySelector('#subnav [aria-selected="true"]');return b?b.dataset.k:''}
+function topMidia(){var t=document.querySelector('#topnav [aria-selected="true"]');return !t||t.dataset.k==='midia'}
+function init(){
+ var sn=document.getElementById('subnav');if(!sn||document.getElementById('vs-tb'))return !!sn;
+ var tb=document.createElement('div');tb.id='vs-tb';tb.setAttribute('role','tablist');tb.setAttribute('aria-label','Visão geral, Meta Ads e Google Ads');
+ tb.innerHTML=ABAS.map(function(a){return '<button type="button" role="tab" data-vs="'+a[0]+'" aria-controls="p-'+a[0]+'">'+a[1]+'</button>'}).join('');
+ sn.parentNode.insertBefore(tb,sn.nextSibling);
+ tb.addEventListener('click',function(e){var b=e.target.closest('[data-vs]');if(!b)return;var t=document.getElementById('t-'+b.dataset.vs);if(t&&t.getAttribute('aria-selected')!=='true')t.click();upd()});
+ tb.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var bs=[].slice.call(tb.querySelectorAll('button')),i=bs.indexOf(document.activeElement);if(i<0)return;
+  var n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();n.click();e.preventDefault()});
+ new MutationObserver(upd).observe(sn,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+ var tn=document.getElementById('topnav');tn&&new MutationObserver(upd).observe(tn,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+ document.addEventListener('click',function(){setTimeout(upd,10)});
+ /* Mídia Paga sem subitens: o clique no item abre a Visão geral (ou fica na aba em que está) */
+ document.addEventListener('click',function(e){var m=e.target.closest&&e.target.closest('.snav .sn-m[data-g="midia"]');if(!m)return;e.stopPropagation();e.preventDefault();
+  var k=sel(),t=document.getElementById('t-'+(topMidia()&&IN[k]?k:'geral'));if(t&&t.getAttribute('aria-selected')!=='true')t.click();
+  var tp=document.getElementById('t-midia');if(tp&&tp.getAttribute('aria-selected')!=='true'){tp.click();var g=document.getElementById('t-geral');g&&g.click()}
+  window.scrollTo({top:0});document.documentElement.classList.remove('sn-mob');setTimeout(upd,10)},true);
+ var k=sel();if(k==='plano'||k==='contas'||k==='redis'){var g=document.getElementById('t-geral');g&&g.click()}
+ upd();setTimeout(upd,400);return true}
+function zera(){document.querySelectorAll('#p-midia select[data-jf]').forEach(function(x){if(x.value){x.value='';x.dispatchEvent(new Event('change',{bubbles:true}))}})}
+function pil(){[['mst','ms'],['gst','gs']].forEach(function(a){var x=document.querySelector('#'+a[0]+' [aria-selected="true"]');if(x&&(x.dataset[a[1]]==='fc'||x.dataset[a[1]]==='d')){var v=document.querySelector('#'+a[0]+' [data-'+a[1]+'="v"]');v&&v.click()}})}
+function upd(){var tb=document.getElementById('vs-tb');if(!tb)return;zera();pil();var k=sel(),on=topMidia()&&!!IN[k];tb.hidden=!on;
+ tb.querySelectorAll('[data-vs]').forEach(function(b){var s=b.dataset.vs===k;b.setAttribute('aria-selected',String(s));b.tabIndex=s?0:-1});
+ var mm=document.querySelector('.snav .sn-m[data-g="midia"]');if(mm)mm.setAttribute('aria-current',on?'page':'false')}
+if(!init()){var n=0,iv=setInterval(function(){if(init()||++n>60)clearInterval(iv)},250)}
 })();
 </script>
 <script id="v-loja">/* v-loja (Zan 11/12/2026): link por loja no Vercel. A loja vem do código do link (v-porta, no head).
