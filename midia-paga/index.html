@@ -15835,45 +15835,66 @@ if(!init()){var n=0,iv=setInterval(function(){if(init()||++n>60)clearInterval(iv
 </script>
 <script id="v-plj">
 /* v-plj (Zan 23/12/2026 19h20: "traz isso agora numa visão mais concentrada em uma nova aba todos com pequenos cards e as informações resumidas").
-   Botão Por loja (bloco v-simp): todas as lojas em cards pequenos, agrupadas Praça > Gerente > Loja na ordem da mensagem do Zan de 19h03.
+   Botão Por loja (bloco v-simp): todas as lojas em cards pequenos, agrupadas por marca (19h30).
    Cada card: Google e Meta com Investimento (total da conta no mês, como o card Investimento total), Leads (leads de venda) e CPL (investido nas campanhas de venda ÷ leads de venda, como o card Custo por lead de venda).
    Mesma base da Visão geral (base() do vs-geral, exposta em window.VSX). Fonte: /mnt/project-files/jorlan/por-loja-2026-12-23/. */
 (function(){
 if(window.MPJ_MODO==='checklist')return;
-var G=[['Goiânia',[['Vanessa Silva',[['chev-go','Chevrolet Goiânia']]]]],
- ['Belo Horizonte',[['Gabriela Van Petten',[['chev-bh','Chevrolet BH'],['gac-bh','GAC BH']]],['Raíssa Rezende',[['gee-bh','Geely BH'],['ren-bh','Renault BH'],['kia','Kia BH']]]]],
- ['Brasília DF',[['Yanka Marinho',[['gwm','GWM Brasília']]],['Rafaela Paulino',[['orca','Orca'],['chev-df','Chevrolet DF e Valparaíso'],['gac-df','GAC DF'],['ren-df','Renault DF']]],
-  ['Jaíne Ferro, Matheus e Giovanna',[['gee-df','Geely DF · Giovanna'],['hd','Harley-Davidson · Matheus'],['hon','Honda (Jorlan Plaza) · Matheus']]]]]];
+/* 19h30 (Zan: "vamos fazer o seguinte... por marca.. coloque as chevrolets uma do lado da outra, as GACs uma do lado da outra.. e assim para todas"): agrupado por MARCA, lojas da marca lado a lado. */
+var GM=[['Chevrolet',[['chev-go','Chevrolet Goiânia'],['chev-bh','Chevrolet BH'],['chev-df','Chevrolet DF e Valparaíso'],['orca','Orca']]],
+ ['GAC',[['gac-bh','GAC BH'],['gac-df','GAC DF']]],['Geely',[['gee-bh','Geely BH'],['gee-df','Geely DF']]],['Renault',[['ren-bh','Renault BH'],['ren-df','Renault DF']]],
+ ['Kia',[['kia','Kia BH']]],['GWM',[['gwm','GWM Brasília']]],['Harley-Davidson',[['hd','Harley-Davidson DF']]],['Honda',[['hon','Honda (Jorlan Plaza)']]]];
+/* 19h38 (Zan: "deixar as opções pra reajustar todo o layout quando eu quiser ver por cidade igual estava agora, e também por gerente... só quando eu clicar no filtro ai realinha"): botões Marca (padrão), Cidade, Gerente */
+var GR=[['Vanessa Silva',[['chev-go','Chevrolet Goiânia']]],['Gabriela Van Petten',[['chev-bh','Chevrolet BH'],['gac-bh','GAC BH']]],['Raíssa Rezende',[['gee-bh','Geely BH'],['ren-bh','Renault BH'],['kia','Kia BH']]],
+ ['Yanka Marinho',[['gwm','GWM Brasília']]],['Rafaela Paulino',[['orca','Orca'],['chev-df','Chevrolet DF e Valparaíso'],['gac-df','GAC DF'],['ren-df','Renault DF']]],
+ ['Jaíne Ferro, Matheus e Giovanna',[['gee-df','Geely DF · Giovanna'],['hd','Harley-Davidson · Matheus'],['hon','Honda (Jorlan Plaza) · Matheus']]]];
+var GC=[['Goiânia',[GR[0]]],['Belo Horizonte',[GR[1],GR[2]]],['Brasília DF',[GR[3],GR[4],GR[5]]]];
+var MD='marca';
 function nf(v,d){return (+v||0).toLocaleString('pt-BR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
 function E(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function dados(k){var X=window.VSX,B=X.base(k),o={};['google','meta'].forEach(function(ch){var inv=0,vg=0,vl=0;
   B.C[ch].concat(B.A[ch]).forEach(function(c){inv+=+c.g||0});
   B.C[ch].forEach(function(c){if(!X.VEND.has(c.ln))return;vg+=+c.g||0;vl+=(+c.f||0)+(+c.c||0)});
   o[ch]={inv:inv,l:vl,cpl:vl>=1?vg/vl:null}});o.nd=B.nd;o.k=B.X.k;return o}
-function lin(n,x){return '<tr><th scope="row">'+n+'</th><td>R$ '+nf(x.inv)+'</td><td>'+nf(x.l)+'</td><td class="pl-cpl">'+(x.cpl==null?'—':'R$ '+nf(x.cpl,2))+'</td></tr>'}
-function html(){var nd=0,mk='',out=G.map(function(pr){return '<section class="pl-pr"><h2 class="pl-h">'+E(pr[0])+'</h2>'+pr[1].map(function(gr){
-  return '<div class="pl-g"><h3 class="pl-gn">'+E(gr[0])+'</h3><div class="pl-cs">'+gr[1].map(function(l){var d=dados(l[0]);nd=d.nd;mk=d.k;
-   return '<article class="pl-card"><div class="pl-n">'+E(l[1])+'</div><table class="pl-t"><thead><tr><th></th><th scope="col">Investimento</th><th scope="col">Leads</th><th scope="col">CPL</th></tr></thead><tbody>'+lin('Google',d.google)+lin('Meta',d.meta)+'</tbody></table></article>'}).join('')+'</div></div>'}).join('')+'</section>'}).join('');
- var M=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],m=+String(mk).slice(5,7);
- return '<p class="pl-i">Mês até o dia '+nd+(m?' de '+M[m-1]:'')+' · Investimento = total da conta · Leads = leads de venda (formulário + conversa no WhatsApp) · CPL = investido nas campanhas de venda ÷ leads de venda</p>'+out}
+function tab(d){var g=d.google,m=d.meta,c=function(x){return x.cpl==null?'—':'R$ '+nf(x.cpl,2)};return '<table class="pl-t"><thead><tr><th></th><th scope="col">Google</th><th scope="col">Meta</th></tr></thead><tbody>'
+ +'<tr><th scope="row">Investimento</th><td>R$ '+nf(g.inv)+'</td><td>R$ '+nf(m.inv)+'</td></tr>'
+ +'<tr><th scope="row">Leads</th><td>'+nf(g.l)+'</td><td>'+nf(m.l)+'</td></tr>'
+ +'<tr class="pl-cpl"><th scope="row">CPL</th><td>'+c(g)+'</td><td>'+c(m)+'</td></tr></tbody></table>'}
+function card(l){var d=dados(l[0]);return {d:d,h:'<article class="pl-card"><div class="pl-n">'+E(l[1])+'</div>'+tab(d)+'</article>'}}
+function grp(n,L,tag,cls){var nd=null,h='<div class="pl-u '+cls+'"><'+tag+' class="'+(tag==='h2'?'pl-h':'pl-gn')+'">'+E(n)+'</'+tag+'><div class="pl-cs">'+L.map(function(l){var c=card(l);nd=c.d;return c.h}).join('')+'</div></div>';return {h:h,d:nd}}
+function html(){var last=null,out='';
+ if(MD==='cidade'){out=GC.map(function(c){return '<section class="pl-pr"><h2 class="pl-h">'+E(c[0])+'</h2><div class="pl-all">'+c[1].map(function(g){var r=grp(g[0],g[1],'h3','pl-g');last=r.d||last;return r.h}).join('')+'</div></section>'}).join('')}
+ else{var S=MD==='gerente'?GR:GM;out='<div class="pl-all">'+S.map(function(g){var r=grp(g[0],g[1],'h2','pl-sec');last=r.d||last;return r.h}).join('')+'</div>'}
+ var M=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],m=last?+String(last.k).slice(5,7):0,nd=last?last.nd:'';
+ var bt='<div class="pl-bar"><span class="pl-bl">Agrupar por</span>'+[['marca','Marca'],['cidade','Cidade'],['gerente','Gerente']].map(function(o){return '<span class="pl-bi"><button type="button" data-plm="'+o[0]+'" aria-pressed="'+(MD===o[0])+'">'+o[1]+'</button></span>'}).join('')+'</div>';
+ return bt+'<p class="pl-i">Mês até o dia '+nd+(m?' de '+M[m-1]:'')+' · Investimento = total da conta · Leads = leads de venda (formulário + conversa no WhatsApp) · CPL = investido nas campanhas de venda ÷ leads de venda</p>'+out}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-plm]');if(!b)return;MD=b.dataset.plm;sg='';run()});
 var st=document.createElement('style');st.id='v-plj-css';
 st.textContent='html:not(.vs-lj) #vs-lj{display:none}html.vs-lj #vs-lj~*{display:none!important}html.vs-lj #p-geral .vg-f{display:none!important}'
  +'#vs-lj{margin:0 0 24px}.pl-i{color:var(--muted);font-size:13px;margin:0 0 16px}'
- +'.pl-pr{margin:0 0 18px}.pl-h{font-size:20px;font-weight:800;color:var(--gold-2,var(--gold));margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}'
+ +'.pl-all{display:flex;flex-wrap:wrap;gap:0 28px;align-items:flex-start}.pl-pr{margin:0 0 8px}.pl-u{margin:0 0 16px;min-width:0;max-width:100%}.pl-sec>.pl-h{font-size:18px}'
+ +'#vs-lj .pl-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px;margin:0 0 12px;padding:0;border:0;background:none;box-shadow:none}.pl-bl{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-right:4px;white-space:nowrap}'
+ +'.pl-bar button{appearance:none;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}.pl-bar button:hover{border-color:var(--gold)}.pl-bar button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--bg)}'
+ +'.pl-h{font-size:20px;font-weight:800;color:var(--gold-2,var(--gold));margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}'
  +'.pl-g{margin:0 0 10px}.pl-gn{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}'
- +'.pl-cs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}'
- +'.pl-card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px 6px;min-width:0}'
+ +'.pl-cs{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:12px}'
+ +'.pl-card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 10px 6px;min-width:0}'
  +'.pl-n{font-weight:800;font-size:15px;margin:0 0 8px}'
- +'.pl-t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.pl-t th,.pl-t td{padding:5px 0 5px 8px;text-align:right;white-space:nowrap;border-top:1px solid var(--line);border-left:0!important;border-right:0!important;border-bottom:0;background:none!important}'
- +'.pl-t thead th{border-top:0;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:0}'
- +'.pl-t tbody th{text-align:left;padding-left:0;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-2,var(--gold))}'
- +'.pl-t td{font-size:14px;font-weight:700}.pl-t td.pl-cpl{font-size:15px;font-weight:800;color:var(--gold-2,var(--gold))}'
- +'@media(max-width:400px){.pl-cs{grid-template-columns:minmax(0,1fr)}.pl-t td{font-size:13px}.pl-t td.pl-cpl{font-size:14px}}';
+ +'.pl-t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:auto}.pl-t th,.pl-t td{padding:5px 0 5px 4px!important;min-width:0!important;text-align:right;white-space:nowrap;overflow:visible!important;text-overflow:clip!important;max-width:none!important;border-top:1px solid var(--line);border-left:0!important;border-right:0!important;border-bottom:0;background:none!important}'
+ +'.pl-t thead th{border-top:0;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-2,var(--gold));padding-top:0!important}'
+ +'.pl-t tbody th{text-align:left;padding-left:0!important;font-size:11.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted)}'
+ +'.pl-t td{font-size:12.5px;font-weight:700}.pl-t tr.pl-cpl td{font-size:13.5px;font-weight:800;color:var(--gold-2,var(--gold))}.pl-t tr.pl-cpl th{color:var(--fg);font-weight:800}'
+ ;
 document.head.appendChild(st);
 var sg='';
 function run(){if(!window.VS_LJ||!window.VSX)return;var pb=document.querySelector('#p-geral .vs-pb');if(!pb)return;var h=document.getElementById('vs-lj');
  if(!h||h.previousElementSibling!==pb){if(h)h.remove();h=document.createElement('div');h.id='vs-lj';pb.parentNode.insertBefore(h,pb.nextSibling);sg=''}
- var s=String(window.VSX.base('chev-go').nd);if(sg===s&&h.innerHTML)return;sg=s;try{h.innerHTML=html()}catch(e){console.warn('v-plj',e);h.innerHTML='<p class="pl-i">Não foi possível montar a visão por loja.</p>'}}
+ var s=String(window.VSX.base('chev-go').nd);if(sg===s&&h.innerHTML){lay();return}sg=s;try{h.innerHTML=html();lay()}catch(e){console.warn('v-plj',e);h.innerHTML='<p class="pl-i">Não foi possível montar a visão por loja.</p>'}}
+/* lojas da mesma marca lado a lado: colunas = nº de lojas quando cabe; senão 2 por linha (4 lojas) ou 1; marcas pequenas se juntam na mesma linha */
+function lay(){var h=document.getElementById('vs-lj');if(!h||!h.offsetParent)return;var M=245,GP=12;
+ h.querySelectorAll('.pl-u').forEach(function(pr){var W=pr.parentElement.clientWidth,cs=pr.querySelector('.pl-cs'),n=cs?cs.children.length:1,fit=Math.max(1,Math.floor((W+GP)/(M+GP))),c=n<=fit?n:(n%2===0&&fit>=2?2:fit);
+  if(cs)cs.style.gridTemplateColumns='repeat('+c+',minmax(0,380px))';var bw=c*M+(c-1)*GP;pr.style.flex=c+' 1 '+bw+'px'})}
+window.addEventListener('resize',function(){requestAnimationFrame(lay)});
 window.VS_PLJ=function(){setTimeout(run,20)};
 var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;run()})}).observe(document.body,{childList:true,subtree:true});
 })();
