@@ -15539,71 +15539,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 setInterval(function(){try{render(0)}catch(e){console.warn('v-acs',e)}},500);
 })();
 </script>
-<style id="v-pct-css">.vx-ldt .vx-pct{font-weight:600;color:var(--muted);white-space:nowrap}.vx-ldt span>b{white-space:nowrap}</style>
-<script id="v-simp">
-/* v-simp (Zan 23/12/2026 13h17: "Vamos retirar esses 3, deixe só visão geral... e vamos jogar meta ads e google ads como filtros ou abas dentro de visão geral ok?" + "a ideia é simplificar").
-   Menu Mídia Paga = só Visão geral. Saem do menu: Plano de Mídia, Estrutura de Contas, Redistribuição Verba (não recolocar) e Meta Ads e Google Ads, que viraram abas no topo da Visão geral (Visão geral | Meta Ads | Google Ads).
-   16h44 (Zan: "não precisa ter visão geral ali na aba lateral.. a visão já é geral... deixe só midia paga e acompanhamento"): o menu lateral fica só Mídia Paga e Acompanhamento, sem subitem; clicar em Mídia Paga abre a Visão geral.
-   14h01 (Zan, print do seletor de loja: "deixe o filtro assim mesmo... só esse é melhor"): em Visão geral, Meta Ads e Google Ads o filtro é SÓ o de Loja ("Conta · Gerente" com "Lojas:" embaixo); Praça, Gerente e Marca escondidos e zerados. O Acompanhamento tem filtro próprio e não muda.
-   14h04 (Zan: "pode retirar funil de conversão e diagnóstico"): pílulas Funil de Conversão e Diagnóstico fora de Meta Ads e Google Ads (não recolocar).
-   14h11 (Zan: "dá pra por um botão de meta ads e google ads, ao invés de ser em abas diferentes... esses botões tem que ficar abaixo do filtro... se ninguém clicar fica na visão geral mesmo"): as abas do topo viraram 2 botões (Meta Ads, Google Ads) logo abaixo do filtro de loja; nenhum marcado = Visão geral; clicar marca a plataforma e mostra só ela; clicar de novo volta à Visão geral.
-   14h12 (Zan: "retire esses cards de investimento por modelo"): seção Investimento por modelo RETIRADA da Visão geral (não recolocar).
-   As páginas antigas seguem no arquivo (só fora do menu). Não age no link do Checklist. Gerado por /mnt/project-files/jorlan/menu-simples-2026-12-23/. */
-(function(){
-if(window.MPJ_MODO==='checklist')return;
-var OFF=['meta','google','plano','contas','redis'],ABAS=[['geral','Visão geral'],['meta','Meta Ads'],['google','Google Ads']],IN={geral:1,meta:1,google:1};
-var st=document.createElement('style');st.id='v-simp-css';
-st.textContent=OFF.map(function(k){return '.snav button[data-sk="'+k+'"],.snav li:has(>button[data-sk="'+k+'"])'}).join(',')+'{display:none!important}'
- +'.snav li.sn-g[data-g="midia"] .sn-subs,.snav li.sn-g[data-g="midia"] .sn-fl button,.snav li.sn-g[data-g="midia"] .sn-m svg.ch{display:none!important}'
- +'#p-midia .jf4-s:has(>select[data-jf]){display:none!important}'
- +'#mst [data-ms="fc"],#mst [data-ms="d"],#gst [data-gs="fc"],#gst [data-gs="d"]{display:none!important}'
- +'#vs-tb{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px;border-bottom:1px solid var(--line);min-width:0}#vs-tb[hidden]{display:none!important}'
- +'#vs-tb button{appearance:none;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:10px 18px 11px;font:inherit;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap}'
- +'#vs-tb button:hover{color:var(--fg)}#vs-tb button[aria-selected="true"]{color:var(--gold-2);border-bottom-color:var(--gold)}'
- +'#vs-tb button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}'
- +'@media (max-width:600px){#vs-tb button{padding:9px 12px 10px;font-size:14px}}'
- +'#vs-tb{display:none!important}section.vx-mod{display:none!important}'
- +'.vs-pb{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px;min-width:0}'
- +'.vs-pb button{appearance:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}'
- +'.vs-pb button:hover{border-color:var(--gold)}.vs-pb button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--bg)}'
- +'.vs-pb button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}'
- +'.vs-pb button i{width:9px;height:9px;border-radius:50%;background:var(--gold-2)}.vs-pb button[aria-pressed="true"] i{background:var(--bg)}';
-document.head.appendChild(st);
-function sel(){var b=document.querySelector('#subnav [aria-selected="true"]');return b?b.dataset.k:''}
-function topMidia(){var t=document.querySelector('#topnav [aria-selected="true"]');return !t||t.dataset.k==='midia'}
-function init(){
- var sn=document.getElementById('subnav');if(!sn||document.getElementById('vs-tb'))return !!sn;
- var tb=document.createElement('div');tb.id='vs-tb';tb.setAttribute('role','tablist');tb.setAttribute('aria-label','Visão geral, Meta Ads e Google Ads');
- tb.innerHTML=ABAS.map(function(a){return '<button type="button" role="tab" data-vs="'+a[0]+'" aria-controls="p-'+a[0]+'">'+a[1]+'</button>'}).join('');
- sn.parentNode.insertBefore(tb,sn.nextSibling);
- tb.addEventListener('click',function(e){var b=e.target.closest('[data-vs]');if(!b)return;var t=document.getElementById('t-'+b.dataset.vs);if(t&&t.getAttribute('aria-selected')!=='true')t.click();upd()});
- tb.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var bs=[].slice.call(tb.querySelectorAll('button')),i=bs.indexOf(document.activeElement);if(i<0)return;
-  var n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();n.click();e.preventDefault()});
- new MutationObserver(upd).observe(sn,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
- var tn=document.getElementById('topnav');tn&&new MutationObserver(upd).observe(tn,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
- document.addEventListener('click',function(){setTimeout(upd,10)});
- /* Mídia Paga sem subitens: o clique no item abre a Visão geral (ou fica na aba em que está) */
- document.addEventListener('click',function(e){var m=e.target.closest&&e.target.closest('.snav .sn-m[data-g="midia"]');if(!m)return;e.stopPropagation();e.preventDefault();
-  var k=sel(),t=document.getElementById('t-'+(topMidia()&&IN[k]?k:'geral'));if(t&&t.getAttribute('aria-selected')!=='true')t.click();
-  var tp=document.getElementById('t-midia');if(tp&&tp.getAttribute('aria-selected')!=='true'){tp.click();var g=document.getElementById('t-geral');g&&g.click()}
-  window.scrollTo({top:0});document.documentElement.classList.remove('sn-mob');setTimeout(upd,10)},true);
- var k=sel();if(k==='plano'||k==='contas'||k==='redis'){var g=document.getElementById('t-geral');g&&g.click()}
- upd();setTimeout(upd,400);return true}
-function zera(){document.querySelectorAll('#p-midia select[data-jf]').forEach(function(x){if(x.value){x.value='';x.dispatchEvent(new Event('change',{bubbles:true}))}})}
-function pil(){[['mst','ms'],['gst','gs']].forEach(function(a){var x=document.querySelector('#'+a[0]+' [aria-selected="true"]');if(x&&(x.dataset[a[1]]==='fc'||x.dataset[a[1]]==='d')){var v=document.querySelector('#'+a[0]+' [data-'+a[1]+'="v"]');v&&v.click()}})}
-function goP(k){var t=document.getElementById('t-'+k);if(t&&t.getAttribute('aria-selected')!=='true')t.click();setTimeout(upd,10)}
-function pb(){var k=sel();if(!topMidia()||!IN[k])return;var pn=document.getElementById('p-'+k);if(!pn)return;var f=pn.querySelector('.vg-f');if(!f)return;
- var b=f.nextElementSibling;if(!b||!b.classList.contains('vs-pb')){b=document.createElement('div');b.className='vs-pb';b.setAttribute('role','group');b.setAttribute('aria-label','Plataforma');
-  b.innerHTML='<button type="button" data-vp="meta" aria-pressed="false"><i></i>Meta Ads</button><button type="button" data-vp="google" aria-pressed="false"><i></i>Google Ads</button>';
-  b.addEventListener('click',function(e){var x=e.target.closest('[data-vp]');if(!x)return;goP(sel()===x.dataset.vp?'geral':x.dataset.vp)});f.parentNode.insertBefore(b,f.nextSibling)}
- b.querySelectorAll('[data-vp]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.vp===k))})}
-var pbT=0;new MutationObserver(function(){if(pbT)return;pbT=requestAnimationFrame(function(){pbT=0;pb()})}).observe(document.body,{childList:true,subtree:true});
-function upd(){var tb=document.getElementById('vs-tb');if(!tb)return;zera();pil();pb();var k=sel(),on=topMidia()&&!!IN[k];tb.hidden=!on;
- tb.querySelectorAll('[data-vs]').forEach(function(b){var s=b.dataset.vs===k;b.setAttribute('aria-selected',String(s));b.tabIndex=s?0:-1});
- var mm=document.querySelector('.snav .sn-m[data-g="midia"]');if(mm)mm.setAttribute('aria-current',on?'page':'false')}
-if(!init()){var n=0,iv=setInterval(function(){if(init()||++n>60)clearInterval(iv)},250)}
-})();
-</script>
+<style id="v-pct-css">.vx-ldt .vx-pct{font-weight:600;color:var(--muted);white-space:nowrap}.vx-ldt span>b{white-space:nowrap}.vx-ldt>span{white-space:nowrap}</style>
 <script id="v-div">
 /* v-div (Zan 23/12/2026: "Na estrutura de campanhas oq eu quero ver é isso.. quero ver essa divisão por cada conta"): na pílula Estrutura de Campanha
    de Meta Ads e Google Ads, a divisão da verba de cada loja nos 9 departamentos, pelo padrão do artefato "Padrão de divisão da verba por loja"
@@ -15755,6 +15691,71 @@ function tick(){PN.forEach(([pid,sid,pl])=>{const p=document.getElementById(pid)
 document.addEventListener('change',e=>{if(e.target&&e.target.tagName==='SELECT')setTimeout(tick,60)});
 new MutationObserver(()=>{clearTimeout(window.__bxT);window.__bxT=setTimeout(tick,80)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
 setInterval(tick,1500);tick()})();
+</script>
+<script id="v-simp">
+/* v-simp (Zan 23/12/2026 13h17: "Vamos retirar esses 3, deixe só visão geral... e vamos jogar meta ads e google ads como filtros ou abas dentro de visão geral ok?" + "a ideia é simplificar").
+   Menu Mídia Paga = só Visão geral. Saem do menu: Plano de Mídia, Estrutura de Contas, Redistribuição Verba (não recolocar) e Meta Ads e Google Ads, que viraram abas no topo da Visão geral (Visão geral | Meta Ads | Google Ads).
+   16h44 (Zan: "não precisa ter visão geral ali na aba lateral.. a visão já é geral... deixe só midia paga e acompanhamento"): o menu lateral fica só Mídia Paga e Acompanhamento, sem subitem; clicar em Mídia Paga abre a Visão geral.
+   14h01 (Zan, print do seletor de loja: "deixe o filtro assim mesmo... só esse é melhor"): em Visão geral, Meta Ads e Google Ads o filtro é SÓ o de Loja ("Conta · Gerente" com "Lojas:" embaixo); Praça, Gerente e Marca escondidos e zerados. O Acompanhamento tem filtro próprio e não muda.
+   14h04 (Zan: "pode retirar funil de conversão e diagnóstico"): pílulas Funil de Conversão e Diagnóstico fora de Meta Ads e Google Ads (não recolocar).
+   14h11 (Zan: "dá pra por um botão de meta ads e google ads, ao invés de ser em abas diferentes... esses botões tem que ficar abaixo do filtro... se ninguém clicar fica na visão geral mesmo"): as abas do topo viraram 2 botões (Meta Ads, Google Ads) logo abaixo do filtro de loja; nenhum marcado = Visão geral; clicar marca a plataforma e mostra só ela; clicar de novo volta à Visão geral.
+   14h12 (Zan: "retire esses cards de investimento por modelo"): seção Investimento por modelo RETIRADA da Visão geral (não recolocar).
+   17h41 (Zan: "deixe um botão de visão geral pra caso a pessoa queira voltar"): botão Visão geral antes de Meta Ads e Google Ads, marcado quando nenhuma plataforma está escolhida. Cada botão fica dentro de um span para o conversor de filtros em menu suspenso (3 ou mais botões) não transformar a barra.
+   As páginas antigas seguem no arquivo (só fora do menu). Não age no link do Checklist. Gerado por /mnt/project-files/jorlan/menu-simples-2026-12-23/. */
+(function(){
+if(window.MPJ_MODO==='checklist')return;
+var OFF=['meta','google','plano','contas','redis'],ABAS=[['geral','Visão geral'],['meta','Meta Ads'],['google','Google Ads']],IN={geral:1,meta:1,google:1};
+var st=document.createElement('style');st.id='v-simp-css';
+st.textContent=OFF.map(function(k){return '.snav button[data-sk="'+k+'"],.snav li:has(>button[data-sk="'+k+'"])'}).join(',')+'{display:none!important}'
+ +'.snav li.sn-g[data-g="midia"] .sn-subs,.snav li.sn-g[data-g="midia"] .sn-fl button,.snav li.sn-g[data-g="midia"] .sn-m svg.ch{display:none!important}'
+ +'#p-midia .jf4-s:has(>select[data-jf]){display:none!important}'
+ +'#mst [data-ms="fc"],#mst [data-ms="d"],#gst [data-gs="fc"],#gst [data-gs="d"]{display:none!important}'
+ +'#vs-tb{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px;border-bottom:1px solid var(--line);min-width:0}#vs-tb[hidden]{display:none!important}'
+ +'#vs-tb button{appearance:none;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:10px 18px 11px;font:inherit;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap}'
+ +'#vs-tb button:hover{color:var(--fg)}#vs-tb button[aria-selected="true"]{color:var(--gold-2);border-bottom-color:var(--gold)}'
+ +'#vs-tb button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}'
+ +'@media (max-width:600px){#vs-tb button{padding:9px 12px 10px;font-size:14px}}'
+ +'#vs-tb{display:none!important}section.vx-mod{display:none!important}'
+ +'.vs-pb{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px;min-width:0}'
+ +'.vs-pb button{appearance:none;display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}'
+ +'.vs-pb button:hover{border-color:var(--gold)}.vs-pb button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--bg)}'
+ +'.vs-pb button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}'
+ +'.vs-pb button i{width:9px;height:9px;border-radius:50%;background:var(--gold-2)}.vs-pb button[aria-pressed="true"] i{background:var(--bg)}';
+document.head.appendChild(st);
+function sel(){var b=document.querySelector('#subnav [aria-selected="true"]');return b?b.dataset.k:''}
+function topMidia(){var t=document.querySelector('#topnav [aria-selected="true"]');return !t||t.dataset.k==='midia'}
+function init(){
+ var sn=document.getElementById('subnav');if(!sn||document.getElementById('vs-tb'))return !!sn;
+ var tb=document.createElement('div');tb.id='vs-tb';tb.setAttribute('role','tablist');tb.setAttribute('aria-label','Visão geral, Meta Ads e Google Ads');
+ tb.innerHTML=ABAS.map(function(a){return '<button type="button" role="tab" data-vs="'+a[0]+'" aria-controls="p-'+a[0]+'">'+a[1]+'</button>'}).join('');
+ sn.parentNode.insertBefore(tb,sn.nextSibling);
+ tb.addEventListener('click',function(e){var b=e.target.closest('[data-vs]');if(!b)return;var t=document.getElementById('t-'+b.dataset.vs);if(t&&t.getAttribute('aria-selected')!=='true')t.click();upd()});
+ tb.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var bs=[].slice.call(tb.querySelectorAll('button')),i=bs.indexOf(document.activeElement);if(i<0)return;
+  var n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();n.click();e.preventDefault()});
+ new MutationObserver(upd).observe(sn,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+ var tn=document.getElementById('topnav');tn&&new MutationObserver(upd).observe(tn,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+ document.addEventListener('click',function(){setTimeout(upd,10)});
+ /* Mídia Paga sem subitens: o clique no item abre a Visão geral (ou fica na aba em que está) */
+ document.addEventListener('click',function(e){var m=e.target.closest&&e.target.closest('.snav .sn-m[data-g="midia"]');if(!m)return;e.stopPropagation();e.preventDefault();
+  var k=sel(),t=document.getElementById('t-'+(topMidia()&&IN[k]?k:'geral'));if(t&&t.getAttribute('aria-selected')!=='true')t.click();
+  var tp=document.getElementById('t-midia');if(tp&&tp.getAttribute('aria-selected')!=='true'){tp.click();var g=document.getElementById('t-geral');g&&g.click()}
+  window.scrollTo({top:0});document.documentElement.classList.remove('sn-mob');setTimeout(upd,10)},true);
+ var k=sel();if(k==='plano'||k==='contas'||k==='redis'){var g=document.getElementById('t-geral');g&&g.click()}
+ upd();setTimeout(upd,400);return true}
+function zera(){document.querySelectorAll('#p-midia select[data-jf]').forEach(function(x){if(x.value){x.value='';x.dispatchEvent(new Event('change',{bubbles:true}))}})}
+function pil(){[['mst','ms'],['gst','gs']].forEach(function(a){var x=document.querySelector('#'+a[0]+' [aria-selected="true"]');if(x&&(x.dataset[a[1]]==='fc'||x.dataset[a[1]]==='d')){var v=document.querySelector('#'+a[0]+' [data-'+a[1]+'="v"]');v&&v.click()}})}
+function goP(k){var t=document.getElementById('t-'+k);if(t&&t.getAttribute('aria-selected')!=='true')t.click();setTimeout(upd,10)}
+function pb(){var k=sel();if(!topMidia()||!IN[k])return;var pn=document.getElementById('p-'+k);if(!pn)return;var f=pn.querySelector('.vg-f');if(!f)return;
+ var b=f.nextElementSibling;if(!b||!b.classList.contains('vs-pb')){b=document.createElement('div');b.className='vs-pb';b.setAttribute('role','group');b.setAttribute('aria-label','Plataforma');
+  b.innerHTML='<span class="vs-pbi"><button type="button" data-vp="geral" aria-pressed="false"><i></i>Visão geral</button></span><span class="vs-pbi"><button type="button" data-vp="meta" aria-pressed="false"><i></i>Meta Ads</button></span><span class="vs-pbi"><button type="button" data-vp="google" aria-pressed="false"><i></i>Google Ads</button></span>';
+  b.addEventListener('click',function(e){var x=e.target.closest('[data-vp]');if(!x)return;goP(x.dataset.vp==='geral'||sel()===x.dataset.vp?'geral':x.dataset.vp)});f.parentNode.insertBefore(b,f.nextSibling)}
+ b.querySelectorAll('[data-vp]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.vp===k))})}
+var pbT=0;new MutationObserver(function(){if(pbT)return;pbT=requestAnimationFrame(function(){pbT=0;pb()})}).observe(document.body,{childList:true,subtree:true});
+function upd(){var tb=document.getElementById('vs-tb');if(!tb)return;zera();pil();pb();var k=sel(),on=topMidia()&&!!IN[k];tb.hidden=!on;
+ tb.querySelectorAll('[data-vs]').forEach(function(b){var s=b.dataset.vs===k;b.setAttribute('aria-selected',String(s));b.tabIndex=s?0:-1});
+ var mm=document.querySelector('.snav .sn-m[data-g="midia"]');if(mm)mm.setAttribute('aria-current',on?'page':'false')}
+if(!init()){var n=0,iv=setInterval(function(){if(init()||++n>60)clearInterval(iv)},250)}
+})();
 </script>
 <script id="v-loja">/* v-loja (Zan 11/12/2026): link por loja no Vercel. A loja vem do código do link (v-porta, no head).
    Na página da loja não existe opção de outra loja, marca, praça ou gerente: os seletores ficam só com a loja dela.
