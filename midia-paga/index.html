@@ -15866,7 +15866,7 @@ function dados(k){var X=window.VSX,B=X.base(k),o={},y=+B.X.k.slice(0,4),mo=+B.X.
 function cor(v,id,bom){if(v==null||id==null)return '';var a=v>id;return a===(bom==='acima')?' pl-ok':' pl-bad'}
 function ttl(lb,id,f){return id==null?'Sem meta na planilha':lb+' '+f(id)}
 function tab(d){var g=d.google,m=d.meta,R=function(v){return 'R$ '+nf(v)},R2=function(v){return 'R$ '+nf(v,2)},c=function(x){return x.cpl==null?'—':R2(x.cpl)},
-  td=function(txt,cls,t){return '<td class="'+cls+'" title="'+E(t)+'">'+txt+'</td>'};
+  td=function(txt,cls,t){var id=t.indexOf(':')>0?t.slice(t.indexOf(':')+1).trim():'';return '<td class="'+cls+'" title="'+E(t)+'">'+txt+'<small class="pl-id">'+(id?'ideal '+E(id.replace(/ leads$/,'')):'sem meta')+'</small></td>'};
  return '<table class="pl-t"><thead><tr><th></th><th scope="col">Google</th><th scope="col">Meta</th></tr></thead><tbody>'
  +'<tr><th scope="row">Investimento</th>'+td(R(g.inv),cor(g.inv,g.ii,'abaixo'),ttl('Ideal até hoje pela planilha:',g.ii,R))+td(R(m.inv),cor(m.inv,m.ii,'abaixo'),ttl('Ideal até hoje pela planilha:',m.ii,R))+'</tr>'
  +'<tr><th scope="row">Leads</th>'+td(nf(g.l),cor(g.l,g.il,'acima'),ttl('Ideal até hoje pela planilha:',g.il,function(v){return nf(v)+' leads'}))+td(nf(m.l),cor(m.l,m.il,'acima'),ttl('Ideal até hoje pela planilha:',m.il,function(v){return nf(v)+' leads'}))+'</tr>'
@@ -15878,7 +15878,7 @@ function html(){var last=null,out='';
  else{var S=MD==='gerente'?GR:GM;out='<div class="pl-all">'+S.map(function(g){var r=grp(g[0],g[1],'h2','pl-sec');last=r.d||last;return r.h}).join('')+'</div>'}
  var M=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],m=last?+String(last.k).slice(5,7):0,nd=last?last.nd:'';
  var bt='<div class="pl-bar"><span class="pl-bl">Agrupar por</span>'+[['marca','Marca'],['cidade','Cidade'],['gerente','Gerente']].map(function(o){return '<span class="pl-bi"><button type="button" data-plm="'+o[0]+'" aria-pressed="'+(MD===o[0])+'">'+o[1]+'</button></span>'}).join('')+'</div>';
- return bt+'<p class="pl-i">Mês até o dia '+nd+(m?' de '+M[m-1]:'')+' · Investimento = total da conta · Leads = leads de venda (formulário + conversa no WhatsApp) · CPL = investido nas campanhas de venda ÷ leads de venda</p><p class="pl-i pl-lg"><span class="pl-ok">Verde</span> = melhor que o ideal da planilha da gerente até o dia · <span class="pl-bad">Vermelho</span> = pior que o ideal · Investimento e CPL: abaixo é verde · Leads: acima é verde · Passe o mouse no número para ver o ideal</p>'+out}
+ return bt+'<p class="pl-i">Mês até o dia '+nd+(m?' de '+M[m-1]:'')+' · Investimento = total da conta · Leads = leads de venda (formulário + conversa no WhatsApp) · CPL = investido nas campanhas de venda ÷ leads de venda</p><p class="pl-i pl-lg"><span class="pl-ok">Verde</span> = melhor que o ideal da planilha da gerente até o dia · <span class="pl-bad">Vermelho</span> = pior que o ideal · Investimento e CPL: abaixo é verde · Leads: acima é verde · Embaixo de cada número, o ideal até o dia pela planilha (no CPL, o CPL da planilha)</p>'+out}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-plm]');if(!b)return;MD=b.dataset.plm;sg='';run()});
 var st=document.createElement('style');st.id='v-plj-css';
 st.textContent='html:not(.vs-lj) #vs-lj{display:none}html.vs-lj #vs-lj~*{display:none!important}html.vs-lj #p-geral .vg-f{display:none!important}'
@@ -15894,7 +15894,7 @@ st.textContent='html:not(.vs-lj) #vs-lj{display:none}html.vs-lj #vs-lj~*{display
  +'.pl-t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:auto}.pl-t th,.pl-t td{padding:5px 0 5px 4px!important;min-width:0!important;text-align:right;white-space:nowrap;overflow:visible!important;text-overflow:clip!important;max-width:none!important;border-top:1px solid var(--line);border-left:0!important;border-right:0!important;border-bottom:0;background:none!important}'
  +'.pl-t thead th{border-top:0;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-2,var(--gold));padding-top:0!important}'
  +'.pl-t tbody th{text-align:left;padding-left:0!important;font-size:11.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted)}'
- +'.pl-t td{font-size:12.5px;font-weight:700}.pl-t tr.pl-cpl td{font-size:13.5px;font-weight:800}.pl-t td.pl-ok{color:#4ade80!important}.pl-t td.pl-bad{color:#f87171!important}.pl-t tr.pl-cpl th{color:var(--fg);font-weight:800}'
+ +'.pl-t td{font-size:12.5px;font-weight:700}.pl-t tr.pl-cpl td{font-size:13.5px;font-weight:800}.pl-t td small.pl-id{display:block;font-size:9.5px;font-weight:600;color:var(--muted)!important;margin-top:1px;letter-spacing:0}.pl-t td.pl-ok{color:#4ade80!important}.pl-t td.pl-bad{color:#f87171!important}.pl-t tr.pl-cpl th{color:var(--fg);font-weight:800}'
  ;
 document.head.appendChild(st);
 var sg='';
@@ -15902,7 +15902,7 @@ function run(){if(!window.VS_LJ||!window.VSX)return;var pb=document.querySelecto
  if(!h||h.previousElementSibling!==pb){if(h)h.remove();h=document.createElement('div');h.id='vs-lj';pb.parentNode.insertBefore(h,pb.nextSibling);sg=''}
  var s=String(window.VSX.base('chev-go').nd);if(sg===s&&h.innerHTML){lay();return}sg=s;try{h.innerHTML=html();lay()}catch(e){console.warn('v-plj',e);h.innerHTML='<p class="pl-i">Não foi possível montar a visão por loja.</p>'}}
 /* lojas da mesma marca lado a lado: colunas = nº de lojas quando cabe; senão 2 por linha (4 lojas) ou 1; marcas pequenas se juntam na mesma linha */
-function lay(){var h=document.getElementById('vs-lj');if(!h||!h.offsetParent)return;var M=245,GP=12;
+function lay(){var h=document.getElementById('vs-lj');if(!h||!h.offsetParent)return;var M=252,GP=12;
  h.querySelectorAll('.pl-u').forEach(function(pr){var W=pr.parentElement.clientWidth,cs=pr.querySelector('.pl-cs'),n=cs?cs.children.length:1,fit=Math.max(1,Math.floor((W+GP)/(M+GP))),c=n<=fit?n:(n%2===0&&fit>=2?2:fit);
   if(cs)cs.style.gridTemplateColumns='repeat('+c+',minmax(0,380px))';var bw=c*M+(c-1)*GP;pr.style.flex=c+' 1 '+bw+'px'})}
 window.addEventListener('resize',function(){requestAnimationFrame(lay)});
