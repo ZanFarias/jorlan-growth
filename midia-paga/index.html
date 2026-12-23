@@ -15852,14 +15852,25 @@ var GC=[['Goiânia',[GR[0]]],['Belo Horizonte',[GR[1],GR[2]]],['Brasília DF',[G
 var MD='marca';
 function nf(v,d){return (+v||0).toLocaleString('pt-BR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
 function E(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function dados(k){var X=window.VSX,B=X.base(k),o={};['google','meta'].forEach(function(ch){var inv=0,vg=0,vl=0;
+/* 19h47 (Zan: "invés de amarelo precisamos entender o que está na planilha de cada gerente... investimento acima do ideal vermelho, abaixo verde; leads acima do ideal verde, abaixo vermelho; CPL acima do ideal vermelho, abaixo verde").
+   Ideal até o dia = meta da planilha da gerente × dias decorridos ÷ dias do mês (igual aos cards da Visão geral). Investimento: verba Google/Meta da planilha. Leads: meta de leads da planilha por canal.
+   CPL ideal: verba ÷ leads das linhas de venda da planilha (DVN, DVU, VD, Institucional...), sem proporção de dias. Sem meta na planilha = sem cor. */
+function dados(k){var X=window.VSX,B=X.base(k),o={},y=+B.X.k.slice(0,4),mo=+B.X.k.slice(5,7),dm=new Date(Date.UTC(y,mo,0)).getUTCDate(),fr=Math.min(1,B.nd/dm),MI=B.MI;
+ var mi={google:{inv:MI.g,l:MI.lg},meta:{inv:MI.m,l:Math.max(0,MI.ld-MI.lg-(MI.ln||0))}};
+ ['google','meta'].forEach(function(ch){var inv=0,vg=0,vl=0,pv=0,pl=0,pa=0;
   B.C[ch].concat(B.A[ch]).forEach(function(c){inv+=+c.g||0});
   B.C[ch].forEach(function(c){if(!X.VEND.has(c.ln))return;vg+=+c.g||0;vl+=(+c.f||0)+(+c.c||0)});
-  o[ch]={inv:inv,l:vl,cpl:vl>=1?vg/vl:null}});o.nd=B.nd;o.k=B.X.k;return o}
-function tab(d){var g=d.google,m=d.meta,c=function(x){return x.cpl==null?'—':'R$ '+nf(x.cpl,2)};return '<table class="pl-t"><thead><tr><th></th><th scope="col">Google</th><th scope="col">Meta</th></tr></thead><tbody>'
- +'<tr><th scope="row">Investimento</th><td>R$ '+nf(g.inv)+'</td><td>R$ '+nf(m.inv)+'</td></tr>'
- +'<tr><th scope="row">Leads</th><td>'+nf(g.l)+'</td><td>'+nf(m.l)+'</td></tr>'
- +'<tr class="pl-cpl"><th scope="row">CPL</th><td>'+c(g)+'</td><td>'+c(m)+'</td></tr></tbody></table>'}
+  (B.PR[ch]||[]).forEach(function(p){if(X.VEND.has(p.ln)){pv+=+p.v||0;pl+=+p.l||0}});(B.PA[ch]||[]).forEach(function(p){pa+=+p.v||0});
+  var ii=(mi[ch].inv+pa)*fr,il=mi[ch].l*fr,ic=pl>=1?pv/pl:null;
+  o[ch]={inv:inv,l:vl,cpl:vl>=1?vg/vl:null,ii:ii>0?ii:null,il:il>0?il:null,ic:ic}});o.nd=B.nd;o.k=B.X.k;return o}
+function cor(v,id,bom){if(v==null||id==null)return '';var a=v>id;return a===(bom==='acima')?' pl-ok':' pl-bad'}
+function ttl(lb,id,f){return id==null?'Sem meta na planilha':lb+' '+f(id)}
+function tab(d){var g=d.google,m=d.meta,R=function(v){return 'R$ '+nf(v)},R2=function(v){return 'R$ '+nf(v,2)},c=function(x){return x.cpl==null?'—':R2(x.cpl)},
+  td=function(txt,cls,t){return '<td class="'+cls+'" title="'+E(t)+'">'+txt+'</td>'};
+ return '<table class="pl-t"><thead><tr><th></th><th scope="col">Google</th><th scope="col">Meta</th></tr></thead><tbody>'
+ +'<tr><th scope="row">Investimento</th>'+td(R(g.inv),cor(g.inv,g.ii,'abaixo'),ttl('Ideal até hoje pela planilha:',g.ii,R))+td(R(m.inv),cor(m.inv,m.ii,'abaixo'),ttl('Ideal até hoje pela planilha:',m.ii,R))+'</tr>'
+ +'<tr><th scope="row">Leads</th>'+td(nf(g.l),cor(g.l,g.il,'acima'),ttl('Ideal até hoje pela planilha:',g.il,function(v){return nf(v)+' leads'}))+td(nf(m.l),cor(m.l,m.il,'acima'),ttl('Ideal até hoje pela planilha:',m.il,function(v){return nf(v)+' leads'}))+'</tr>'
+ +'<tr class="pl-cpl"><th scope="row">CPL</th>'+td(c(g),cor(g.cpl,g.ic,'abaixo'),ttl('CPL da planilha:',g.ic,R2))+td(c(m),cor(m.cpl,m.ic,'abaixo'),ttl('CPL da planilha:',m.ic,R2))+'</tr></tbody></table>'}
 function card(l){var d=dados(l[0]);return {d:d,h:'<article class="pl-card"><div class="pl-n">'+E(l[1])+'</div>'+tab(d)+'</article>'}}
 function grp(n,L,tag,cls){var nd=null,h='<div class="pl-u '+cls+'"><'+tag+' class="'+(tag==='h2'?'pl-h':'pl-gn')+'">'+E(n)+'</'+tag+'><div class="pl-cs">'+L.map(function(l){var c=card(l);nd=c.d;return c.h}).join('')+'</div></div>';return {h:h,d:nd}}
 function html(){var last=null,out='';
@@ -15867,7 +15878,7 @@ function html(){var last=null,out='';
  else{var S=MD==='gerente'?GR:GM;out='<div class="pl-all">'+S.map(function(g){var r=grp(g[0],g[1],'h2','pl-sec');last=r.d||last;return r.h}).join('')+'</div>'}
  var M=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],m=last?+String(last.k).slice(5,7):0,nd=last?last.nd:'';
  var bt='<div class="pl-bar"><span class="pl-bl">Agrupar por</span>'+[['marca','Marca'],['cidade','Cidade'],['gerente','Gerente']].map(function(o){return '<span class="pl-bi"><button type="button" data-plm="'+o[0]+'" aria-pressed="'+(MD===o[0])+'">'+o[1]+'</button></span>'}).join('')+'</div>';
- return bt+'<p class="pl-i">Mês até o dia '+nd+(m?' de '+M[m-1]:'')+' · Investimento = total da conta · Leads = leads de venda (formulário + conversa no WhatsApp) · CPL = investido nas campanhas de venda ÷ leads de venda</p>'+out}
+ return bt+'<p class="pl-i">Mês até o dia '+nd+(m?' de '+M[m-1]:'')+' · Investimento = total da conta · Leads = leads de venda (formulário + conversa no WhatsApp) · CPL = investido nas campanhas de venda ÷ leads de venda</p><p class="pl-i pl-lg"><span class="pl-ok">Verde</span> = melhor que o ideal da planilha da gerente até o dia · <span class="pl-bad">Vermelho</span> = pior que o ideal · Investimento e CPL: abaixo é verde · Leads: acima é verde · Passe o mouse no número para ver o ideal</p>'+out}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-plm]');if(!b)return;MD=b.dataset.plm;sg='';run()});
 var st=document.createElement('style');st.id='v-plj-css';
 st.textContent='html:not(.vs-lj) #vs-lj{display:none}html.vs-lj #vs-lj~*{display:none!important}html.vs-lj #p-geral .vg-f{display:none!important}'
@@ -15883,7 +15894,7 @@ st.textContent='html:not(.vs-lj) #vs-lj{display:none}html.vs-lj #vs-lj~*{display
  +'.pl-t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:auto}.pl-t th,.pl-t td{padding:5px 0 5px 4px!important;min-width:0!important;text-align:right;white-space:nowrap;overflow:visible!important;text-overflow:clip!important;max-width:none!important;border-top:1px solid var(--line);border-left:0!important;border-right:0!important;border-bottom:0;background:none!important}'
  +'.pl-t thead th{border-top:0;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-2,var(--gold));padding-top:0!important}'
  +'.pl-t tbody th{text-align:left;padding-left:0!important;font-size:11.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted)}'
- +'.pl-t td{font-size:12.5px;font-weight:700}.pl-t tr.pl-cpl td{font-size:13.5px;font-weight:800;color:var(--gold-2,var(--gold))}.pl-t tr.pl-cpl th{color:var(--fg);font-weight:800}'
+ +'.pl-t td{font-size:12.5px;font-weight:700}.pl-t tr.pl-cpl td{font-size:13.5px;font-weight:800}.pl-t td.pl-ok{color:#4ade80!important}.pl-t td.pl-bad{color:#f87171!important}.pl-t tr.pl-cpl th{color:var(--fg);font-weight:800}'
  ;
 document.head.appendChild(st);
 var sg='';
