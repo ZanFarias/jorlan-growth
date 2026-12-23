@@ -15425,12 +15425,14 @@ setInterval(fix,400);document.addEventListener('click',function(){setTimeout(fix
 <script id="v-simp">
 /* v-simp (Zan 23/12/2026 13h17: "Vamos retirar esses 3, deixe só visão geral... e vamos jogar meta ads e google ads como filtros ou abas dentro de visão geral ok?" + "a ideia é simplificar").
    Menu Mídia Paga = só Visão geral. Saem do menu: Plano de Mídia, Estrutura de Contas, Redistribuição Verba (não recolocar) e Meta Ads e Google Ads, que viraram abas no topo da Visão geral (Visão geral | Meta Ads | Google Ads).
+   16h44 (Zan: "não precisa ter visão geral ali na aba lateral.. a visão já é geral... deixe só midia paga e acompanhamento"): o menu lateral fica só Mídia Paga e Acompanhamento, sem subitem; clicar em Mídia Paga abre a Visão geral.
    As páginas antigas seguem no arquivo (só fora do menu). Não age no link do Checklist. Gerado por /mnt/project-files/jorlan/menu-simples-2026-12-23/. */
 (function(){
 if(window.MPJ_MODO==='checklist')return;
 var OFF=['meta','google','plano','contas','redis'],ABAS=[['geral','Visão geral'],['meta','Meta Ads'],['google','Google Ads']],IN={geral:1,meta:1,google:1};
 var st=document.createElement('style');st.id='v-simp-css';
 st.textContent=OFF.map(function(k){return '.snav button[data-sk="'+k+'"],.snav li:has(>button[data-sk="'+k+'"])'}).join(',')+'{display:none!important}'
+ +'.snav li.sn-g[data-g="midia"] .sn-subs,.snav li.sn-g[data-g="midia"] .sn-fl button,.snav li.sn-g[data-g="midia"] .sn-m svg.ch{display:none!important}'
  +'#vs-tb{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px;border-bottom:1px solid var(--line);min-width:0}#vs-tb[hidden]{display:none!important}'
  +'#vs-tb button{appearance:none;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:10px 18px 11px;font:inherit;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap}'
  +'#vs-tb button:hover{color:var(--fg)}#vs-tb button[aria-selected="true"]{color:var(--gold-2);border-bottom-color:var(--gold)}'
@@ -15450,12 +15452,16 @@ function init(){
  new MutationObserver(upd).observe(sn,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
  var tn=document.getElementById('topnav');tn&&new MutationObserver(upd).observe(tn,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
  document.addEventListener('click',function(){setTimeout(upd,10)});
+ /* Mídia Paga sem subitens: o clique no item abre a Visão geral (ou fica na aba em que está) */
+ document.addEventListener('click',function(e){var m=e.target.closest&&e.target.closest('.snav .sn-m[data-g="midia"]');if(!m)return;e.stopPropagation();e.preventDefault();
+  var k=sel(),t=document.getElementById('t-'+(topMidia()&&IN[k]?k:'geral'));if(t&&t.getAttribute('aria-selected')!=='true')t.click();
+  var tp=document.getElementById('t-midia');if(tp&&tp.getAttribute('aria-selected')!=='true'){tp.click();var g=document.getElementById('t-geral');g&&g.click()}
+  window.scrollTo({top:0});document.documentElement.classList.remove('sn-mob');setTimeout(upd,10)},true);
  var k=sel();if(k==='plano'||k==='contas'||k==='redis'){var g=document.getElementById('t-geral');g&&g.click()}
  upd();setTimeout(upd,400);return true}
 function upd(){var tb=document.getElementById('vs-tb');if(!tb)return;var k=sel(),on=topMidia()&&!!IN[k];tb.hidden=!on;
  tb.querySelectorAll('[data-vs]').forEach(function(b){var s=b.dataset.vs===k;b.setAttribute('aria-selected',String(s));b.tabIndex=s?0:-1});
- /* no menu lateral, Meta Ads e Google Ads acendem a Visão geral */
- if(on&&k!=='geral')document.querySelectorAll('.snav [data-sg="midia"][data-sk="geral"]').forEach(function(b){b.setAttribute('aria-current','page')})}
+ var mm=document.querySelector('.snav .sn-m[data-g="midia"]');if(mm)mm.setAttribute('aria-current',on?'page':'false')}
 if(!init()){var n=0,iv=setInterval(function(){if(init()||++n>60)clearInterval(iv)},250)}
 })();
 </script>
