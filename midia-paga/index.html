@@ -4950,7 +4950,7 @@ function criHTML(){const ch=criCh,M=ch==='meta',P=criPer(),ak=M?'crim':'crig';/*
      {l:'Sem oferta na peça',v:brl(S.g/S.l,2),s:int(S.n)+' anúncios · '+int(S.l)+' leads',hl:S.g/S.l<O.g/O.l?1:0,t:'Custo por lead dos demais anúncios de formulário e conversa (institucional, apresentação de modelo, influenciador sem preço).'},
      {l:'Diferença',v:pct(Math.abs(1-(O.g/O.l)/(S.g/S.l))),s:O.g/O.l<=S.g/S.l?'oferta sai mais barata':'sem oferta sai mais barato',t:'Quanto o custo por lead com oferta fica abaixo (ou acima) do custo sem oferta, no mesmo período e filtro.'}],'three')}
   /* Zan (06/11/2026): abre com os 4 melhores; Mostrar mais expande para 8; setas laterais passam de 8 em 8 */
-  const pg=Math.min(criPg[ak]??-1,Math.max(0,Math.ceil(R.length/8)-1)),i0=pg<0?0:pg*8,top=R/*VD-ALL*/,cards=top.length?top.map((r,i)=>criCard(r,i0+i+1)).join(''):`<div class="cv-empty"><b>Nenhum anúncio nesta combinação</b><span>${criOrd==='cpl'?'O ranking por custo considera anúncios com R$ 200 ou mais e 3 leads ou mais.':'Escolha outro tipo, outra conta ou outro período.'}</span></div>`;
+  const pg=Math.max(0,Math.min(criPg[ak]??0,Math.ceil(R.length/4)-1)),i0=pg*4,top=R.slice(i0,i0+4)/*VD-4*/,cards=top.length?top.map((r,i)=>criCard(r,i0+i+1)).join(''):`<div class="cv-empty"><b>Nenhum anúncio nesta combinação</b><span>${criOrd==='cpl'?'O ranking por custo considera anúncios com R$ 200 ou mais e 3 leads ou mais.':'Escolha outro tipo, outra conta ou outro período.'}</span></div>`;
   const full=tbl([{h:'#',n:1},{h:'Anúncio'},{h:'Conta'},{h:'Tipo'},{h:'Investimento',n:1},{h:'Leads',n:1},{h:'Formulários',n:1},{h:'Conversas',n:1},{h:'Custo por lead',n:1},{h:'CTR',n:1}],
     R.slice(0,100).map((r,i)=>[String(i+1),`<span class="cri-n" title="${esc(r.name||r.camp)}">${esc(M?criMeta(r.name).t:(r.name||criMo(r.camp)))}</span>`,esc(criAcc(r.c)),pill(CRI_TS[r.t],CRI_TC[r.t]),brl(r.g),int(r.l),int(r.f),int(r.cv),r.l>=1?brl(r.g/r.l,2):'—',r.imp?pct(r.cl/r.imp,2):'—']));
   const oname=CRI_O.find(o=>o[0]===criOrd)[1].toLowerCase();
@@ -4958,7 +4958,7 @@ function criHTML(){const ch=criCh,M=ch==='meta',P=criPer(),ak=M?'crim':'crig';/*
     cob?`Os anúncios listados somam ${pct(cob)} da verba ${M?'do Meta':'do Google'} no período. Entram anúncios com R$ 300 ou mais no ano${M?'; parte dos anúncios pequenos de cada conta não foi lida':'; Performance Max não aparece porque o Google não mostra anúncio, só grupo de recursos'}.`:'',
     M?'Lead = formulário + conversa iniciada no WhatsApp (janela de 7 dias). Oferta na peça é lida pelo nome do anúncio. Cada criativo mostra a capa real da peça no Meta (imagem ou quadro do vídeo).':'Lead = formulário enviado + conversa iniciada no anúncio. Ligação (Phonetrack ou anúncio) não conta como lead. Até maio de 2026 o formulário do Google disparava sem envio real, então custos por lead até essa data parecem melhores do que foram.'].filter(Boolean).map(n=>`<p class="note">${esc(n)}</p>`).join('');
   return `<div class="tacc-w cri" data-ch="${ak}">${criBar(accs,ak)}
-  ${sec((M?'Todos os criativos':'Todas as campanhas'),P.lab+(TACC[ak]?' · '+TACC[ak]:''),(M?'Todos os anúncios':'Todas as campanhas')+' que investiram no período do topo: primeiro os com R$ 200 ou mais e 3 leads ou mais, do menor custo por lead; depois os demais com lead; por último os sem lead, do maior investimento.',`<p class="cv-cnt">${int(R.length)} ${M?(R.length===1?'anúncio':'anúncios'):(R.length===1?'campanha':'campanhas')} no período</p><div class="cvs${criDir?' sl-'+criDir:''}">${cards}</div>${false&&R.length>4?(pg<0?`<div class="cv-more"><button type="button" data-cpg="0">Mostrar mais</button></div>`:`<div class="cv-more"><button type="button" class="cv-ar" data-cpg="${pg-1}" ${pg<1?'disabled':''} aria-label="8 anteriores">←</button><span class="cv-pg">${int(i0+1)} a ${int(i0+top.length)} de ${int(R.length)}</span><button type="button" class="cv-ar" data-cpg="${pg+1}" ${i0+8>=R.length?'disabled':''} aria-label="Próximos 8">→</button><button type="button" data-cpg="-1">Mostrar menos</button></div>`):''}`)}
+  ${sec((M?'Todos os criativos':'Todas as campanhas'),P.lab+(TACC[ak]?' · '+TACC[ak]:''),(M?'Todos os anúncios':'Todas as campanhas')+' que investiram no período do topo: primeiro os com R$ 200 ou mais e 3 leads ou mais, do menor custo por lead; depois os demais com lead; por último os sem lead, do maior investimento.',`<p class="cv-cnt">${R.length>4?int(i0+1)+' a '+int(i0+top.length)+' de ':''}${int(R.length)} ${M?(R.length===1?'anúncio':'anúncios'):(R.length===1?'campanha':'campanhas')} no período</p><div class="vd-car${R.length>4?'':' vd-car0'}"><button type="button" class="vd-ar" data-cpg="${pg-1}" ${pg<1?'disabled':''} aria-label="4 anteriores">‹</button><div class="cvs${criDir?' sl-'+criDir:''}">${cards}</div><button type="button" class="vd-ar" data-cpg="${pg+1}" ${i0+4>=R.length?'disabled':''} aria-label="Próximos 4">›</button></div>`)}
   ${notes}</div>`}
 function criBar(accs,ak){const g=(id,lab,opts,cur)=>`<div class="subtabs" id="${id}" role="group" aria-label="${lab}">${opts.map(([k,n])=>`<button type="button" data-v="${k}" aria-pressed="${k===cur}">${esc(n)}</button>`).join('')}</div>`;
   return `<div class="cf cri-bar">${cfHTML()}${g('cri-tp','Tipo de campanha',[['','Todos os tipos'],...Object.entries(CRI_TN[criCh])],criTp)}${g('cri-o',criCh==='meta'?'Ordenar anúncios':'Ordenar campanhas',CRI_O,criOrd)}</div>`}
@@ -15437,147 +15437,7 @@ function upd(){var tb=document.getElementById('vs-tb');if(!tb)return;zera();pil(
 if(!init()){var n=0,iv=setInterval(function(){if(init()||++n>60)clearInterval(iv)},250)}
 })();
 </script>
-<script id="v-div">
-/* v-div (Zan 23/12/2026: "Na estrutura de campanhas oq eu quero ver é isso.. quero ver essa divisão por cada conta"): na pílula Estrutura de Campanha
-   de Meta Ads e Google Ads, a divisão da verba de cada loja nos 9 departamentos, pelo padrão do artefato "Padrão de divisão da verba por loja"
-   (claude.ai/artifact/RajQrRYrgDmPHGQGCLcBoR). Total = verba de dezembro da planilha da gerente sem Ações Especiais. Cenário 1 (custo por lead de 3 meses).
-   Segue o filtro de loja e o botão Meta/Google. Números: /mnt/project-files/jorlan/divisao-verba-estrutura-2026-12-23/calc.py.
-   Mesmo bloco: Melhores criativos/anúncios sem os 3 filtros (Zan 23/12: "pode retirar esses filtros dos melhores anúncios... traga todos os anúncios e suas thumbnails"). */
-(function(){
-if(window.MPJ_MODO==='checklist')return;
-var DIV=[{"k":"chev-go","T":40000,"cg":43,"cm":13,"rows":[["DVN",27400,23942,3458],["VD",3200,1600,1600],["DVU",2800,1400,1400],["Inst",2000,2000,0],["Guer",1600,1600,0],["Int",1500,1500,0],["DVS",1500,1500,0]],"g":33542,"m":6458,"lg":745,"lm":497,"cut":[],"nota":["SocDVN"],"socdvn":800},{"k":"chev-bh","T":35298,"cg":56,"cm":14,"rows":[["DVN",23598,20170,3428],["VD",2800,1400,1400],["DVU",2400,2400,0],["Inst",2000,2000,0],["Guer",1500,1500,0],["Int",1500,1500,0],["DVS",1500,1500,0]],"g":30470,"m":4828,"lg":517,"lm":345,"cut":[["Soc",700,600]],"nota":["DVU","SocDVN"],"socdvn":600},{"k":"gac-bh","T":30450,"cg":90,"cm":12,"rows":[["DVN",19850,17454,2396],["VD",2400,2400,0],["DVU",2100,2100,0],["Inst",2000,2000,0],["Guer",1500,1500,0],["Int",1500,1500,0],["DVS",1100,1100,0]],"g":28054,"m":2396,"lg":299,"lm":200,"cut":[["Soc",600,0],["DVS",1500,1100]],"nota":["VD","DVU"],"socdvn":0},{"k":"gee-bh","T":35900,"cg":74,"cm":10,"rows":[["DVN",29400,26557,2843],["Inst",2000,2000,0],["Guer",1500,1500,0],["Int",1500,1500,0],["DVS",1500,1500,0]],"g":33057,"m":2843,"lg":426,"lm":284,"cut":[],"nota":["SocDVN"],"socdvn":700},{"k":"ren-bh","T":38900,"cg":38,"cm":8,"rows":[["DVN",26600,24660,1940],["VD",3100,1550,1550],["DVU",2700,1350,1350],["Inst",2000,2000,0],["Guer",1500,1500,0],["Int",1500,1500,0],["DVS",1500,1500,0]],"g":34060,"m":4840,"lg":857,"lm":605,"cut":[],"nota":["SocDVN","MetaMin"],"socdvn":700},{"k":"kia","T":37900,"cg":120,"cm":21,"rows":[["DVN",31400,27597,3803],["Inst",2000,2000,0],["Guer",1500,1500,0],["Int",1500,1500,0],["DVS",1500,1500,0]],"g":34097,"m":3803,"lg":272,"lm":181,"cut":[],"nota":["SocDVN"],"socdvn":700},{"k":"orca","T":39950,"cg":54,"cm":20,"rows":[["DVN",27650,22936,4714],["VD",3100,1550,1550],["DVU",2700,1350,1350],["Inst",2000,2000,0],["Guer",1500,1500,0],["Int",1500,1500,0],["DVS",1500,1500,0]],"g":32336,"m":7614,"lg":571,"lm":381,"cut":[],"nota":["SocDVN"],"socdvn":700},{"k":"chev-df","T":40000,"cg":54,"cm":20,"rows":[["DVN",27400,22776,4624],["VD",3200,1600,1600],["DVU",2800,1400,1400],["Inst",2000,2000,0],["Guer",1600,1600,0],["Int",1500,1500,0],["DVS",1500,1500,0]],"g":32376,"m":7624,"lg":572,"lm":381,"cut":[],"nota":["SocDVN"],"socdvn":800},{"k":"gac-df","T":65300,"cg":112,"cm":18,"rows":[["DVN",46600,45256,1344],["VD",5200,2600,2600],["DVU",4500,2250,2250],["Inst",3200,3200,0],["Guer",2600,2600,0],["Int",1900,1900,0],["Soc",1300,0,1300]],"g":57806,"m":7494,"lg":516,"lm":344,"cut":[],"nota":[],"socdvn":0},{"k":"ren-df","T":35200,"cg":69,"cm":12,"rows":[["DVN",23500,21399,2101],["VD",2800,1400,1400],["DVU",2400,2400,0],["Inst",2000,2000,0],["Guer",1500,1500,0],["Int",1500,1500,0],["DVS",1500,1500,0]],"g":31699,"m":3501,"lg":438,"lm":292,"cut":[["Soc",700,600]],"nota":["DVU","SocDVN"],"socdvn":600},{"k":"gee-df","T":54000,"cg":105,"cm":16,"rows":[["DVN",47600,42620,4980],["Inst",2700,2700,0],["Guer",2100,2100,0],["Int",1600,1600,0]],"g":49020,"m":4980,"lg":467,"lm":311,"cut":[],"nota":["SocDVN"],"socdvn":1000},{"k":"hd","T":17350,"cg":164,"cm":16,"rows":[["DVN",12350,10810,1540],["DVU",1500,1500,0],["Inst",2000,2000,0],["Guer",1500,1500,0]],"g":15810,"m":1540,"lg":96,"lm":96,"cut":[],"nota":["DVU","SocDVN","MetaMin"],"socdvn":300},{"k":"hon","T":84970,"cg":31,"cm":21,"rows":[["DVN",55770,37688,18082],["VD",6700,3350,3350],["DVU",5900,2950,2950],["Inst",4200,4200,0],["Guer",3300,3300,0],["Int",2500,2500,0],["DVS",2500,2500,0],["Cons",2500,1250,1250],["Soc",1600,0,1600]],"g":57738,"m":27232,"lg":1742,"lm":1161,"cut":[],"nota":[],"socdvn":0},{"k":"gwm","T":318155,"cg":87,"cm":36,"rows":[["DVN",265155,208376,56779],["VD",10000,5000,5000],["DVU",10000,5000,5000],["Inst",6000,6000,0],["Guer",12700,12700,0],["Int",5000,5000,0],["DVS",3000,3000,0],["Soc",6300,0,6300]],"g":245076,"m":73079,"lg":2782,"lm":1855,"cut":[],"nota":[],"socdvn":0}];
-var DP={DVN:['DVN','venda de carros novos, por modelo','O que sobra depois dos outros departamentos, no mínimo 65% do total','Google e Meta, dividido para o Google gerar 60% dos leads'],
- VD:['Venda Direta','venda com desconto de fábrica para CNPJ, produtor rural, pessoa com deficiência, taxista e frotista','8% do total, mínimo R$ 1.500 e máximo R$ 10.000','Google 50% e Meta 50%'],
- DVU:['DVU','venda de seminovos e usados','7% do total, mínimo R$ 1.500 e máximo R$ 10.000','Google 50% e Meta 50%'],
- Inst:['Institucional','quem busca a loja pelo nome ou endereço','5% do total, mínimo R$ 2.000 e máximo R$ 6.000','Só Google'],
- Guer:['Guerrilha','quem pesquisa marcas e carros da concorrência','4% do total, mínimo R$ 1.500, sem máximo','Só Google'],
- Int:['Intenção','quem pesquisa compra de carro sem citar marca ou modelo','3% do total, mínimo R$ 1.500 e máximo R$ 5.000','Só Google'],
- DVS:['DVS','serviços e peças: agendamento de serviços e venda de peças (meta própria)','3% do total, mínimo R$ 1.500 e máximo R$ 3.000','Só Google'],
- Cons:['Consórcio','venda de cotas de consórcio (meta própria)','3% do total, mínimo R$ 1.500 e máximo R$ 4.000','Google 50% e Meta 50%'],
- Soc:['Social','alcance e lembrança da marca','Até 2% do total, sem mínimo','Só Meta']};
-var NM={chev:1};
-function R(v){return 'R$ '+Math.round(v).toLocaleString('pt-BR')}
-function P(v,t){return t?Math.round(100*v/t)+'%':'0%'}
-function E(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function nome(k){try{var l=CN_LJ.find(function(x){return x[0]===k});return l?l[1]:k}catch(e){return k}}
-function loja(){try{return typeof VGL==='string'?VGL:''}catch(e){return ''}}
-var LD={DVN:1,VD:1,DVU:1,Inst:1,Guer:1,Int:1};
-function N(v){return Math.round(v).toLocaleString('pt-BR')}
-function cel(v){return v>0?R(v):'<span class="vd-z">—</span>'}
-function bloco(o,ch,aberto){var G=ch==='google',tl=o.lg+o.lm,gL=0,mL=0;
- var rows=o.rows.map(function(r){var d=DP[r[0]],lg=LD[r[0]]?Math.round(r[2]/o.cg):0,lm=LD[r[0]]?Math.round(r[3]/o.cm):0;gL+=lg;mL+=lm;
-  return '<tr><th scope="row">'+E(d[0])+'</th><td>'+P(r[1],o.T)+'</td><td>'+R(r[1])+'</td><td class="vd-g'+(G?' vd-on':'')+'">'+cel(r[2])+'</td><td class="vd-m'+(G?'':' vd-on')+'">'+cel(r[3])+'</td><td class="vd-g'+(G?' vd-on':'')+'">'+(lg?N(lg):'<span class="vd-z">—</span>')+'</td><td class="vd-m'+(G?'':' vd-on')+'">'+(lm?N(lm):'<span class="vd-z">—</span>')+'</td></tr>'}).join('');
- var sm=function(a,b,c){return '<span class="vd-k"><em>'+a+'</em><b>'+b+'</b>'+(c?'<i>'+c+'</i>':'')+'</span>'};
- return '<details class="vd-l"'+(aberto?' open':'')+'><summary><span class="vd-t">'+E(nome(o.k))+'</span>'+sm('Total',R(o.T))+sm('Google',R(o.g),P(o.g,o.T))+sm('Meta',R(o.m),P(o.m,o.T))+sm('Leads Google',N(gL),P(gL,gL+mL))+sm('Leads Meta',N(mL),P(mL,gL+mL))+'</summary>'
-  +'<div class="vd-w"><table class="vd-tb"><thead><tr><th scope="col">Departamento</th><th scope="col">% do total</th><th scope="col">Total</th><th scope="col" class="vd-g'+(G?' vd-on':'')+'">Google</th><th scope="col" class="vd-m'+(G?'':' vd-on')+'">Meta</th><th scope="col" class="vd-g'+(G?' vd-on':'')+'">Leads Google</th><th scope="col" class="vd-m'+(G?'':' vd-on')+'">Leads Meta</th></tr></thead><tbody>'+rows
-  +'</tbody><tfoot><tr><th scope="row">Total</th><td>100%</td><td>'+R(o.T)+'</td><td class="vd-g'+(G?' vd-on':'')+'">'+R(o.g)+'</td><td class="vd-m'+(G?'':' vd-on')+'">'+R(o.m)+'</td><td class="vd-g'+(G?' vd-on':'')+'">'+N(gL)+'</td><td class="vd-m'+(G?'':' vd-on')+'">'+N(mL)+'</td></tr></tfoot></table></div></details>'}
-function html(ch){var k=loja(),L=k?DIV.filter(function(o){return o.k===k}):DIV;
- if(!L.length)return '<section class="sec vd-sec"><h2>Divisão da verba por departamento</h2><p class="vd-i">Esta loja não tem planilha de dezembro com verba.</p></section>';
- return '<section class="sec vd-sec"><h2>Divisão da verba por departamento</h2><p class="vd-i">Dezembro de 2026 · total da planilha da gerente sem Ações Especiais · 60% dos leads no Google</p>'
-  +L.map(function(o){return bloco(o,ch,!!k)}).join('')+'</section>'}
-var st=document.createElement('style');st.id='v-div-css';
-st.textContent='.vd-sec{margin:0 0 24px}.vd-sec h2{margin:0 0 4px}.vd-i{color:var(--muted);margin:0 0 14px;font-size:13px}'
- +'.vd-l{border:1px solid var(--line);border-radius:12px;margin:0 0 10px;background:var(--card,transparent);overflow:hidden}'
- +'.vd-l>summary{cursor:pointer;list-style:none;padding:12px 16px;display:grid;grid-template-columns:minmax(150px,1.4fr) repeat(5,minmax(0,1fr));gap:6px 12px;align-items:center}'
- +'.vd-l>summary::-webkit-details-marker{display:none}.vd-t{font-weight:700;color:var(--gold-2,var(--gold));font-size:15px}.vd-t::before{content:"+";display:inline-block;width:1.1em;font-weight:800}.vd-l[open] .vd-t::before{content:"−"}'
- +'.vd-k{display:flex;flex-direction:column;min-width:0}.vd-k em{font-style:normal;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}.vd-k b{font-size:15px;white-space:nowrap}.vd-k i{font-style:normal;font-size:12px;color:var(--muted)}'
- +'.vd-w{padding:0 16px 14px}.vd-tb{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}'
- +'.vd-tb th,.vd-tb td{border:1px solid var(--line);padding:8px 10px;white-space:nowrap}.vd-tb td{text-align:right}.vd-tb tbody th,.vd-tb tfoot th{text-align:left;font-weight:600}'
- +'.vd-tb thead th{background:var(--gold);color:var(--bg);font-size:12px;font-weight:700;text-align:right}.vd-tb thead th:first-child{text-align:left}'
- +'.vd-tb tbody tr:nth-child(even){background:color-mix(in srgb,var(--line) 35%,transparent)}.vd-tb td.vd-on{font-weight:700;background:color-mix(in srgb,var(--gold) 14%,transparent)}'
- +'.vd-tb tbody th,.vd-tb tfoot th{text-transform:none;letter-spacing:0;font-size:14px;color:var(--fg);background:none}.vd-tb thead th{letter-spacing:.03em}'
- +'.vd-tb tfoot th,.vd-tb tfoot td{font-weight:800;border-top:2px solid var(--gold)}.vd-z{color:var(--muted)}'
- +'@media (max-width:900px){.vd-l>summary{grid-template-columns:repeat(3,minmax(0,1fr))}.vd-t{grid-column:1/-1}}'
- +'@media (max-width:640px){.vd-tb .vd-g:not(.vd-on),.vd-tb .vd-m:not(.vd-on),.vd-tb tr>:nth-child(2){display:none}.vd-w{overflow-x:auto}.vd-tb thead th{white-space:normal;font-size:11px}.vd-tb th,.vd-tb td{padding:7px 6px;font-size:13px}.vd-w{padding:0 8px 10px}}'
- /* Melhores criativos/anúncios: sem filtros próprios (período, tipo, ordenar), todos os anúncios */
- +'#p-midia .vd-off{display:none!important}.cri .cri-bar{display:none!important}.cri .cv-more{display:none!important}';
-document.head.appendChild(st);
-/* miniaturas novas (Graph API 23/12) completam as que faltam */
-try{var X=window.MTHD||{};for(var a in X)if(!CRI_TH[a])CRI_TH[a]=X[a]}catch(e){}
-/* Melhores: segue o período do topo, todos os tipos, todos os anúncios: primeiro os com R$ 200 ou mais e 3 leads ou mais (menor custo por lead), depois os demais com lead, depois os sem lead (maior investimento) */
-try{var o0=criHTML;criHTML=function(){try{criP=per;criTp='';criOrd='cpl';var k=loja(),l=k&&CN_LJ.find(function(x){return x[0]===k});TACC[criCh]=l?l[3]:''}catch(e){}var h=o0.apply(this,arguments);return h.replace('<details class="sec"','<details class="sec" open')};
- criSort=function(L){var c=function(p,q){return p.g/p.l-q.g/q.l},ok=function(r){return r.g>=200&&r.l>=3};var a=L.filter(ok).sort(c),m=L.filter(function(r){return r.l>=1&&!ok(r)}).sort(c),b=L.filter(function(r){return !(r.l>=1)}).sort(function(p,q){return q.g-p.g});return a.concat(m,b)}}catch(e){}
-var sig={};
-function run(){['meta','google'].forEach(function(ch){var p=document.querySelector('#p-'+ch+' [id="p-'+ch+'-ec"]');if(!p||p.hidden||!p.offsetParent)return;
-  /* Zan 23/12 17h46 ("retire isso..."): seção Estrutura existente e estrutura proposta FORA da Estrutura de Campanha, não recolocar */
-  p.querySelectorAll(':scope>details.sec').forEach(function(d){var t=d.querySelector('summary');if(t&&/^Estrutura existente e estrutura proposta/.test(t.textContent.trim()))d.classList.add('vd-off')});
-  var s=loja()+'|'+ch,h=p.querySelector(':scope>.vd-host');if(h&&h.dataset.s===s)return;
-  if(h)h.remove();h=document.createElement('div');h.className='vd-host';h.dataset.s=s;h.innerHTML=html(ch);p.insertBefore(h,p.firstChild)})}
-var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;run()})}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
-document.addEventListener('change',function(){setTimeout(run,50)});run();
-})();
-</script>
 <style id="v-cpl-css">.vx-cpc{margin:16px 0 0}.vx-cpg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:12px 0 8px}.vx-cpt{border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:4px}.vx-cpt.vx-cp1{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent)}.vx-cpl{font-size:11px;font-weight:700;letter-spacing:.02em;white-space:nowrap;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}.vx-cpl i{flex:none}.vx-cpl i{width:9px;height:9px;border-radius:2px;display:inline-block}.vx-cpl i.f{background:var(--gold)}.vx-cpl i.w{background:#3a9d6e}.vx-cpb{font-size:clamp(26px,2.6vw,40px);font-weight:800;line-height:1.1;white-space:nowrap;color:var(--fg)}.vx-cp1 .vx-cpb{color:var(--gold-2,var(--gold))}.vx-cpt small{font-size:12px;color:var(--muted);white-space:nowrap}@media (max-width:1100px){.vx-cpg{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:640px){.vx-cpg{grid-template-columns:repeat(2,minmax(0,1fr))}.vx-cp1{grid-column:1/-1}.vx-cpt{padding:12px}.vx-cpb{font-size:24px}.vx-cpl{white-space:normal}.vx-cpt small{white-space:normal}}</style>
-<script id="v-loja">/* v-loja (Zan 11/12/2026): link por loja no Vercel. A loja vem do código do link (v-porta, no head).
-   Na página da loja não existe opção de outra loja, marca, praça ou gerente: os seletores ficam só com a loja dela.
-   Zan 11/12 17h27: na página da loja o menu fica só com Visão geral e Redistribuição Verba (Meta Ads, Google Ads, Plano de Mídia e Estrutura de Contas fora).
-   Zan 16/12 11h40: "retire essa parte de exportar de todos os links": na página da loja somem o botão Exportar do topo (.pdfx-w) e o Exportar PDF da Redistribuição (.rv-x); o link geral continua com os dois.
-   Zan 17/12: Acompanhamento, Auditoria 17/12, WhatsApp e Duotalk também ficam fora da página da loja (só no link geral) até o Zan decidir.
-   Zan 18/12: Qualificação (briefings das gerentes) também só no link geral, por ora.
-   Só existe na cópia do Vercel (build.py em /mnt/project-files/jorlan/vercel-por-loja/); o artefato não muda. */
-/* v-separa: desde 22/12 (Zan: "centralize o restante na aba de Acompanhamento") o link da Mídia Paga mostra também o Acompanhamento (com Qualificação e Auditoria dentro, bloco v-cent do W1K4); o Checklist não muda.
-   v-separa (Zan 18/12/2026 17h25: "Apenas separe os links... no da midia paga tem tudo do print 1 e no de checklist igual do print 2").
-   Mídia Paga (jorlan-midia-paga.vercel.app, com login): menu só com o grupo Mídia Paga.
-   Checklist (midia-paga-checklist.vercel.app, sem login): menu só com Acompanhamento, Auditoria, Qualificação (3ª desde 21/12), WhatsApp e Duotalk; abre no Acompanhamento (passos 1 a 7, desde 21/12).
-   Limite: o arquivo é o mesmo nos dois; o que some é só da tela. */
-(function(){
-if(!window.LOJA_OK||window.LOJA_FIXA)return;
-var CK=window.MPJ_MODO==='checklist',r=document.documentElement;r.classList.add(CK?'mpj-chk':'mpj-mp');
-var CKG=['qual','acomp','audit','whatsapp','duotalk'];
-var st=document.createElement('style');st.id='v-separa-css';
-st.textContent=CK?'html.mpj-chk .snav li.sn-g[data-g="midia"]{display:none!important}':CKG.filter(function(g){return g!=='acomp'}).map(function(g){return 'html.mpj-mp .snav li.sn-g[data-g="'+g+'"]'}).join(',')+'{display:none!important}';
-document.head.appendChild(st);
-var CKH=/· (Agência|Auditoria|17\/12|WhatsApp|Duotalk|Briefings das gerentes)\s*$/;
-var busy=0;
-function fix(){if(busy)return;busy=1;try{
-  var h1=document.querySelector('h1'),tx=h1?h1.textContent.trim():'';
-  if(CK){
-   var br=document.querySelector('.snav .sn-brand b');if(br&&br.textContent!=='Checklist')br.textContent='Checklist';
-   var lg=document.querySelector('.snav .sn-logo');if(lg&&lg.textContent!=='C')lg.textContent='C';
-   if(h1&&/^Mídia Paga ·/.test(tx)&&!CKH.test(tx)){var q=document.querySelector('.snav li.sn-g[data-g="acomp"] > button');if(q)q.click()}
-   if(document.title!=='Checklist · Jorlan')document.title='Checklist · Jorlan';
-   h1=document.querySelector('h1');if(h1){var w=document.createTreeWalker(h1.parentElement||h1,NodeFilter.SHOW_TEXT),t;while(t=w.nextNode()){if(t.nodeValue.indexOf('Mídia Paga · ')>=0)t.nodeValue=t.nodeValue.replace('Mídia Paga · Grupo Jorlan','Checklist · Grupo Jorlan').replace(/^(\s*)Mídia Paga · /,'$1Checklist · ')}}
-  }else if(h1&&CKH.test(tx)&&!/· Agência\s*$/.test(tx)){var vg=document.querySelector('.snav button[data-sk="geral"]');if(vg)vg.click()}
- }catch(e){console.warn('v-separa',e)}finally{busy=0}}
-fix();document.addEventListener('DOMContentLoaded',fix);window.addEventListener('load',fix);
-setInterval(fix,300);document.addEventListener('click',function(){setTimeout(fix,80)},true);
-})();
-(function(){
-var k=window.LOJA_FIXA;if(!window.LOJA_OK||!k)return;
-document.documentElement.classList.add('loja-fixa');
-var st=document.createElement('style');st.id='v-loja-css';
-st.textContent='html.loja-fixa .jf4-s{display:none!important}html.loja-fixa select.vg-ls,html.loja-fixa select.pl-lj-s{pointer-events:none!important;-webkit-appearance:none;appearance:none;background-image:none!important}html.loja-fixa .ljd{pointer-events:none}html.loja-fixa .ljd svg{display:none!important}html.loja-fixa .vg-f,html.loja-fixa .pq-lj .tacc-s{pointer-events:none}html.loja-fixa .vg-f svg,html.loja-fixa .vg-f .chev,html.loja-fixa .pq-lj .tacc-s svg,html.loja-fixa .pq-lj .tacc-s .chev{display:none!important}html.loja-fixa .vg-f select,html.loja-fixa .pq-lj select{padding-right:14px!important}html.loja-fixa [data-loja-off]{display:none!important}html.loja-fixa .pdfx-w,html.loja-fixa .rv-x,html.loja-fixa [data-rv-x]{display:none!important}';
-document.head.appendChild(st);
-var busy=0;
-function fix(){if(busy)return;busy=1;try{
-  if(window.ljSyncState)window.ljSyncState.lj=k;
-  var bs=document.querySelectorAll('button'),vg=null;
-  for(var j=0;j<bs.length;j++){var b=bs[j],tx=b.textContent.trim();
-    if(tx==='Visão geral'&&b.parentElement.tagName==='LI')vg=b;
-    if(/^(Estrutura de Contas|Meta Ads|Google Ads|Plano de Mídia|Acompanhamento|Auditoria 17\/12|WhatsApp|Duotalk|Qualificação)$/.test(tx)&&b.parentElement.tagName==='LI'&&b.closest('aside')){if(!b.parentElement.hasAttribute('data-loja-off'))b.parentElement.setAttribute('data-loja-off','')}
-    else if(/Voltar para todas as lojas$/.test(tx)&&tx.length<40){if(!b.hasAttribute('data-loja-off'))b.setAttribute('data-loja-off','')}}
-  var px=document.querySelectorAll('[id^="pex-"]');
-  for(var x=0;x<px.length;x++){var dx=px[x].closest('details.sec');if(dx&&!dx.hasAttribute('data-loja-off'))dx.setAttribute('data-loja-off','')}
-  var h1=document.querySelector('h1');if(h1&&/· (Estrutura de Contas|Meta Ads|Google Ads|Plano de Mídia|Agência|17\/12|WhatsApp|Duotalk|Briefings das gerentes)\s*$/.test(h1.textContent)&&vg)vg.click();
-  var ss=document.querySelectorAll('select.vg-ls,select.pl-lj-s');
-  for(var i=0;i<ss.length;i++){var s=ss[i];if(s.tabIndex!==-1)s.tabIndex=-1;
-    var o=s.querySelector('option[value="'+k+'"]');if(!o)continue;
-    var pl=s.classList.contains('pl-lj-s'),stt=pl?(typeof CNL!=='undefined'?CNL:k):(typeof VGL!=='undefined'?VGL:k);
-    if(s.offsetParent&&(s.value!==k||stt!==k)){s.value=k;s.dispatchEvent(new Event('change',{bubbles:true}))}
-    if(s.isConnected&&s.value===k&&s.options.length>1){for(var q=s.options.length-1;q>=0;q--)if(s.options[q].value!==k)s.remove(q)}
-    if(document.title.indexOf('·')<0||document.title==='Mídia Paga Jorlan'){var t='Mídia Paga · '+o.text.split(' · ')[0].trim();if(document.title!==t)document.title=t}}
- }catch(e){console.warn('v-loja',e)}finally{busy=0}}
-fix();document.addEventListener('DOMContentLoaded',fix);window.addEventListener('load',fix);
-setInterval(fix,300);
-document.addEventListener('click',function(){setTimeout(fix,80)},true);
-})();
-/* v-chk2 (Zan 22/12/2026 00h04: "De onde vc tirou isso? apague agora", print dos cards do topo do Acompanhamento). Depois (00h09) pediu o Checklist de volta com as 5 abas; os cards seguem apagados.
-   Só no link do Checklist: some o resumo do topo do Acompanhamento (285 itens/feitos/pendentes/% e os cards por analista). */
-(function(){
-if(!window.LOJA_OK||window.LOJA_FIXA||window.MPJ_MODO!=='checklist')return;
-var st=document.createElement('style');st.id='v-chk2-css';st.textContent='#p-acomp>.au-w>.au-k,#p-acomp>.au-w>.au-an{display:none!important}';document.head.appendChild(st);
-})();
-</script>
 <script id="v-cent">/* v-cent (Zan 22/12/2026 00h08: "vamos trabalhar só com esse aqui e centralizar tudo. Tudo da Mídia Paga vc mantém e centralize o restante na aba de Acompanhamento. Retire informações repetidas. A ideia é que a gente tenha de forma simplificada tudo que foi feito nas contas de acordo com a planilha das gerentes. Se não foi feito vamos saber também.. em todas as contas tanto em Google quanto em Meta").
    Menu: Mídia Paga (igual) + Acompanhamento. Auditoria, Qualificação, WhatsApp e Duotalk saem do menu e entram no Acompanhamento.
    Acompanhamento, de cima para baixo:
@@ -15896,6 +15756,147 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
  var ref=b.dataset.acsCf,k=ref.indexOf('pl|')===0?ref.split('|')[1]:((IT||[]).filter(function(x){return x.id===ref})[0]||{}).k;if(k)F.k=k;
  abrirT();var n=0,iv=setInterval(function(){var el=document.querySelector('#acs-t [data-tf="'+CSS.escape(ref)+'"]');if(el||++n>20){clearInterval(iv);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('acs-hl');setTimeout(function(){el.classList.remove('acs-hl')},2500)}}},150)},true);
 setInterval(function(){try{menu();render(0)}catch(e){console.warn('v-acs',e)}},500);
+})();
+</script>
+<script id="v-div">
+/* v-div (Zan 23/12/2026: "Na estrutura de campanhas oq eu quero ver é isso.. quero ver essa divisão por cada conta"): na pílula Estrutura de Campanha
+   de Meta Ads e Google Ads, a divisão da verba de cada loja nos 9 departamentos, pelo padrão do artefato "Padrão de divisão da verba por loja"
+   (claude.ai/artifact/RajQrRYrgDmPHGQGCLcBoR). Total = verba de dezembro da planilha da gerente sem Ações Especiais. Cenário 1 (custo por lead de 3 meses).
+   Segue o filtro de loja e o botão Meta/Google. Números: /mnt/project-files/jorlan/divisao-verba-estrutura-2026-12-23/calc.py.
+   Mesmo bloco: Melhores criativos/anúncios sem os 3 filtros (Zan 23/12: "pode retirar esses filtros dos melhores anúncios... traga todos os anúncios e suas thumbnails"). */
+(function(){
+if(window.MPJ_MODO==='checklist')return;
+var DIV=[{"k":"chev-go","T":40000,"cg":43,"cm":13,"rows":[["DVN",27400,23942,3458],["VD",3200,1600,1600],["DVU",2800,1400,1400],["Inst",2000,2000,0],["Guer",1600,1600,0],["Int",1500,1500,0],["DVS",1500,1500,0]],"g":33542,"m":6458,"lg":745,"lm":497,"cut":[],"nota":["SocDVN"],"socdvn":800},{"k":"chev-bh","T":35298,"cg":56,"cm":14,"rows":[["DVN",23598,20170,3428],["VD",2800,1400,1400],["DVU",2400,2400,0],["Inst",2000,2000,0],["Guer",1500,1500,0],["Int",1500,1500,0],["DVS",1500,1500,0]],"g":30470,"m":4828,"lg":517,"lm":345,"cut":[["Soc",700,600]],"nota":["DVU","SocDVN"],"socdvn":600},{"k":"gac-bh","T":30450,"cg":90,"cm":12,"rows":[["DVN",19850,17454,2396],["VD",2400,2400,0],["DVU",2100,2100,0],["Inst",2000,2000,0],["Guer",1500,1500,0],["Int",1500,1500,0],["DVS",1100,1100,0]],"g":28054,"m":2396,"lg":299,"lm":200,"cut":[["Soc",600,0],["DVS",1500,1100]],"nota":["VD","DVU"],"socdvn":0},{"k":"gee-bh","T":35900,"cg":74,"cm":10,"rows":[["DVN",29400,26557,2843],["Inst",2000,2000,0],["Guer",1500,1500,0],["Int",1500,1500,0],["DVS",1500,1500,0]],"g":33057,"m":2843,"lg":426,"lm":284,"cut":[],"nota":["SocDVN"],"socdvn":700},{"k":"ren-bh","T":38900,"cg":38,"cm":8,"rows":[["DVN",26600,24660,1940],["VD",3100,1550,1550],["DVU",2700,1350,1350],["Inst",2000,2000,0],["Guer",1500,1500,0],["Int",1500,1500,0],["DVS",1500,1500,0]],"g":34060,"m":4840,"lg":857,"lm":605,"cut":[],"nota":["SocDVN","MetaMin"],"socdvn":700},{"k":"kia","T":37900,"cg":120,"cm":21,"rows":[["DVN",31400,27597,3803],["Inst",2000,2000,0],["Guer",1500,1500,0],["Int",1500,1500,0],["DVS",1500,1500,0]],"g":34097,"m":3803,"lg":272,"lm":181,"cut":[],"nota":["SocDVN"],"socdvn":700},{"k":"orca","T":39950,"cg":54,"cm":20,"rows":[["DVN",27650,22936,4714],["VD",3100,1550,1550],["DVU",2700,1350,1350],["Inst",2000,2000,0],["Guer",1500,1500,0],["Int",1500,1500,0],["DVS",1500,1500,0]],"g":32336,"m":7614,"lg":571,"lm":381,"cut":[],"nota":["SocDVN"],"socdvn":700},{"k":"chev-df","T":40000,"cg":54,"cm":20,"rows":[["DVN",27400,22776,4624],["VD",3200,1600,1600],["DVU",2800,1400,1400],["Inst",2000,2000,0],["Guer",1600,1600,0],["Int",1500,1500,0],["DVS",1500,1500,0]],"g":32376,"m":7624,"lg":572,"lm":381,"cut":[],"nota":["SocDVN"],"socdvn":800},{"k":"gac-df","T":65300,"cg":112,"cm":18,"rows":[["DVN",46600,45256,1344],["VD",5200,2600,2600],["DVU",4500,2250,2250],["Inst",3200,3200,0],["Guer",2600,2600,0],["Int",1900,1900,0],["Soc",1300,0,1300]],"g":57806,"m":7494,"lg":516,"lm":344,"cut":[],"nota":[],"socdvn":0},{"k":"ren-df","T":35200,"cg":69,"cm":12,"rows":[["DVN",23500,21399,2101],["VD",2800,1400,1400],["DVU",2400,2400,0],["Inst",2000,2000,0],["Guer",1500,1500,0],["Int",1500,1500,0],["DVS",1500,1500,0]],"g":31699,"m":3501,"lg":438,"lm":292,"cut":[["Soc",700,600]],"nota":["DVU","SocDVN"],"socdvn":600},{"k":"gee-df","T":54000,"cg":105,"cm":16,"rows":[["DVN",47600,42620,4980],["Inst",2700,2700,0],["Guer",2100,2100,0],["Int",1600,1600,0]],"g":49020,"m":4980,"lg":467,"lm":311,"cut":[],"nota":["SocDVN"],"socdvn":1000},{"k":"hd","T":17350,"cg":164,"cm":16,"rows":[["DVN",12350,10810,1540],["DVU",1500,1500,0],["Inst",2000,2000,0],["Guer",1500,1500,0]],"g":15810,"m":1540,"lg":96,"lm":96,"cut":[],"nota":["DVU","SocDVN","MetaMin"],"socdvn":300},{"k":"hon","T":84970,"cg":31,"cm":21,"rows":[["DVN",55770,37688,18082],["VD",6700,3350,3350],["DVU",5900,2950,2950],["Inst",4200,4200,0],["Guer",3300,3300,0],["Int",2500,2500,0],["DVS",2500,2500,0],["Cons",2500,1250,1250],["Soc",1600,0,1600]],"g":57738,"m":27232,"lg":1742,"lm":1161,"cut":[],"nota":[],"socdvn":0},{"k":"gwm","T":318155,"cg":87,"cm":36,"rows":[["DVN",265155,208376,56779],["VD",10000,5000,5000],["DVU",10000,5000,5000],["Inst",6000,6000,0],["Guer",12700,12700,0],["Int",5000,5000,0],["DVS",3000,3000,0],["Soc",6300,0,6300]],"g":245076,"m":73079,"lg":2782,"lm":1855,"cut":[],"nota":[],"socdvn":0}];
+var DP={DVN:['DVN','venda de carros novos, por modelo','O que sobra depois dos outros departamentos, no mínimo 65% do total','Google e Meta, dividido para o Google gerar 60% dos leads'],
+ VD:['Venda Direta','venda com desconto de fábrica para CNPJ, produtor rural, pessoa com deficiência, taxista e frotista','8% do total, mínimo R$ 1.500 e máximo R$ 10.000','Google 50% e Meta 50%'],
+ DVU:['DVU','venda de seminovos e usados','7% do total, mínimo R$ 1.500 e máximo R$ 10.000','Google 50% e Meta 50%'],
+ Inst:['Institucional','quem busca a loja pelo nome ou endereço','5% do total, mínimo R$ 2.000 e máximo R$ 6.000','Só Google'],
+ Guer:['Guerrilha','quem pesquisa marcas e carros da concorrência','4% do total, mínimo R$ 1.500, sem máximo','Só Google'],
+ Int:['Intenção','quem pesquisa compra de carro sem citar marca ou modelo','3% do total, mínimo R$ 1.500 e máximo R$ 5.000','Só Google'],
+ DVS:['DVS','serviços e peças: agendamento de serviços e venda de peças (meta própria)','3% do total, mínimo R$ 1.500 e máximo R$ 3.000','Só Google'],
+ Cons:['Consórcio','venda de cotas de consórcio (meta própria)','3% do total, mínimo R$ 1.500 e máximo R$ 4.000','Google 50% e Meta 50%'],
+ Soc:['Social','alcance e lembrança da marca','Até 2% do total, sem mínimo','Só Meta']};
+var NM={chev:1};
+function R(v){return 'R$ '+Math.round(v).toLocaleString('pt-BR')}
+function P(v,t){return t?Math.round(100*v/t)+'%':'0%'}
+function E(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function nome(k){try{var l=CN_LJ.find(function(x){return x[0]===k});return l?l[1]:k}catch(e){return k}}
+function loja(){try{return typeof VGL==='string'?VGL:''}catch(e){return ''}}
+var LD={DVN:1,VD:1,DVU:1,Inst:1,Guer:1,Int:1};
+function N(v){return Math.round(v).toLocaleString('pt-BR')}
+function cel(v){return v>0?R(v):'<span class="vd-z">—</span>'}
+function bloco(o,ch,aberto){var G=ch==='google',tl=o.lg+o.lm,gL=0,mL=0;
+ var rows=o.rows.map(function(r){var d=DP[r[0]],lg=LD[r[0]]?Math.round(r[2]/o.cg):0,lm=LD[r[0]]?Math.round(r[3]/o.cm):0;gL+=lg;mL+=lm;
+  return '<tr><th scope="row">'+E(d[0])+'</th><td>'+P(r[1],o.T)+'</td><td>'+R(r[1])+'</td><td class="vd-g'+(G?' vd-on':'')+'">'+cel(r[2])+'</td><td class="vd-m'+(G?'':' vd-on')+'">'+cel(r[3])+'</td><td class="vd-g'+(G?' vd-on':'')+'">'+(lg?N(lg):'<span class="vd-z">—</span>')+'</td><td class="vd-m'+(G?'':' vd-on')+'">'+(lm?N(lm):'<span class="vd-z">—</span>')+'</td></tr>'}).join('');
+ var sm=function(a,b,c){return '<span class="vd-k"><em>'+a+'</em><b>'+b+'</b>'+(c?'<i>'+c+'</i>':'')+'</span>'};
+ return '<details class="vd-l"'+(aberto?' open':'')+'><summary><span class="vd-t">'+E(nome(o.k))+'</span>'+sm('Total',R(o.T))+sm('Google',R(o.g),P(o.g,o.T))+sm('Meta',R(o.m),P(o.m,o.T))+sm('Leads Google',N(gL),P(gL,gL+mL))+sm('Leads Meta',N(mL),P(mL,gL+mL))+'</summary>'
+  +'<div class="vd-w"><table class="vd-tb"><thead><tr><th scope="col">Departamento</th><th scope="col">% do total</th><th scope="col">Total</th><th scope="col" class="vd-g'+(G?' vd-on':'')+'">Google</th><th scope="col" class="vd-m'+(G?'':' vd-on')+'">Meta</th><th scope="col" class="vd-g'+(G?' vd-on':'')+'">Leads Google</th><th scope="col" class="vd-m'+(G?'':' vd-on')+'">Leads Meta</th></tr></thead><tbody>'+rows
+  +'</tbody><tfoot><tr><th scope="row">Total</th><td>100%</td><td>'+R(o.T)+'</td><td class="vd-g'+(G?' vd-on':'')+'">'+R(o.g)+'</td><td class="vd-m'+(G?'':' vd-on')+'">'+R(o.m)+'</td><td class="vd-g'+(G?' vd-on':'')+'">'+N(gL)+'</td><td class="vd-m'+(G?'':' vd-on')+'">'+N(mL)+'</td></tr></tfoot></table></div></details>'}
+function html(ch){var k=loja(),L=k?DIV.filter(function(o){return o.k===k}):DIV;
+ if(!L.length)return '<section class="sec vd-sec"><h2>Divisão da verba por departamento</h2><p class="vd-i">Esta loja não tem planilha de dezembro com verba.</p></section>';
+ return '<section class="sec vd-sec"><h2>Divisão da verba por departamento</h2><p class="vd-i">Dezembro de 2026 · total da planilha da gerente sem Ações Especiais · 60% dos leads no Google</p>'
+  +L.map(function(o){return bloco(o,ch,!!k)}).join('')+'</section>'}
+var st=document.createElement('style');st.id='v-div-css';
+st.textContent='.vd-sec{margin:0 0 24px}.vd-sec h2{margin:0 0 4px}.vd-i{color:var(--muted);margin:0 0 14px;font-size:13px}'
+ +'.vd-l{border:1px solid var(--line);border-radius:12px;margin:0 0 10px;background:var(--card,transparent);overflow:hidden}'
+ +'.vd-l>summary{cursor:pointer;list-style:none;padding:12px 16px;display:grid;grid-template-columns:minmax(150px,1.4fr) repeat(5,minmax(0,1fr));gap:6px 12px;align-items:center}'
+ +'.vd-l>summary::-webkit-details-marker{display:none}.vd-t{font-weight:700;color:var(--gold-2,var(--gold));font-size:15px}.vd-t::before{content:"+";display:inline-block;width:1.1em;font-weight:800}.vd-l[open] .vd-t::before{content:"−"}'
+ +'.vd-k{display:flex;flex-direction:column;min-width:0}.vd-k em{font-style:normal;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}.vd-k b{font-size:15px;white-space:nowrap}.vd-k i{font-style:normal;font-size:12px;color:var(--muted)}'
+ +'.vd-w{padding:0 16px 14px}.vd-tb{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}'
+ +'.vd-tb th,.vd-tb td{border:1px solid var(--line);padding:8px 10px;white-space:nowrap}.vd-tb td{text-align:right}.vd-tb tbody th,.vd-tb tfoot th{text-align:left;font-weight:600}'
+ +'.vd-tb thead th{background:var(--gold);color:var(--bg);font-size:12px;font-weight:700;text-align:right}.vd-tb thead th:first-child{text-align:left}'
+ +'.vd-tb tbody tr:nth-child(even){background:color-mix(in srgb,var(--line) 35%,transparent)}.vd-tb td.vd-on{font-weight:700;background:color-mix(in srgb,var(--gold) 14%,transparent)}'
+ +'.vd-tb tbody th,.vd-tb tfoot th{text-transform:none;letter-spacing:0;font-size:14px;color:var(--fg);background:none}.vd-tb thead th{letter-spacing:.03em}'
+ +'.vd-tb tfoot th,.vd-tb tfoot td{font-weight:800;border-top:2px solid var(--gold)}.vd-z{color:var(--muted)}'
+ +'@media (max-width:900px){.vd-l>summary{grid-template-columns:repeat(3,minmax(0,1fr))}.vd-t{grid-column:1/-1}}'
+ +'@media (max-width:640px){.vd-tb .vd-g:not(.vd-on),.vd-tb .vd-m:not(.vd-on),.vd-tb tr>:nth-child(2){display:none}.vd-w{overflow-x:auto}.vd-tb thead th{white-space:normal;font-size:11px}.vd-tb th,.vd-tb td{padding:7px 6px;font-size:13px}.vd-w{padding:0 8px 10px}}'
+ /* Melhores criativos/anúncios: sem filtros próprios (período, tipo, ordenar), todos os anúncios */
+ +'#p-midia .vd-car{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:12px;align-items:center}#p-midia .vd-car .cvs{grid-template-columns:repeat(2,minmax(0,1fr))}#p-midia .vd-car0{grid-template-columns:minmax(0,1fr)}#p-midia .vd-car0 .vd-ar{display:none}#p-midia .vd-ar{width:44px;height:88px;border-radius:12px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:700 34px/1 Montserrat,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 4px}#p-midia .vd-ar:hover:not(:disabled){background:var(--gold);color:#000}#p-midia .vd-ar:disabled{opacity:.25;cursor:default;border-color:var(--line,#444);color:var(--muted)}@media(max-width:900px){#p-midia .vd-car .cvs{grid-template-columns:1fr}}@media(max-width:640px){#p-midia .vd-car{grid-template-columns:1fr 1fr;gap:10px}#p-midia .vd-car .cvs{grid-column:1/-1;order:-1}#p-midia .vd-ar{width:100%;height:48px}#p-midia .vd-car0{grid-template-columns:1fr}}'
+ +'#p-midia .vd-off{display:none!important}.cri .cri-bar{display:none!important}.cri .cv-more{display:none!important}';
+document.head.appendChild(st);
+/* miniaturas novas (Graph API 23/12) completam as que faltam */
+try{var X=window.MTHD||{};for(var a in X)if(!CRI_TH[a])CRI_TH[a]=X[a]}catch(e){}
+/* Melhores: segue o período do topo, todos os tipos, todos os anúncios: primeiro os com R$ 200 ou mais e 3 leads ou mais (menor custo por lead), depois os demais com lead, depois os sem lead (maior investimento) */
+try{var o0=criHTML;criHTML=function(){try{criP=per;criTp='';criOrd='cpl';var k=loja(),l=k&&CN_LJ.find(function(x){return x[0]===k});TACC[criCh]=l?l[3]:''}catch(e){}var h=o0.apply(this,arguments);return h.replace('<details class="sec"','<details class="sec" open')};
+ criSort=function(L){var c=function(p,q){return p.g/p.l-q.g/q.l},ok=function(r){return r.g>=200&&r.l>=3};var a=L.filter(ok).sort(c),m=L.filter(function(r){return r.l>=1&&!ok(r)}).sort(c),b=L.filter(function(r){return !(r.l>=1)}).sort(function(p,q){return q.g-p.g});return a.concat(m,b)}}catch(e){}
+var sig={};
+function run(){['meta','google'].forEach(function(ch){var p=document.querySelector('#p-'+ch+' [id="p-'+ch+'-ec"]');if(!p||p.hidden||!p.offsetParent)return;
+  /* Zan 23/12 17h46 ("retire isso..."): seção Estrutura existente e estrutura proposta FORA da Estrutura de Campanha, não recolocar */
+  p.querySelectorAll(':scope>details.sec').forEach(function(d){var t=d.querySelector('summary');if(t&&/^Estrutura existente e estrutura proposta/.test(t.textContent.trim()))d.classList.add('vd-off')});
+  var s=loja()+'|'+ch,h=p.querySelector(':scope>.vd-host');if(h&&h.dataset.s===s)return;
+  if(h)h.remove();h=document.createElement('div');h.className='vd-host';h.dataset.s=s;h.innerHTML=html(ch);p.insertBefore(h,p.firstChild)})}
+var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;run()})}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+document.addEventListener('change',function(){setTimeout(run,50)});run();
+})();
+</script>
+<script id="v-loja">/* v-loja (Zan 11/12/2026): link por loja no Vercel. A loja vem do código do link (v-porta, no head).
+   Na página da loja não existe opção de outra loja, marca, praça ou gerente: os seletores ficam só com a loja dela.
+   Zan 11/12 17h27: na página da loja o menu fica só com Visão geral e Redistribuição Verba (Meta Ads, Google Ads, Plano de Mídia e Estrutura de Contas fora).
+   Zan 16/12 11h40: "retire essa parte de exportar de todos os links": na página da loja somem o botão Exportar do topo (.pdfx-w) e o Exportar PDF da Redistribuição (.rv-x); o link geral continua com os dois.
+   Zan 17/12: Acompanhamento, Auditoria 17/12, WhatsApp e Duotalk também ficam fora da página da loja (só no link geral) até o Zan decidir.
+   Zan 18/12: Qualificação (briefings das gerentes) também só no link geral, por ora.
+   Só existe na cópia do Vercel (build.py em /mnt/project-files/jorlan/vercel-por-loja/); o artefato não muda. */
+/* v-separa: desde 22/12 (Zan: "centralize o restante na aba de Acompanhamento") o link da Mídia Paga mostra também o Acompanhamento (com Qualificação e Auditoria dentro, bloco v-cent do W1K4); o Checklist não muda.
+   v-separa (Zan 18/12/2026 17h25: "Apenas separe os links... no da midia paga tem tudo do print 1 e no de checklist igual do print 2").
+   Mídia Paga (jorlan-midia-paga.vercel.app, com login): menu só com o grupo Mídia Paga.
+   Checklist (midia-paga-checklist.vercel.app, sem login): menu só com Acompanhamento, Auditoria, Qualificação (3ª desde 21/12), WhatsApp e Duotalk; abre no Acompanhamento (passos 1 a 7, desde 21/12).
+   Limite: o arquivo é o mesmo nos dois; o que some é só da tela. */
+(function(){
+if(!window.LOJA_OK||window.LOJA_FIXA)return;
+var CK=window.MPJ_MODO==='checklist',r=document.documentElement;r.classList.add(CK?'mpj-chk':'mpj-mp');
+var CKG=['qual','acomp','audit','whatsapp','duotalk'];
+var st=document.createElement('style');st.id='v-separa-css';
+st.textContent=CK?'html.mpj-chk .snav li.sn-g[data-g="midia"]{display:none!important}':CKG.filter(function(g){return g!=='acomp'}).map(function(g){return 'html.mpj-mp .snav li.sn-g[data-g="'+g+'"]'}).join(',')+'{display:none!important}';
+document.head.appendChild(st);
+var CKH=/· (Agência|Auditoria|17\/12|WhatsApp|Duotalk|Briefings das gerentes)\s*$/;
+var busy=0;
+function fix(){if(busy)return;busy=1;try{
+  var h1=document.querySelector('h1'),tx=h1?h1.textContent.trim():'';
+  if(CK){
+   var br=document.querySelector('.snav .sn-brand b');if(br&&br.textContent!=='Checklist')br.textContent='Checklist';
+   var lg=document.querySelector('.snav .sn-logo');if(lg&&lg.textContent!=='C')lg.textContent='C';
+   if(h1&&/^Mídia Paga ·/.test(tx)&&!CKH.test(tx)){var q=document.querySelector('.snav li.sn-g[data-g="acomp"] > button');if(q)q.click()}
+   if(document.title!=='Checklist · Jorlan')document.title='Checklist · Jorlan';
+   h1=document.querySelector('h1');if(h1){var w=document.createTreeWalker(h1.parentElement||h1,NodeFilter.SHOW_TEXT),t;while(t=w.nextNode()){if(t.nodeValue.indexOf('Mídia Paga · ')>=0)t.nodeValue=t.nodeValue.replace('Mídia Paga · Grupo Jorlan','Checklist · Grupo Jorlan').replace(/^(\s*)Mídia Paga · /,'$1Checklist · ')}}
+  }else if(h1&&CKH.test(tx)&&!/· Agência\s*$/.test(tx)){var vg=document.querySelector('.snav button[data-sk="geral"]');if(vg)vg.click()}
+ }catch(e){console.warn('v-separa',e)}finally{busy=0}}
+fix();document.addEventListener('DOMContentLoaded',fix);window.addEventListener('load',fix);
+setInterval(fix,300);document.addEventListener('click',function(){setTimeout(fix,80)},true);
+})();
+(function(){
+var k=window.LOJA_FIXA;if(!window.LOJA_OK||!k)return;
+document.documentElement.classList.add('loja-fixa');
+var st=document.createElement('style');st.id='v-loja-css';
+st.textContent='html.loja-fixa .jf4-s{display:none!important}html.loja-fixa select.vg-ls,html.loja-fixa select.pl-lj-s{pointer-events:none!important;-webkit-appearance:none;appearance:none;background-image:none!important}html.loja-fixa .ljd{pointer-events:none}html.loja-fixa .ljd svg{display:none!important}html.loja-fixa .vg-f,html.loja-fixa .pq-lj .tacc-s{pointer-events:none}html.loja-fixa .vg-f svg,html.loja-fixa .vg-f .chev,html.loja-fixa .pq-lj .tacc-s svg,html.loja-fixa .pq-lj .tacc-s .chev{display:none!important}html.loja-fixa .vg-f select,html.loja-fixa .pq-lj select{padding-right:14px!important}html.loja-fixa [data-loja-off]{display:none!important}html.loja-fixa .pdfx-w,html.loja-fixa .rv-x,html.loja-fixa [data-rv-x]{display:none!important}';
+document.head.appendChild(st);
+var busy=0;
+function fix(){if(busy)return;busy=1;try{
+  if(window.ljSyncState)window.ljSyncState.lj=k;
+  var bs=document.querySelectorAll('button'),vg=null;
+  for(var j=0;j<bs.length;j++){var b=bs[j],tx=b.textContent.trim();
+    if(tx==='Visão geral'&&b.parentElement.tagName==='LI')vg=b;
+    if(/^(Estrutura de Contas|Meta Ads|Google Ads|Plano de Mídia|Acompanhamento|Auditoria 17\/12|WhatsApp|Duotalk|Qualificação)$/.test(tx)&&b.parentElement.tagName==='LI'&&b.closest('aside')){if(!b.parentElement.hasAttribute('data-loja-off'))b.parentElement.setAttribute('data-loja-off','')}
+    else if(/Voltar para todas as lojas$/.test(tx)&&tx.length<40){if(!b.hasAttribute('data-loja-off'))b.setAttribute('data-loja-off','')}}
+  var px=document.querySelectorAll('[id^="pex-"]');
+  for(var x=0;x<px.length;x++){var dx=px[x].closest('details.sec');if(dx&&!dx.hasAttribute('data-loja-off'))dx.setAttribute('data-loja-off','')}
+  var h1=document.querySelector('h1');if(h1&&/· (Estrutura de Contas|Meta Ads|Google Ads|Plano de Mídia|Agência|17\/12|WhatsApp|Duotalk|Briefings das gerentes)\s*$/.test(h1.textContent)&&vg)vg.click();
+  var ss=document.querySelectorAll('select.vg-ls,select.pl-lj-s');
+  for(var i=0;i<ss.length;i++){var s=ss[i];if(s.tabIndex!==-1)s.tabIndex=-1;
+    var o=s.querySelector('option[value="'+k+'"]');if(!o)continue;
+    var pl=s.classList.contains('pl-lj-s'),stt=pl?(typeof CNL!=='undefined'?CNL:k):(typeof VGL!=='undefined'?VGL:k);
+    if(s.offsetParent&&(s.value!==k||stt!==k)){s.value=k;s.dispatchEvent(new Event('change',{bubbles:true}))}
+    if(s.isConnected&&s.value===k&&s.options.length>1){for(var q=s.options.length-1;q>=0;q--)if(s.options[q].value!==k)s.remove(q)}
+    if(document.title.indexOf('·')<0||document.title==='Mídia Paga Jorlan'){var t='Mídia Paga · '+o.text.split(' · ')[0].trim();if(document.title!==t)document.title=t}}
+ }catch(e){console.warn('v-loja',e)}finally{busy=0}}
+fix();document.addEventListener('DOMContentLoaded',fix);window.addEventListener('load',fix);
+setInterval(fix,300);
+document.addEventListener('click',function(){setTimeout(fix,80)},true);
+})();
+/* v-chk2 (Zan 22/12/2026 00h04: "De onde vc tirou isso? apague agora", print dos cards do topo do Acompanhamento). Depois (00h09) pediu o Checklist de volta com as 5 abas; os cards seguem apagados.
+   Só no link do Checklist: some o resumo do topo do Acompanhamento (285 itens/feitos/pendentes/% e os cards por analista). */
+(function(){
+if(!window.LOJA_OK||window.LOJA_FIXA||window.MPJ_MODO!=='checklist')return;
+var st=document.createElement('style');st.id='v-chk2-css';st.textContent='#p-acomp>.au-w>.au-k,#p-acomp>.au-w>.au-an{display:none!important}';document.head.appendChild(st);
 })();
 </script>
 </body></html>
