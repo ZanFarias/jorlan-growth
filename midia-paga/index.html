@@ -15422,6 +15422,43 @@ fix();document.addEventListener('DOMContentLoaded',fix);window.addEventListener(
 setInterval(fix,400);document.addEventListener('click',function(){setTimeout(fix,80)},true);
 })();
 </script>
+<script id="v-simp">
+/* v-simp (Zan 23/12/2026 13h17: "Vamos retirar esses 3, deixe só visão geral... e vamos jogar meta ads e google ads como filtros ou abas dentro de visão geral ok?" + "a ideia é simplificar").
+   Menu Mídia Paga = só Visão geral. Saem do menu: Plano de Mídia, Estrutura de Contas, Redistribuição Verba (não recolocar) e Meta Ads e Google Ads, que viraram abas no topo da Visão geral (Visão geral | Meta Ads | Google Ads).
+   As páginas antigas seguem no arquivo (só fora do menu). Não age no link do Checklist. Gerado por /mnt/project-files/jorlan/menu-simples-2026-12-23/. */
+(function(){
+if(window.MPJ_MODO==='checklist')return;
+var OFF=['meta','google','plano','contas','redis'],ABAS=[['geral','Visão geral'],['meta','Meta Ads'],['google','Google Ads']],IN={geral:1,meta:1,google:1};
+var st=document.createElement('style');st.id='v-simp-css';
+st.textContent=OFF.map(function(k){return '.snav button[data-sk="'+k+'"],.snav li:has(>button[data-sk="'+k+'"])'}).join(',')+'{display:none!important}'
+ +'#vs-tb{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px;border-bottom:1px solid var(--line);min-width:0}#vs-tb[hidden]{display:none!important}'
+ +'#vs-tb button{appearance:none;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:10px 18px 11px;font:inherit;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap}'
+ +'#vs-tb button:hover{color:var(--fg)}#vs-tb button[aria-selected="true"]{color:var(--gold-2);border-bottom-color:var(--gold)}'
+ +'#vs-tb button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}'
+ +'@media (max-width:600px){#vs-tb button{padding:9px 12px 10px;font-size:14px}}';
+document.head.appendChild(st);
+function sel(){var b=document.querySelector('#subnav [aria-selected="true"]');return b?b.dataset.k:''}
+function topMidia(){var t=document.querySelector('#topnav [aria-selected="true"]');return !t||t.dataset.k==='midia'}
+function init(){
+ var sn=document.getElementById('subnav');if(!sn||document.getElementById('vs-tb'))return !!sn;
+ var tb=document.createElement('div');tb.id='vs-tb';tb.setAttribute('role','tablist');tb.setAttribute('aria-label','Visão geral, Meta Ads e Google Ads');
+ tb.innerHTML=ABAS.map(function(a){return '<button type="button" role="tab" data-vs="'+a[0]+'" aria-controls="p-'+a[0]+'">'+a[1]+'</button>'}).join('');
+ sn.parentNode.insertBefore(tb,sn.nextSibling);
+ tb.addEventListener('click',function(e){var b=e.target.closest('[data-vs]');if(!b)return;var t=document.getElementById('t-'+b.dataset.vs);if(t&&t.getAttribute('aria-selected')!=='true')t.click();upd()});
+ tb.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var bs=[].slice.call(tb.querySelectorAll('button')),i=bs.indexOf(document.activeElement);if(i<0)return;
+  var n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();n.click();e.preventDefault()});
+ new MutationObserver(upd).observe(sn,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+ var tn=document.getElementById('topnav');tn&&new MutationObserver(upd).observe(tn,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+ document.addEventListener('click',function(){setTimeout(upd,10)});
+ var k=sel();if(k==='plano'||k==='contas'||k==='redis'){var g=document.getElementById('t-geral');g&&g.click()}
+ upd();setTimeout(upd,400);return true}
+function upd(){var tb=document.getElementById('vs-tb');if(!tb)return;var k=sel(),on=topMidia()&&!!IN[k];tb.hidden=!on;
+ tb.querySelectorAll('[data-vs]').forEach(function(b){var s=b.dataset.vs===k;b.setAttribute('aria-selected',String(s));b.tabIndex=s?0:-1});
+ /* no menu lateral, Meta Ads e Google Ads acendem a Visão geral */
+ if(on&&k!=='geral')document.querySelectorAll('.snav [data-sg="midia"][data-sk="geral"]').forEach(function(b){b.setAttribute('aria-current','page')})}
+if(!init()){var n=0,iv=setInterval(function(){if(init()||++n>60)clearInterval(iv)},250)}
+})();
+</script>
 <script id="v-loja">/* v-loja (Zan 11/12/2026): link por loja no Vercel. A loja vem do código do link (v-porta, no head).
    Na página da loja não existe opção de outra loja, marca, praça ou gerente: os seletores ficam só com a loja dela.
    Zan 11/12 17h27: na página da loja o menu fica só com Visão geral e Redistribuição Verba (Meta Ads, Google Ads, Plano de Mídia e Estrutura de Contas fora).
