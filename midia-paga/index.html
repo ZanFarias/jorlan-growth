@@ -15853,7 +15853,59 @@ function upd(){var tb=document.getElementById('vs-tb');if(!tb)return;zera();pil(
 if(!init()){var n=0,iv=setInterval(function(){if(init()||++n>60)clearInterval(iv)},250)}
 })();
 </script>
-<script id="v-plj">
+<script id="v-per">/* v-per (Zan 24/12/2026 10h47: "não esqueça de colocar as semanas fechadas"; 11h05, print do "Filtrar por  Mês | Dia": "coloca ali tbm a semana pq ai a gente pega a semana fechada.. cada semana do mês").
+   Filtro de datas do topo: "Filtrar por" = Mês | Semana | Dia. Semana lista as semanas (domingo a sábado, como as linhas do calendário) do mês que aparece;
+   só dá para escolher semana fechada (os 7 dias já lidos). Substitui a lista de semanas que ficava embaixo do calendário da aba Dia (backup per_antes_semana_24-12.js). */
+(function(){
+ if(window.MPJ_MODO==='checklist')return;
+ var seg=document.getElementById('pf-view'),pd=document.getElementById('pf-d');if(!seg||!pd||document.getElementById('pf-w'))return;
+ var st=document.createElement('style');st.id='v-per-css';
+ st.textContent='.pf-wv{display:grid;gap:14px}.pf-wv[hidden]{display:none}.pf-top{flex-wrap:wrap}'
+  /* no celular o painel do filtro ficava com a largura do botão (177px) e cortava o conteúdo; agora ocupa a largura da tela */
+  +'@media (max-width:640px){#pf-panel{left:0;right:auto;width:min(360px,calc(100vw - 32px))}}'
+  +'.pf-wv .mo{grid-template-columns:minmax(0,1fr);gap:6px}'
+  +'.pf-wv .mo button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:8px 12px;min-width:0}'
+  +'.pf-wv .mo button span{white-space:nowrap}.pf-wv .mo button span+span{text-align:right}'
+  +'.pf-wv .mo button small{display:block;font-size:10.5px;font-weight:600;margin-top:2px}';
+ document.head.appendChild(st);
+ /* botão Semana entre Mês e Dia */
+ var bw=document.createElement('button');bw.type='button';bw.setAttribute('data-v','w');bw.setAttribute('aria-pressed','false');bw.textContent='Semana';
+ seg.insertBefore(bw,seg.querySelector('[data-v="d"]'));seg.setAttribute('aria-label','Filtrar por mês, por semana ou por dia');
+ /* lista das semanas do mês */
+ var box=document.createElement('div');box.className='pf-wv';box.id='pf-w';box.hidden=true;
+ box.innerHTML='<div class="cal-h"><button type="button" id="wk-prev" aria-label="Mês anterior">‹</button><b id="wk-t"></b><button type="button" id="wk-next" aria-label="Próximo mês">›</button></div>'
+  +'<div class="pf-g"><span class="pf-h">Semana<small>domingo a sábado</small></span><div class="mo" id="pf-weeks"></div></div>'
+  +'<p class="pf-tip">Só dá para escolher semana fechada, com os 7 dias já lidos. Clique escolhe a semana. Ctrl + clique soma ou tira uma semana. No celular, toque em várias semanas para somar.</p>';
+ pd.parentNode.insertBefore(box,pd.nextSibling);
+ var DIA=864e5;
+ /* primeiro dia (domingo) de cada semana que toca o mês visível, em índice de dia */
+ function weeks(){var y=miY(calM),m=calM%12,f=Date.UTC(y,m,1),l=Date.UTC(y,m+1,0),s=f-new Date(f).getUTCDay()*DIA,W=[];for(;s<=l;s+=7*DIA)W.push(Math.round((s-DB)/DIA));return W}
+ /* semanas marcadas: só quando o período escolhido é exatamente uma soma de semanas inteiras */
+ function selW(){if(!per||per.mode!=='day'||!per.ds.length||per.ds.length%7)return null;var S=new Set(per.ds),A=[],ok=true;
+  per.ds.forEach(function(d){var a=d-new Date(DB+d*DIA).getUTCDay();if(A.indexOf(a)<0)A.push(a)});
+  if(A.length*7!==per.ds.length)return null;A.forEach(function(a){for(var k=0;k<7;k++)if(!S.has(a+k))ok=false});return ok?A:null}
+ function draw(){var t=document.getElementById('wk-t');if(!t)return;t.textContent=MESES[calM%12]+' de '+miY(calM);
+  document.getElementById('wk-prev').disabled=calM<=MI0;document.getElementById('wk-next').disabled=calM>=dMi(DLAST);
+  var A=selW()||[],T=Math.floor((Date.now()-108e5-DB)/DIA);
+  document.getElementById('pf-weeks').innerHTML=weeks().map(function(a,i){var b=a+6,why=a<0?'sem leitura':b<=DLAST?'':a>Math.max(T,DLAST)?'ainda não começou':b<T?'aguardando a leitura':'em andamento';
+   return '<button type="button" data-wk="'+a+'" aria-pressed="'+(A.indexOf(a)>=0)+'"'+(why?' disabled title="Semana '+why+'"':'')+'><span>Semana '+(i+1)+'</span><span>'+dFmt(a)+' a '+dFmt(b)+(why?'<small>'+why+'</small>':'')+'</span></button>'}).join('')}
+ function sync(){box.hidden=pfView!=='w';if(pfView!=='w')return;var A=selW();if(A)document.getElementById('pf-n').textContent=A.length===1?'1 semana':A.length+' semanas somadas'}
+ var _rc=renderCal;renderCal=function(){var r=_rc.apply(this,arguments);try{draw()}catch(e){}return r};
+ var _rf=renderFilter;renderFilter=function(){var r=_rf.apply(this,arguments);try{sync()}catch(e){}return r};
+ /* ao abrir a aba Semana, mostra o mês do período que está escolhido */
+ seg.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b||b.getAttribute('data-v')!=='w'||pfView==='w')return;
+  try{var m=null;if(per.mode==='cal'&&per.ms.length)m=Math.max.apply(null,per.ms);else if(per.mode==='day'&&per.ds.length)m=dMi(Math.max.apply(null,per.ds));
+   if(m!=null)calM=Math.min(dMi(DLAST),Math.max(MI0,m))}catch(x){}},true);
+ /* clique = só aquela semana; Ctrl ou toque (celular) = soma ou tira */
+ document.getElementById('pf-weeks').addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b||b.disabled)return;
+  var a=+b.getAttribute('data-wk'),A=selW(),multi=e.ctrlKey||e.metaKey||matchMedia('(pointer:coarse)').matches,N;
+  if(multi&&A)N=A.indexOf(a)>=0?A.filter(function(x){return x!==a}):A.concat(a);else N=[a];
+  var ds=[];N.forEach(function(x){for(var k=0;k<7;k++)ds.push(x+k)});setDs(ds);lastD=null;renderFilter()});
+ document.getElementById('wk-prev').addEventListener('click',function(){calM=Math.max(MI0,calM-1);renderCal()});
+ document.getElementById('wk-next').addEventListener('click',function(){calM=Math.min(dMi(DLAST),calM+1);renderCal()});
+ try{draw();sync()}catch(e){}
+})();
+</script><script id="v-plj">
 /* v-plj (Zan 23/12/2026 19h20: "traz isso agora numa visão mais concentrada em uma nova aba todos com pequenos cards e as informações resumidas").
    Botão Por loja (bloco v-simp): todas as lojas em cards pequenos, agrupadas por marca (19h30).
    Cada card: Google e Meta com Investimento (total da conta no mês, como o card Investimento total), Leads (leads de venda) e CPL (investido nas campanhas de venda ÷ leads de venda, como o card Custo por lead de venda).
@@ -15885,12 +15937,17 @@ function dados(k){var X=window.VSX,B=X.base(k),o={},y=+B.X.k.slice(0,4),mo=+B.X.
   o[ch]={inv:inv,l:vl,vg:vg,cpl:vl>=1?vg/vl:null,ii:ii>0?ii:null,il:il>0?il:null,ic:ic}});o.nd=B.nd;o.k=B.X.k;return o}
 function cor(v,id,bom){if(v==null||id==null)return '';var a=v>id;return a===(bom==='acima')?' pl-ok':' pl-bad'}
 function ttl(lb,id,f){return id==null?'Sem meta na planilha':lb+' '+f(id)}
+/* 24/12 11h10 (Zan, print dos cards da Chevrolet: "coloca os percentuais tbm da meta batida acima ou abaixo por exemplo ali em leads se coloca do lado quantos % acima tipo (450%)... quantos % abaixo"):
+   ao lado de cada número, entre parênteses, a diferença contra o ideal: real ÷ ideal − 1, com sinal (+ acima, − abaixo), na mesma cor do número. Sem ideal = sem %.
+   Para caber ao lado no card estreito (4 Chevrolets na mesma linha), o nome da linha (Investimento, Leads, CPL) passou para cima dos dois números. Backup: plj_antes_pct_ideal_24-12.js */
+function pc(v,id){if(v==null||id==null||!(id>0)||!isFinite(v))return '';var p=Math.round((v/id-1)*100);return '<span class="pl-pc">('+(p>0?'+':p<0?'\u2212':'')+nf(Math.abs(p))+'%)</span>'}
 function tab(d){var g=d.google,m=d.meta,R=function(v){return 'R$ '+nf(v)},R2=function(v){return 'R$ '+nf(v,2)},c=function(x){return x.cpl==null?'—':R2(x.cpl)},
-  td=function(txt,cls,t){var id=t.indexOf(':')>0?t.slice(t.indexOf(':')+1).trim():'';return '<td class="'+cls+'" title="'+E(t)+'">'+txt+'<small class="pl-id">'+(id?'ideal '+E(id.replace(/ leads$/,'')):'sem meta')+'</small></td>'};
- return '<table class="pl-t"><thead><tr><th></th><th scope="col">Google</th><th scope="col">Meta</th></tr></thead><tbody>'
- +'<tr><th scope="row">Investimento</th>'+td(R(g.inv),cor(g.inv,g.ii,'abaixo'),ttl('Ideal até hoje pela planilha:',g.ii,R))+td(R(m.inv),cor(m.inv,m.ii,'abaixo'),ttl('Ideal até hoje pela planilha:',m.ii,R))+'</tr>'
- +'<tr><th scope="row">Leads</th>'+td(nf(g.l),cor(g.l,g.il,'acima'),ttl('Ideal até hoje pela planilha:',g.il,function(v){return nf(v)+' leads'}))+td(nf(m.l),cor(m.l,m.il,'acima'),ttl('Ideal até hoje pela planilha:',m.il,function(v){return nf(v)+' leads'}))+'</tr>'
- +'<tr class="pl-cpl"><th scope="row">CPL</th>'+td(c(g),cor(g.cpl,g.ic,'abaixo'),ttl('CPL da planilha:',g.ic,R2))+td(c(m),cor(m.cpl,m.ic,'abaixo'),ttl('CPL da planilha:',m.ic,R2))+'</tr></tbody></table>'}
+  td=function(txt,cls,t,p){var id=t.indexOf(':')>0?t.slice(t.indexOf(':')+1).trim():'';return '<td class="'+cls+'" title="'+E(t)+'"><span class="pl-nv">'+txt+'</span>'+(p?' '+p:'')+'<small class="pl-id">'+(id?'ideal '+E(id.replace(/ leads$/,'')):'sem meta')+'</small></td>'},
+  row=function(lb,cls,a,b){return '<tr class="pl-lb'+cls+'"><th colspan="2" scope="rowgroup">'+lb+'</th></tr><tr class="pl-vr'+cls+'">'+a+b+'</tr>'},L=function(v){return nf(v)+' leads'},I='Ideal até hoje pela planilha:';
+ return '<table class="pl-t"><thead><tr><th scope="col">Google</th><th scope="col">Meta</th></tr></thead><tbody>'
+ +row('Investimento','',td(R(g.inv),cor(g.inv,g.ii,'abaixo'),ttl(I,g.ii,R),pc(g.inv,g.ii)),td(R(m.inv),cor(m.inv,m.ii,'abaixo'),ttl(I,m.ii,R),pc(m.inv,m.ii)))
+ +row('Leads','',td(nf(g.l),cor(g.l,g.il,'acima'),ttl(I,g.il,L),pc(g.l,g.il)),td(nf(m.l),cor(m.l,m.il,'acima'),ttl(I,m.il,L),pc(m.l,m.il)))
+ +row('CPL',' pl-cpl',td(c(g),cor(g.cpl,g.ic,'abaixo'),ttl('CPL da planilha:',g.ic,R2),pc(g.cpl,g.ic)),td(c(m),cor(m.cpl,m.ic,'abaixo'),ttl('CPL da planilha:',m.ic,R2),pc(m.cpl,m.ic)))+'</tbody></table>'}
 /* 24/12 10h36-10h37 (Zan: "deixa com um circulo... dourado... a unidade que está ganhando.. a chevrolet que gerou mais leads com o menor CPL fica com o dourado" + "segue essa lógica pras outras.. a que tiver em 2º lugar fica circulado em prata e a 3ª em circulo cor de bronze").
    Em cada grupo com 2 ou mais lojas: leads de venda somados (Google + Meta) e CPL de venda somado; posição = soma das duas colocações (mais leads = 1º, menor CPL = 1º); empate fica com o menor CPL. 1º ouro, 2º prata, 3º bronze. */
 function tot(d){var l=d.google.l+d.meta.l,g=d.google.vg+d.meta.vg;return {l:l,cpl:l>=1?g/l:Infinity}}
@@ -15905,7 +15962,7 @@ function html(){var last=null,out='';
  else{var S=MD==='gerente'?GR:GM;out='<div class="pl-all">'+S.map(function(g){var r=grp(g[0],g[1],'h2','pl-sec');last=r.d||last;return r.h}).join('')+'</div>'}
  var M=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],m=last?+String(last.k).slice(5,7):0,nd=last?last.nd:'';
  var bt='<div class="pl-bar"><span class="pl-bl">Agrupar por</span>'+[['marca','Marca'],['cidade','Cidade'],['gerente','Gerente']].map(function(o){return '<span class="pl-bi"><button type="button" data-plm="'+o[0]+'" aria-pressed="'+(MD===o[0])+'">'+o[1]+'</button></span>'}).join('')+'</div>';
- return bt+'<p class="pl-i">'+(window.VS_PER?'Período '+window.VS_PER.lab+' ('+window.VS_PER.n+(window.VS_PER.n===1?' dia':' dias')+'; o ideal é a meta da planilha proporcional aos dias)':'Mês até o dia '+nd+(m?' de '+M[m-1]:''))+' · Investimento = total da conta · Leads = leads de venda (formulário + conversa no WhatsApp) · CPL = investido nas campanhas de venda ÷ leads de venda</p><p class="pl-i pl-lg"><span class="pl-ok">Verde</span> = melhor que o ideal da planilha da gerente até o dia · <span class="pl-bad">Vermelho</span> = pior que o ideal · Investimento e CPL: abaixo é verde · Leads: acima é verde · Embaixo de cada número, o ideal até o dia pela planilha (no CPL, o CPL da planilha)</p><p class="pl-i pl-lgm"><span class="pl-dot"></span>1º lugar <span class="pl-dot p2"></span>2º lugar <span class="pl-dot p3"></span>3º lugar no grupo: mais leads de venda com o menor CPL (Google + Meta somados)</p>'+out}
+ return bt+'<p class="pl-i">'+(window.VS_PER?'Período '+window.VS_PER.lab+' ('+window.VS_PER.n+(window.VS_PER.n===1?' dia':' dias')+'; o ideal é a meta da planilha proporcional aos dias)':'Mês até o dia '+nd+(m?' de '+M[m-1]:''))+' · Investimento = total da conta · Leads = leads de venda (formulário + conversa no WhatsApp) · CPL = investido nas campanhas de venda ÷ leads de venda</p><p class="pl-i pl-lg"><span class="pl-ok">Verde</span> = melhor que o ideal da planilha da gerente até o dia · <span class="pl-bad">Vermelho</span> = pior que o ideal · Investimento e CPL: abaixo é verde · Leads: acima é verde · Ao lado de cada número, entre parênteses, quantos % ficou acima (+) ou abaixo (\u2212) do ideal · Embaixo de cada número, o ideal até o dia pela planilha (no CPL, o CPL da planilha)</p><p class="pl-i pl-lgm"><span class="pl-dot"></span>1º lugar <span class="pl-dot p2"></span>2º lugar <span class="pl-dot p3"></span>3º lugar no grupo: mais leads de venda com o menor CPL (Google + Meta somados)</p>'+out}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-plm]');if(!b)return;MD=b.dataset.plm;sg='';run()});
 var st=document.createElement('style');st.id='v-plj-css';
 st.textContent='html:not(.vs-lj) #vs-lj{display:none}html.vs-lj #vs-lj~*{display:none!important}html.vs-lj #p-geral .vg-f{display:none!important}'
@@ -15925,10 +15982,10 @@ st.textContent='html:not(.vs-lj) #vs-lj{display:none}html.vs-lj #vs-lj~*{display
  +'.pl-cs{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:12px}'
  +'.pl-card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 10px 6px;min-width:0}'
  +'.pl-n{font-weight:800;font-size:15px;margin:0 0 8px}'
- +'.pl-t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:auto}.pl-t th,.pl-t td{padding:5px 0 5px 4px!important;min-width:0!important;text-align:right;white-space:nowrap;overflow:visible!important;text-overflow:clip!important;max-width:none!important;border-top:1px solid var(--line);border-left:0!important;border-right:0!important;border-bottom:0;background:none!important}'
- +'.pl-t thead th{border-top:0;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-2,var(--gold));padding-top:0!important}'
- +'.pl-t tbody th{text-align:left;padding-left:0!important;font-size:11.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted)}'
- +'.pl-t td{font-size:12.5px;font-weight:700}.pl-t tr.pl-cpl td{font-size:13.5px;font-weight:800}.pl-t td small.pl-id{display:block;font-size:9.5px;font-weight:600;color:var(--muted)!important;margin-top:1px;letter-spacing:0}.pl-t td.pl-ok{color:#4ade80!important}.pl-t td.pl-bad{color:#f87171!important}.pl-t tr.pl-cpl th{color:var(--fg);font-weight:800}'
+ +'.pl-t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:fixed}.pl-t th,.pl-t td{width:50%;padding:0 6px 7px 0!important;min-width:0!important;text-align:left;vertical-align:top;white-space:normal;overflow:visible!important;text-overflow:clip!important;max-width:none!important;border:0!important;background:none!important}'
+ +'.pl-t thead th{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-2,var(--gold));padding:0 6px 6px 0!important}#vs-lj .pl-t thead th{position:static!important;text-align:left!important}'
+ +'.pl-t tbody tr.pl-lb th{width:auto;border-top:1px solid var(--line)!important;padding:6px 0 1px!important;font-size:11.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted)}'
+ +'.pl-t td{font-size:12.5px;font-weight:700}.pl-t .pl-nv,.pl-t .pl-pc{white-space:nowrap}.pl-t .pl-pc{font-size:10px;font-weight:700;letter-spacing:0}.pl-t tr.pl-cpl td{font-size:13.5px;font-weight:800}.pl-t td small.pl-id{display:block;font-size:9.5px;font-weight:600;color:var(--muted)!important;margin-top:1px;letter-spacing:0}.pl-t td.pl-ok{color:#4ade80!important}.pl-t td.pl-bad{color:#f87171!important}.pl-t tbody tr.pl-cpl th{color:var(--fg);font-weight:800}'
  ;
 document.head.appendChild(st);
 var sg='';
@@ -15944,25 +16001,7 @@ window.VS_PLJ=function(){setTimeout(run,20)};
 var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;run()})}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-<script id="v-per">/* v-per (Zan 24/12/2026: "não esqueça de colocar as semanas fechadas"): no filtro de datas do topo, aba Dia, botões das semanas fechadas
-   (domingo a sábado, como as linhas do calendário) do mês que está aparecendo; só entra semana que já terminou (até o último dia lido). */
-(function(){
- if(window.MPJ_MODO==='checklist')return;
- var st=document.createElement('style');st.textContent='.pf-wk{margin:10px 0 2px}.pf-wk .pf-h{display:block;margin:0 0 6px}.pf-wkl{display:flex;flex-wrap:wrap;gap:6px}.pf-wkl button{font:inherit;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;white-space:nowrap}.pf-wkl button[aria-pressed="true"]{background:var(--gold);color:#111;border-color:var(--gold)}.pf-wkl small{font-size:11px;opacity:.75}';document.head.appendChild(st);
- function weeks(){try{var y=miY(calM),m=calM%12,f=new Date(Date.UTC(y,m,1)),last=new Date(Date.UTC(y,m+1,0)),W=[];
-   var s=new Date(f.getTime()-f.getUTCDay()*864e5);
-   while(s<=last){var a=Math.round((s.getTime()-DB)/864e5),b=a+6;if(b<=DLAST&&a>=0){var ds=[];for(var d=a;d<=b;d++)ds.push(d);W.push(ds)}s=new Date(s.getTime()+7*864e5)}
-   return W}catch(e){return []}}
- function draw(){var box=document.getElementById('pf-d');if(!box)return;var w=document.getElementById('pf-wk');
-   if(!w){w=document.createElement('div');w.id='pf-wk';w.className='pf-wk';var tip=box.querySelector('.pf-tip');if(tip)box.insertBefore(w,tip);else box.appendChild(w)}
-   var W=weeks(),cur=per&&per.mode==='day'?[...per.ds].sort(function(a,b){return a-b}).join(','):'';
-   w.innerHTML=W.length?'<span class="pf-h">Semanas fechadas (domingo a sábado)</span><div class="pf-wkl">'+W.map(function(ds,i){return '<button type="button" data-wk="'+ds.join(',')+'" aria-pressed="'+(cur===ds.join(','))+'">'+dFmt(ds[0])+' a '+dFmt(ds[6])+'</button>'}).join('')+'</div>':'<span class="pf-h">Semanas fechadas</span><small>Nenhuma semana completa neste mês ainda.</small>'}
- try{var _rc=renderCal;renderCal=function(){_rc.apply(this,arguments);try{draw()}catch(e){}}}catch(e){}
- document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-wk]');if(!b)return;e.preventDefault();
-   var ds=b.dataset.wk.split(',').map(Number);per={mode:'day',ms:[],ds:ds};try{lastD=null}catch(x){}renderFilter()},true);
- try{draw()}catch(e){}
-})();
-</script><script id="v-loja">/* v-loja (Zan 11/12/2026): link por loja no Vercel. A loja vem do código do link (v-porta, no head).
+<script id="v-loja">/* v-loja (Zan 11/12/2026): link por loja no Vercel. A loja vem do código do link (v-porta, no head).
    Na página da loja não existe opção de outra loja, marca, praça ou gerente: os seletores ficam só com a loja dela.
    Zan 11/12 17h27: na página da loja o menu fica só com Visão geral e Redistribuição Verba (Meta Ads, Google Ads, Plano de Mídia e Estrutura de Contas fora).
    Zan 16/12 11h40: "retire essa parte de exportar de todos os links": na página da loja somem o botão Exportar do topo (.pdfx-w) e o Exportar PDF da Redistribuição (.rv-x); o link geral continua com os dois.
