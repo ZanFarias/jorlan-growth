@@ -17,7 +17,7 @@ function sha256(s){var K=[],H=[],i,j,n=2,p=0;function fr(x){return((x-Math.floor
 var HS={"bbbc710f5a487f4f7ed9812b25cb8a807ba553ddb0b733ec0d1633ab6a6df362":"todas","447b3ef33d1e952656ffd330bcec626d7ab2d301d2817b4ca42fdbb88312fe39":"todas"};var v='';try{v=decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g,'').toLowerCase().trim();if(!v||v==='index.html')v=(new URLSearchParams(location.search).get('loja')||'').toLowerCase().trim()}catch(e){}
 /* Zan 18/12/2026 17h25: "Apenas separe os links... O link da Mídia Paga permanece - https://jorlan-midia-paga.vercel.app (com trava de acesso pra mim, Eliane e Vanessa). O link de Acompanhamento fica assim - https://midia-paga-checklist.vercel.app".
    Endereço puro da Mídia Paga = link geral com login. No domínio midia-paga-checklist (mesmo arquivo, outro projeto Vercel) a página vira o Checklist, sem login, qualquer caminho. */
-var CHK=/^midia-paga-checklist/.test(location.hostname)||window.__MPJ_CHK===1;
+var CHK=/^(midia-paga-|jorlan-)?checklist[.-]/.test(location.hostname)||window.__MPJ_CHK===1;
 if(CHK)window.MPJ_MODO='checklist';
 var k=CHK?'todas':(v?HS[sha256(v)]:'todas');
 if(!k){window.LOJA_FIXA=null;window.LOJA_NEG=1;document.documentElement.className+=' loja-neg';
