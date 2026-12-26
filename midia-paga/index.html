@@ -15939,11 +15939,13 @@ function cor(v,id,bom){if(v==null||id==null)return '';var a=v>id;return a===(bom
 function ttl(lb,id,f){return id==null?'Sem meta na planilha':lb+' '+f(id)}
 /* 24/12 11h10 (Zan, print dos cards da Chevrolet: "coloca os percentuais tbm da meta batida acima ou abaixo por exemplo ali em leads se coloca do lado quantos % acima tipo (450%)... quantos % abaixo"):
    ao lado de cada número, entre parênteses, a diferença contra o ideal: real ÷ ideal − 1, com sinal (+ acima, − abaixo), na mesma cor do número. Sem ideal = sem %.
-   Para caber ao lado no card estreito (4 Chevrolets na mesma linha), o nome da linha (Investimento, Leads, CPL) passou para cima dos dois números. Backup: plj_antes_pct_ideal_24-12.js */
+   Para caber ao lado no card estreito (4 Chevrolets na mesma linha), o nome da linha (Investimento, Leads, CPL) passou para cima dos dois números. Backup: plj_antes_pct_ideal_24-12.js
+   26/12 11h13 (Zan, print dos cards da Chevrolet: "coloca acima na parte da Meta de cada loja as palavras Investimento, Lead e CPL igual vc fez com o Google.. tudo tem q ser o mais óbvio possível"):
+   o nome da linha aparece nas DUAS colunas, em cima do número do Google e em cima do número do Meta (antes era uma célula só, que ficava sobre o Google). Backup: plj_antes_rotulo_meta_26-12.js */
 function pc(v,id){if(v==null||id==null||!(id>0)||!isFinite(v))return '';var p=Math.round((v/id-1)*100);return '<span class="pl-pc">('+(p>0?'+':p<0?'\u2212':'')+nf(Math.abs(p))+'%)</span>'}
 function tab(d){var g=d.google,m=d.meta,R=function(v){return 'R$ '+nf(v)},R2=function(v){return 'R$ '+nf(v,2)},c=function(x){return x.cpl==null?'—':R2(x.cpl)},
   td=function(txt,cls,t,p){var id=t.indexOf(':')>0?t.slice(t.indexOf(':')+1).trim():'';return '<td class="'+cls+'" title="'+E(t)+'"><span class="pl-nv">'+txt+'</span>'+(p?' '+p:'')+'<small class="pl-id">'+(id?'ideal '+E(id.replace(/ leads$/,'')):'sem meta')+'</small></td>'},
-  row=function(lb,cls,a,b){return '<tr class="pl-lb'+cls+'"><th colspan="2" scope="rowgroup">'+lb+'</th></tr><tr class="pl-vr'+cls+'">'+a+b+'</tr>'},L=function(v){return nf(v)+' leads'},I='Ideal até hoje pela planilha:';
+  row=function(lb,cls,a,b){return '<tr class="pl-lb'+cls+'"><th scope="col">'+lb+'</th><th scope="col">'+lb+'</th></tr><tr class="pl-vr'+cls+'">'+a+b+'</tr>'},L=function(v){return nf(v)+' leads'},I='Ideal até hoje pela planilha:';
  return '<table class="pl-t"><thead><tr><th scope="col">Google</th><th scope="col">Meta</th></tr></thead><tbody>'
  +row('Investimento','',td(R(g.inv),cor(g.inv,g.ii,'abaixo'),ttl(I,g.ii,R),pc(g.inv,g.ii)),td(R(m.inv),cor(m.inv,m.ii,'abaixo'),ttl(I,m.ii,R),pc(m.inv,m.ii)))
  +row('Leads','',td(nf(g.l),cor(g.l,g.il,'acima'),ttl(I,g.il,L),pc(g.l,g.il)),td(nf(m.l),cor(m.l,m.il,'acima'),ttl(I,m.il,L),pc(m.l,m.il)))
