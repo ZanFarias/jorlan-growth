@@ -19,6 +19,8 @@ var HS={"bbbc710f5a487f4f7ed9812b25cb8a807ba553ddb0b733ec0d1633ab6a6df362":"toda
    Endereço puro da Mídia Paga = link geral com login. No domínio midia-paga-checklist (mesmo arquivo, outro projeto Vercel) a página vira o Checklist, sem login, qualquer caminho. */
 var CHK=/^(midia-paga-|jorlan-)?checklist[.-]/.test(location.hostname)||window.__MPJ_CHK===1;
 if(CHK)window.MPJ_MODO='checklist';
+/* Zan 28/12/2026 ("me dê o link único de nome Jorlan apenas.. suba no vercel"): no endereço jorlan.vercel.app (mesmo arquivo, outro projeto Vercel) a página vira o painel Jorlan unificado: menu A Jorlan + Mídia Paga, Acompanhamento e Tarefas como abas. Mesmo login da Mídia Paga. */
+var UNI=!CHK&&(location.hostname==='jorlan.vercel.app'||window.__MPJ_UNI===1);if(UNI)window.MPJ_UNI=1;
 var k=CHK?'todas':(v?HS[sha256(v)]:'todas');
 if(!k){window.LOJA_FIXA=null;window.LOJA_NEG=1;document.documentElement.className+=' loja-neg';
   var st=document.createElement('style');st.textContent='html.loja-neg body>*{display:none!important}html.loja-neg body::before{content:"Este link foi desativado.";display:block;max-width:520px;margin:18vh auto 0;padding:0 24px;font:600 18px/1.5 Montserrat,system-ui,sans-serif;color:#fff;text-align:center}html.loja-neg,html.loja-neg body{background:#060608}';
@@ -31,7 +33,7 @@ if(window.__MPJ_TESTE!==1&&window.MPJ_MODO!=='checklist'){var LG={"f4f293ba3f95c
   try{ses=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
   if(!(ses&&okH(ses.h)&&Date.now()-ses.t<DIAS*864e5)){
    try{localStorage.removeItem(SK)}catch(e){}
-   window.LOJA_FIXA=null;window.LOJA_NEG=1;document.documentElement.className+=' mp-lg';document.title='Mídia Paga · Entrar';
+   window.LOJA_FIXA=null;window.LOJA_NEG=1;document.documentElement.className+=' mp-lg';document.title=UNI?'Jorlan · Entrar':'Mídia Paga · Entrar';
    var cs=document.createElement('style');cs.textContent='html.mp-lg,html.mp-lg body{background:#060608!important}html.mp-lg body>*:not(#mp-lg){display:none!important}html.mp-lg::after{display:none!important}'+
    '#mp-lg{visibility:visible!important;position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#060608;font-family:Montserrat,system-ui,sans-serif;color:#fff;padding:24px;box-sizing:border-box}'+
    '#mp-lg form{width:100%;max-width:380px;background:#0f0f12;border:1px solid #2a2a2e;border-top:3px solid #d4af37;border-radius:14px;padding:32px 28px;box-sizing:border-box}'+
@@ -41,7 +43,7 @@ if(window.__MPJ_TESTE!==1&&window.MPJ_MODO!=='checklist'){var LG={"f4f293ba3f95c
    '#mp-lg .er{min-height:20px;margin:-4px 0 12px;font-size:13px;color:#ff8a7a}';
    document.head.appendChild(cs);
    var mk=function(){if(document.getElementById('mp-lg'))return;var d=document.createElement('div');d.id='mp-lg';
-    d.innerHTML='<form autocomplete="on"><h1>Mídia Paga Jorlan</h1><p>Entre com o seu e-mail e o código de acesso que você recebeu.</p>'+
+    d.innerHTML='<form autocomplete="on"><h1>'+(UNI?'Jorlan':'Mídia Paga Jorlan')+'</h1><p>Entre com o seu e-mail e o código de acesso que você recebeu.</p>'+
      '<label for="mp-e">E-mail</label><input id="mp-e" type="email" autocomplete="username" required>'+
      '<label for="mp-c">Código de acesso</label><input id="mp-c" type="text" autocomplete="current-password" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX" required>'+
      '<div class="er" id="mp-er"></div><button type="submit">Entrar</button></form>';
@@ -16071,6 +16073,65 @@ document.addEventListener('click',function(){setTimeout(fix,80)},true);
 (function(){
 if(!window.LOJA_OK||window.LOJA_FIXA||window.MPJ_MODO!=='checklist')return;
 var st=document.createElement('style');st.id='v-chk2-css';st.textContent='#p-acomp>.au-w>.au-k,#p-acomp>.au-w>.au-an{display:none!important}';document.head.appendChild(st);
+})();
+</script>
+<script id="v-uni">/* v-uni (Zan 28/12/2026: "unificar o artefato Jorlan com o de mídia paga... menu lateral A Jorlan e embaixo o painel de Mídia Paga... jogue Acompanhamento e Tarefas como abas dentro de mídia paga").
+   Só age no modo embutido (html.emb, iframe do painel Jorlan) ou com window.MPJ_UNI=1 (link Jorlan do Vercel). O menu lateral próprio fica escondido;
+   no topo aparecem 3 abas: Mídia Paga | Acompanhamento | Tarefas. Cada aba clica no item escondido do menu (v-simp, v-acs). Fonte: /mnt/project-files/jorlan/unificar-jorlan-2026-12-28/ */
+(function(){
+var R=document.documentElement;if(!(window.__EMB||window.MPJ_UNI)||window.MPJ_MODO==='checklist')return;R.classList.add('uni');
+var st=document.createElement('style');st.id='v-uni-css';
+st.textContent='#uni-tb{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;border-bottom:1px solid var(--line);min-width:0}'
+ +'#uni-tb button{appearance:none;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:12px 20px 12px;font:inherit;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap}'
+ +'#uni-tb button:hover{color:var(--fg)}#uni-tb button[aria-selected="true"]{color:var(--gold-2);border-bottom-color:var(--gold)}'
+ +'#uni-tb button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}'
+ +'#uni-tb[hidden]{display:none!important}'
+ +'@media (max-width:600px){#uni-tb button{padding:10px 12px;font-size:14px}}';
+document.head.appendChild(st);
+var AB=[['mp','Mídia Paga'],['ac','Acompanhamento'],['ta','Tarefas']];
+function btn(k){if(k==='mp')return document.querySelector('.snav .sn-m[data-g="midia"]');if(k==='ac')return document.querySelector('.snav li.sn-g[data-g="acomp"] .sn-m');return document.querySelector('.snav li.acs-tli button')}
+function cur(){var a=document.getElementById('p-acomp');if(a&&!a.hidden)return R.classList.contains('acs-mt')?'ta':'ac';return 'mp'}
+function upd(){var tb=document.getElementById('uni-tb');if(!tb)return;var q=document.querySelector('#topnav [aria-selected="true"]'),hq=!!(q&&q.dataset.k==='quem');if(tb.hidden!==hq)tb.hidden=hq;var c=cur();tb.querySelectorAll('[data-uni]').forEach(function(b){var s=b.dataset.uni===c;if(b.getAttribute('aria-selected')!==String(s))b.setAttribute('aria-selected',String(s));b.tabIndex=s?0:-1})}
+function init(){var w=document.querySelector('body>.wrap');if(!w||!btn('mp')||!btn('ac'))return false;if(document.getElementById('uni-tb'))return true;
+ var tb=document.createElement('div');tb.id='uni-tb';tb.setAttribute('role','tablist');tb.setAttribute('aria-label','Mídia Paga, Acompanhamento e Tarefas');
+ tb.innerHTML=AB.map(function(a){return '<button type="button" role="tab" data-uni="'+a[0]+'">'+a[1]+'</button>'}).join('');
+ var hd=w.querySelector('header.top');if(hd&&hd.parentNode===w)hd.after(tb);else w.insertBefore(tb,w.firstChild);
+ tb.addEventListener('click',function(e){var b=e.target.closest('[data-uni]');if(!b)return;var x=btn(b.dataset.uni);if(x)x.click();window.scrollTo({top:0});setTimeout(upd,30);setTimeout(upd,300)});
+ tb.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;var bs=[].slice.call(tb.querySelectorAll('button')),i=bs.indexOf(document.activeElement);if(i<0)return;var n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();n.click();e.preventDefault()});
+ new MutationObserver(upd).observe(R,{attributes:true,attributeFilter:['class']});
+ var a=document.getElementById('p-acomp');a&&new MutationObserver(upd).observe(a,{attributes:true,attributeFilter:['hidden']});
+ document.addEventListener('click',function(){setTimeout(upd,40)});upd();return true}
+/* pedido da página principal: {mpx:'uni',k:'mp'|'ac'|'ta'} */
+window.addEventListener('message',function(e){var d=e.data;if(d&&d.mpx==='uni'){var x=btn(d.k);if(x)x.click();setTimeout(upd,30)}});
+if(!init()){var n=0,iv=setInterval(function(){if(init()||++n>120)clearInterval(iv)},250)}
+})();
+</script>
+<script id="v-uni-menu">/* v-uni-menu (Zan 28/12/2026: "me dê o link único de nome Jorlan apenas.. suba no vercel"). Só no link Jorlan do Vercel (window.MPJ_UNI, porta.js pelo endereço).
+   Menu lateral = A Jorlan e, logo abaixo, Mídia Paga. Acompanhamento e Tarefas saem do menu e viram abas dentro da Mídia Paga (bloco v-uni). Mesmo login da Mídia Paga. */
+(function(){
+if(!window.MPJ_UNI||!window.LOJA_OK||window.LOJA_FIXA)return;var R=document.documentElement;R.classList.add('mpj-uni');
+var st=document.createElement('style');st.id='v-uni-menu-css';
+st.textContent='html.mpj-uni .snav li.sn-g[data-g]:not([data-g="midia"]):not([data-g="uq"]),html.mpj-uni .snav li.acs-tli{display:none!important}html.mpj-uni #p-quem:not([hidden]){display:grid!important}html.mpj-uni #qsnav{display:flex!important}';
+document.head.appendChild(st);
+var IC='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>';
+function quem(){var q=document.querySelector('#topnav [aria-selected="true"]');return !!(q&&q.dataset.k==='quem')}
+var busy=0;function fix(){if(busy)return;busy=1;try{
+ var br=document.querySelector('.snav .sn-brand b');if(br&&br.textContent!=='Jorlan')br.textContent='Jorlan';
+ var lg=document.querySelector('.snav .sn-logo');if(lg&&lg.textContent!=='J')lg.textContent='J';
+ if(document.title!=='Jorlan')document.title='Jorlan';
+ var mi=document.querySelector('.snav li.sn-g[data-g="midia"]');if(!mi)return;
+ var li=document.querySelector('.snav li.sn-g[data-g="uq"]');
+ if(!li){li=document.createElement('li');li.className='sn-g';li.dataset.g='uq';li.innerHTML='<button type="button" class="sn-m" title="A Jorlan" aria-current="false">'+IC+'<span class="lb">A Jorlan</span></button>';
+  li.querySelector('button').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(window.show)window.show('sobre');else{var t=document.getElementById('t-quem');if(t)t.click()}window.scrollTo({top:0});R.classList.remove('sn-mob');setTimeout(fix,30)})}
+ if(mi.previousElementSibling!==li)mi.before(li);
+ if(!window.__UQ0){window.__UQ0=1;var t0=document.getElementById('t-quem');if(!quem()){if(window.show)window.show('sobre');else if(t0)t0.click()}}
+ var on=quem(),b=li.querySelector('.sn-m'),mb=mi.querySelector('.sn-m');li.classList.toggle('on',on);if(b.getAttribute('aria-current')!==(on?'page':'false'))b.setAttribute('aria-current',on?'page':'false');
+ if(on){mi.classList.remove('on');if(mb&&mb.getAttribute('aria-current')!=='false')mb.setAttribute('aria-current','false')}
+ var ac=document.getElementById('p-acomp');if(!on&&ac&&!ac.hidden){mi.classList.add('on');if(mb&&mb.getAttribute('aria-current')!=='page')mb.setAttribute('aria-current','page')}
+ var hdr=document.querySelector('header.top');if(hdr){var tw=document.createTreeWalker(hdr,NodeFilter.SHOW_TEXT),tn;while(tn=tw.nextNode()){if(tn.nodeValue.indexOf('Mídia Paga · Grupo Jorlan')>=0)tn.nodeValue=tn.nodeValue.replace('Mídia Paga · Grupo Jorlan','Grupo Jorlan')}}
+ var h1=document.getElementById('title');if(on&&h1&&!/^A Jorlan/.test(h1.textContent))h1.textContent='A Jorlan';
+}catch(e){console.warn('v-uni-menu',e)}finally{busy=0}}
+fix();document.addEventListener('DOMContentLoaded',fix);window.addEventListener('load',fix);setInterval(fix,300);document.addEventListener('click',function(){setTimeout(fix,60)},true);
 })();
 </script>
 </body></html>
