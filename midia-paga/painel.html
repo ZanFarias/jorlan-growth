@@ -27,9 +27,11 @@ if(CHK)window.MPJ_MODO='checklist';
 var EMB=/[?&]emb=1/.test(location.search),PNL=window.__MPJ_PAINEL===1;
 var UNI=!CHK&&(location.hostname==='jorlan.vercel.app'||window.__MPJ_UNI===1||PNL);
 /* trava contra laço: se ESTE arquivo foi servido no endereço /painel.html (a painel.html não está no deploy), não redireciona de novo; liga o painel unificado antigo deste arquivo para o link não ficar em branco */
-var SEMP=!PNL&&/^\/painel\.html$/i.test(location.pathname);
-if(UNI&&!EMB&&SEMP){window.MPJ_UNI=1}
-if(UNI&&!EMB&&!PNL&&!SEMP){try{var gs=document.createElement('style');gs.textContent='html{background:#060608!important}body{display:none!important}';document.head.appendChild(gs)}catch(e){}try{location.replace('/painel.html')}catch(e){location.href='/painel.html'}return}
+/* 28/12/2026 15h42 (Zan: "cadê a estrutura que viemos fazendo até agora?"): a página de cima do link Jorlan VOLTOU a ser o index.html (menu A Jorlan + Mídia Paga, abas no topo, modo claro, botão de celular).
+   Esta painel.html é só o conteúdo das abas da A Jorlan e abre embutida nele (?emb=1, blocos v-ajx de lá e v-ajg daqui). Aberta sozinha, volta para a página de cima. */
+if(PNL&&!EMB){try{var gs=document.createElement('style');gs.textContent='html{background:#060608!important}body{display:none!important}';document.head.appendChild(gs)}catch(e){}try{location.replace('/')}catch(e){location.href='/'}return}
+if(PNL&&EMB){try{var re=document.documentElement;re.classList.add('emb','ajg');var tm=null;try{tm=localStorage.getItem('mpj-tema2')}catch(e){}if(tm!=='')re.setAttribute('data-mode','light')}catch(e){}}
+if(UNI&&!PNL&&!EMB){window.MPJ_UNI=1}
 var k=CHK?'todas':(v?HS[sha256(v)]:'todas');
 if(!k){window.LOJA_FIXA=null;window.LOJA_NEG=1;document.documentElement.className+=' loja-neg';
   var st=document.createElement('style');st.textContent='html.loja-neg body>*{display:none!important}html.loja-neg body::before{content:"Este link foi desativado.";display:block;max-width:520px;margin:18vh auto 0;padding:0 24px;font:600 18px/1.5 Montserrat,system-ui,sans-serif;color:#fff;text-align:center}html.loja-neg,html.loja-neg body{background:#060608}';
@@ -67,7 +69,7 @@ if(window.__MPJ_TESTE!==1&&window.MPJ_MODO!=='checklist'){var LG={"f4f293ba3f95c
   window.MPJ_USUARIO=nmH(ses.h)}
 window.LOJA_FIXA=k==='todas'?'':k;window.LOJA_OK=1;
 /* Zan 11/12 17h35: endereço limpo, sem #aba aparecendo. A página continua trocando de aba, só não escreve no endereço. */
-try{var BS=PNL?'/':'';/* na painel.html o endereço fica só https://jorlan.vercel.app */var lp=function(u){return(typeof u==='string'&&u.charAt(0)==='#')?(BS||location.pathname+location.search):u};
+try{var BS='';/* na painel.html o endereço fica só https://jorlan.vercel.app */var lp=function(u){return(typeof u==='string'&&u.charAt(0)==='#')?(BS||location.pathname+location.search):u};
  ['replaceState','pushState'].forEach(function(m){var o=history[m];history[m]=function(s,t,u){return o.call(history,s,t,lp(u))}});
  var cl=function(){if(location.hash||(BS&&location.pathname!==BS))try{history.replaceState(null,'',BS||location.pathname+location.search)}catch(e){}};
  window.addEventListener('hashchange',function(){setTimeout(cl,50)});window.addEventListener('load',function(){setTimeout(cl,50)});}catch(e){}
@@ -7793,6 +7795,160 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')fecha();else if((e.k
 let rt=0;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>render(),150)});
 const P0=document.getElementById('p-lojas');if(P0)new MutationObserver(()=>render()).observe(P0,{attributes:true,attributeFilter:['hidden']});
 setTimeout(()=>render(),0);
+})();
+</script>
+<style id="v-ajg-css">/* v-ajg (Zan 28/12/2026 15h42: "cadê a estrutura que viemos fazendo até agora?"): esta página (painel.html) é só o CONTEÚDO das abas da A Jorlan.
+   Ela abre embutida (?emb=1) dentro da página do link Jorlan, que voltou a ser a de antes (menu A Jorlan + Mídia Paga, abas no topo, modo claro, botão de celular).
+   Aqui some tudo o que é moldura: menu lateral, cabeçalho, rodapé. Código em /mnt/project-files/jorlan/a-jorlan-ajustes-2026-12-28/ (ajg.css, ajg.js). */
+html.ajg,html.ajg body{background:transparent!important}
+html.ajg body{padding-left:0!important;margin:0!important;overflow:hidden!important;min-height:0!important}
+html.ajg{overflow:hidden!important}
+html.ajg .snav,html.ajg .sn-bk,html.ajg .sn-open,html.ajg header.top,html.ajg #foot,html.ajg footer,html.ajg #empty{display:none!important}
+html.ajg .wrap{width:var(--ajg-w,100%)!important;max-width:none!important;margin:0 0 0 var(--ajg-l,0px)!important;padding:0!important;min-height:0!important;box-sizing:border-box}
+html.ajg:not(.ajg-f) #hdr-g{display:none!important}
+html.ajg #p-mpx,html.ajg #p-time,html.ajg #p-rotinas{display:none!important}
+/* ficha do carro: abre na parte da tela que a pessoa está vendo, não no meio da página inteira */
+html.ajg.pm-on,html.ajg.pm-on body{overflow:hidden!important}
+html.ajg #pq-modal{position:absolute!important;inset:auto!important;left:var(--ajg-l,0px)!important;width:var(--ajg-w,100%)!important;top:var(--ajg-vt,0px)!important;height:var(--ajg-vh,100vh)!important;box-sizing:border-box!important}
+html.ajg #pq-modal .pm-p{max-height:calc(var(--ajg-vh,100vh) - 48px)!important}
+@media (max-width:700px){html.ajg #pq-modal .pm-p{max-height:var(--ajg-vh,100vh)!important;height:var(--ajg-vh,100vh)!important}}
+html.ajg[data-mode="light"] .pdfx-h{color:#131311!important}
+/* v-ajg fim */
+</style>
+<style id="v-lt">/* v170 modo claro: complementos do lt.js */
+html[data-mode="light"],html[data-mode="light"] body{background:#f4f3ef}
+html[data-mode="light"] body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+html[data-mode="light"] b,html[data-mode="light"] strong{font-weight:600}
+html[data-mode="light"] .kpi,html[data-mode="light"] .dy-lc,html[data-mode="light"] .dy-bc,html[data-mode="light"] .pe-c,html[data-mode="light"] .pe-lc,html[data-mode="light"] .dy-f{box-shadow:0 1px 2px rgba(20,20,35,.05),0 2px 8px rgba(20,20,35,.04)}
+</style>
+<style id="v-ajg-lt">/* regras do modo claro copiadas da página da Mídia Paga (28/12/2026) */
+html[data-mode="light"]:not(.v-ok) { background: rgb(244, 243, 239); }
+html[data-mode="light"]:not(.v-ok)::after { color: rgb(111, 82, 0); }
+html[data-mode="light"] #vs-lj .pl-dot { background-image: linear-gradient(135deg, rgb(255, 226, 122), rgb(201, 151, 28)) !important; }
+html[data-mode="light"] #vs-lj .pl-p2 .pl-dot, html[data-mode="light"] #vs-lj .pl-dot.p2 { background-image: linear-gradient(135deg, rgb(244, 246, 248), rgb(154, 163, 173)) !important; }
+html[data-mode="light"] #vs-lj .pl-p3 .pl-dot, html[data-mode="light"] #vs-lj .pl-dot.p3 { background-image: linear-gradient(135deg, rgb(240, 176, 122), rgb(168, 96, 42)) !important; }
+html[data-mode="light"] .pl-card.pl-win { background: linear-gradient(rgb(255, 255, 255), rgb(255, 255, 255)) padding-box, linear-gradient(135deg, rgb(243, 207, 85), rgb(184, 134, 11)) border-box !important; }
+html[data-mode="light"] .pl-card.pl-p2 { background: linear-gradient(rgb(255, 255, 255), rgb(255, 255, 255)) padding-box, linear-gradient(135deg, rgb(213, 218, 224), rgb(125, 135, 147)) border-box !important; }
+html[data-mode="light"] .pl-card.pl-p3 { background: linear-gradient(rgb(255, 255, 255), rgb(255, 255, 255)) padding-box, linear-gradient(135deg, rgb(232, 160, 106), rgb(154, 85, 34)) border-box !important; }
+html[data-mode="light"] .pl-wt { color: rgb(138, 106, 0) !important; }
+html[data-mode="light"] .pl-p2 .pl-wt { color: rgb(95, 104, 115) !important; }
+html[data-mode="light"] .pl-p3 .pl-wt { color: rgb(143, 79, 31) !important; }
+html[data-mode="light"] #vs-sg .zr-i div.ok, html[data-mode="light"] #vs-sg .zr-st.ok, html[data-mode="light"] #vs-sg .zr-lh em.ok { color: rgb(21, 128, 61) !important; }
+html[data-mode="light"] #vs-sg .zr-i div.no, html[data-mode="light"] #vs-sg .zr-st.no, html[data-mode="light"] #vs-sg .zr-lh em.no { color: rgb(185, 28, 28) !important; }
+html[data-mode="light"] #vs-sg .zr-c.ok { border-color: rgb(22, 163, 74) !important; }
+html[data-mode="light"] #vs-sg .zr-c.no { border-color: rgb(220, 38, 38) !important; }
+html[data-mode="light"] #vs-sg .zr-d.ok { background: rgb(22, 163, 74) !important; }
+html[data-mode="light"] #vs-sg .zr-d.no { background: rgb(220, 38, 38) !important; }
+html[data-mode="light"] body { font-weight: 500; }
+html[data-mode="light"] { --gold: #6f5200; --gold-2: #6f5200; --gold-soft: rgba(154,116,8,.12); }
+html[data-mode="light"] * { text-shadow: none !important; }
+html[data-mode="light"] [stroke="#d4af37"], html[data-mode="light"] [stroke="#f0cf6a"] { stroke: rgb(154, 116, 8); }
+html[data-mode="light"] [stroke^="rgba(212,175,55"] { stroke: rgba(154, 116, 8, 0.75); }
+html[data-mode="light"] [fill="#d4af37"], html[data-mode="light"] [fill="#f0cf6a"], html[data-mode="light"] [fill="#d9c382"] { fill: rgb(154, 116, 8); }
+html[data-mode="light"] svg [style*="drop-shadow"], html[data-mode="light"] svg path, html[data-mode="light"] svg circle { filter: none; }
+html[data-mode="light"] .emb-f { filter: none !important; }
+html[data-mode="light"], html[data-mode="light"] body { background: rgb(244, 243, 239); }
+html[data-mode="light"] body { -webkit-font-smoothing: antialiased; }
+html[data-mode="light"] b, html[data-mode="light"] strong { font-weight: 600; }
+html[data-mode="light"] .kpi, html[data-mode="light"] .dy-lc, html[data-mode="light"] .dy-bc, html[data-mode="light"] .pe-c, html[data-mode="light"] .pe-lc, html[data-mode="light"] .dy-f { box-shadow: rgba(20, 20, 35, 0.05) 0px 1px 2px, rgba(20, 20, 35, 0.04) 0px 2px 8px; }
+html[data-mode="light"] .wp-c .wp-p, html[data-mode="light"] .wp-c .wp-a, html[data-mode="light"] .wp-b .wp-big, html[data-mode="light"] .wp-b h4 { color: rgb(138, 109, 31); }
+html[data-mode="light"] .vx-per { color: var(--muted); }
+html[data-mode="light"] .vx-st { color: var(--muted); }
+html[data-mode="light"] .vx-lg span { color: var(--muted); }
+html[data-mode="light"] .vx-sph small, html[data-mode="light"] .vx-spf { color: var(--muted); }
+html[data-mode="light"] .vx-chk small { color: var(--muted); }
+html[data-mode="light"] .vx-pdv small { color: var(--muted); }
+html[data-mode="light"] .vx-pjx small { color: var(--muted); }
+</style>
+<script id="v-lt-js">/* v170 modo claro de verdade (Zan 19/11: "a fonte preta bold fica muito espessa... melhore e harmonize mais.. nele todo").
+   Antes o modo claro era um invert do escuro (cards cinza no fundo branco e texto preto em 800).
+   Agora, com html[data-mode="light"], cada cor de CSS, de estilo inline e de SVG é trocada por uma paleta clara:
+   fundo off-white, cards brancos com sombra suave, texto cinza-escuro, dourado e verde/vermelho escuros para contraste,
+   e pesos de fonte menores (800 e 700 viram 600). Ao voltar ao escuro, tudo volta ao original. */
+(function(){
+if(window.__LT)return;window.__LT=1;
+const R=document.documentElement,D=document;
+const CP=/#[0-9a-fA-F]{8}\b|#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3,4}\b|rgba?\([^)]*\)|\b(?:white|black)\b/g;
+function parse(c){c=c.trim();if(c==='white')return [255,255,255,1];if(c==='black')return [0,0,0,1];
+ if(c[0]==='#'){let h=c.slice(1);if(h.length<=4)h=h.split('').map(x=>x+x).join('');const n=parseInt(h.slice(0,6),16);return [n>>16&255,n>>8&255,n&255,h.length===8?parseInt(h.slice(6),16)/255:1]}
+ const m=c.match(/rgba?\(([^)]*)\)/);if(!m)return null;const p=m[1].split(/[\s,\/]+/).filter(Boolean);if(p.length<3)return null;
+ const v=p.slice(0,3).map(x=>x.endsWith('%')?parseFloat(x)*2.55:parseFloat(x));let a=p[3]==null?1:(p[3].endsWith('%')?parseFloat(p[3])/100:parseFloat(p[3]));if(v.some(isNaN)||isNaN(a))return null;return [v[0],v[1],v[2],a]}
+function toHsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return [h,s,l]}
+function fromHsl(h,s,l){const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return [f(0)*255,f(8)*255,f(4)*255]}
+const out=(r,g,b,a)=>{r=Math.round(r);g=Math.round(g);b=Math.round(b);return a>=0.999?'#'+[r,g,b].map(x=>Math.max(0,Math.min(255,x)).toString(16).padStart(2,'0')).join(''):`rgba(${r},${g},${b},${+a.toFixed(3)})`};
+const gray=(v,a)=>out(v*255,v*255,v*255-2,a==null?1:a);
+/* tons escuros por família de cor, para texto e traço */
+function deep(h,s,l){let L=l,S=Math.min(s,.8);
+ if(h>=25&&h<70)L=Math.min(l,.26);          /* dourado */
+ else if(h>=70&&h<200)L=Math.min(l,.26);    /* verde */
+ else if(h>=200&&h<290)L=Math.min(l,.36);   /* azul e roxo */
+ else{L=Math.min(l,.38);S=Math.min(s,.68)}  /* vermelho, laranja e rosa */
+ return fromHsl(h,S,L)}
+function map(c,k){const p=parse(c);if(!p)return c;const [r,g,b,a]=p;if(a===0)return c;const [h,s,l]=toHsl(r,g,b),ch=s>.22&&Math.max(r,g,b)-Math.min(r,g,b)>24;
+ if(ch){if(k==='bg'&&a>=0.999&&l>.2){const x=deep(h,s,Math.min(l,.46));return out(x[0],x[1],x[2],1)}
+  if(k==='sh')return out(...deep(h,s,l),Math.min(a,.18));const x=deep(h,s,l);return out(x[0],x[1],x[2],a)}
+ if(k==='bg'){if(a<0.999)return l>.5?out(30,30,40,Math.min(a*.55,.12)):out(20,20,30,Math.min(a*.22,.18));
+  if(l<.035)return '#f4f3ef';if(l<.13)return '#ffffff';if(l<.3)return gray(1-(l-.13)*.35);return gray(Math.max(.17,1-l))}
+ if(k==='sh')return l>.5?out(30,30,40,Math.min(a*.3,.08)):out(20,20,35,Math.min(a*.16,.09));
+ if(k==='bd'){if(a<0.999)return l>.5?out(25,25,35,Math.min(a*.5,.16)):out(25,25,35,Math.min(a*.2,.1));if(l>.5)return gray(.2+(1-l)*.6);return gray(1-l*.5)}
+ /* texto */
+ if(a<0.999)return l>.5?out(28,28,30,Math.max(a,.94)):out(255,255,255,a);/*v-cz 14/12*/
+ if(l>.5)return gray(.06+(1-l)*.3);if(l>=.2)return gray(.23);return gray(Math.max(.9,1-l))}
+const repl=(v,k)=>v.replace(CP,m=>map(m,k));
+const P={color:'fg','-webkit-text-fill-color':'fg','caret-color':'fg','text-decoration-color':'fg',background:'bg','background-color':'bg','background-image':'bg',
+ 'border-color':'bd','border-top-color':'bd','border-right-color':'bd','border-bottom-color':'bd','border-left-color':'bd','outline-color':'bd','column-rule-color':'bd','accent-color':'fg',
+ 'box-shadow':'sh',fill:'fl',stroke:'st','stop-color':'fl','flood-color':'fg','lighting-color':'fg'};
+function kindOf(p,v){if(p.startsWith('--')){return /bg|card|panel|surface|fundo|track/.test(p)?'bg':/line|border|bd|rule/.test(p)?'bd':/soft|glow|tint/.test(p)?'bg':'fg'}
+ let k=P[p];if(!k){if(/^border(-(top|right|bottom|left))?$|^outline$/.test(p))return 'bd';return null}
+ if(k==='fl'||k==='st'){const m=v.match(CP);const c=m&&parse(m[0]);if(!c)return k==='fl'?'fg':'bd';const [h,s,l]=toHsl(c[0],c[1],c[2]);const ch=s>.22;return ch||l>.5?'fg':(k==='fl'?'bg':'bd')}return k}
+const W={'900':'600','800':'600','700':'600','bold':'600','bolder':'600','400':'500','normal':'500','300':'500'};
+let saved=[],busy=false,on=false;
+function doStyle(st,skipColor){const ch=[];for(let i=0;i<st.length;i++){const p=st[i],v=st.getPropertyValue(p);if(!v)continue;
+  if(p==='font-weight'){const w=W[v.trim()];if(w)ch.push([p,w]);continue}
+  if(p==='opacity'){const o=parseFloat(v);if(o>=.5&&o<1)ch.push([p,'1']);continue}
+  if(skipColor)continue;const k=kindOf(p,v);if(!k)continue;if(!/#|rgb|white|black/.test(v))continue;const nv=repl(v,k);if(nv!==v)ch.push([p,nv])}
+ ch.forEach(([p,nv])=>{const pr=st.getPropertyPriority(p);saved.push([st,p,st.getPropertyValue(p),pr]);st.setProperty(p,nv,pr)})}
+function doRules(rs){for(const r of rs){try{if(r.cssRules&&!r.style)doRules(r.cssRules);else if(r.style){const sel=r.selectorText||'';doStyle(r.style,/data-mode="?light/.test(sel));if(r.cssRules&&r.cssRules.length)doRules(r.cssRules)}}catch(e){}}}
+let doneSheets=new WeakSet();
+function doSheets(){for(const s of D.styleSheets){if(doneSheets.has(s))continue;try{doRules(s.cssRules);doneSheets.add(s)}catch(e){}}}
+const AT=['fill','stroke','stop-color'];
+function doEl(el){if(el.__lt)return;el.__lt=1;if(el.classList&&el.classList.contains('ljd-b'))return;if(el.style&&el.style.length){const before=el.getAttribute('style');doStyle(el.style,false);if(el.getAttribute('style')!==before)saved.push([el,'@style',before])}
+ AT.forEach(a=>{const v=el.getAttribute&&el.getAttribute(a);if(!v||!/#|rgb|white|black/.test(v))return;const k=kindOf(a,v),nv=repl(v,k);if(nv!==v){saved.push([el,'@'+a,v]);el.setAttribute(a,nv)}})}
+function doTree(n){if(n.nodeType!==1)return;if(n.matches&&n.matches('[style],[fill],[stroke],[stop-color]'))doEl(n);n.querySelectorAll&&n.querySelectorAll('[style],[fill],[stroke],[stop-color]').forEach(doEl)}
+/* seletor de loja próprio (ljd): o botão copia o estilo calculado do select; recopia depois de trocar o tema */
+const LJC=['color','backgroundColor','backgroundImage','borderTop','borderRight','borderBottom','borderLeft'];
+function ljd(){D.querySelectorAll('.ljd').forEach(w=>{const s=w.querySelector('select'),b=w.querySelector('.ljd-b');if(!s||!b)return;const cs=getComputedStyle(s);LJC.forEach(k=>{b.style[k]=cs[k]})})}
+function apply(){busy=true;try{doSheets();doTree(D.documentElement);ljd()}finally{busy=false;mo.takeRecords()}}
+function undo(){busy=true;try{for(let i=saved.length-1;i>=0;i--){const s=saved[i];try{if(typeof s[1]==='string'&&s[1][0]==='@'){const a=s[1].slice(1);if(a==='style'){if(s[2]==null)s[0].removeAttribute('style');else s[0].setAttribute('style',s[2])}else s[0].setAttribute(a,s[2])}else s[0].setProperty(s[1],s[2],s[3])}catch(e){}}
+ saved=[];doneSheets=new WeakSet();D.querySelectorAll('*').forEach(e=>{e.__lt=0});ljd()}finally{busy=false;mo.takeRecords()}}
+const mo=new MutationObserver(ms=>{if(busy||!on)return;busy=true;let sh=false;try{for(const m of ms){if(m.type==='attributes'){if(m.target.__lt&&m.attributeName!=='style'&&!AT.includes(m.attributeName))continue;m.target.__lt=0;doEl(m.target)}else m.addedNodes.forEach(n=>{if(n.nodeName==='STYLE'||n.nodeName==='LINK')sh=true;doTree(n);if(n.querySelector&&n.querySelector('style'))sh=true})}if(sh)doSheets()}finally{busy=false;mo.takeRecords()}});
+function sync(){const l=R.getAttribute('data-mode')==='light';if(l===on)return;on=l;if(l)apply();else undo()}
+function start(){mo.observe(D.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['style','fill','stroke','stop-color']});new MutationObserver(sync).observe(R,{attributes:true,attributeFilter:['data-mode']});sync()}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',start);else start();
+window.LT={apply,undo,map};
+})();
+</script>
+<script id="v-ajg">/* v-ajg (Zan 28/12/2026): conversa com a página do link Jorlan, que mostra esta aqui dentro das abas da A Jorlan (bloco v-ajx de lá).
+   Recebe: aba, modo claro ou escuro, largura da coluna e a parte da tela que está visível. Envia: altura do conteúdo e se a ficha do carro está aberta. */
+(function(){
+var R=document.documentElement;if(!R.classList.contains('ajg')||window.__AJG)return;window.__AJG=1;
+var OK=['sobre','lojas','negocios','publico','concorrencia'],FIL={lojas:1,publico:1},cur='',last=0,lk=null;
+function post(m){m.ajg=1;try{parent.postMessage(m,'*')}catch(e){}}
+function hh(){var w=document.querySelector('.wrap');if(!w)return;var h=Math.ceil(w.getBoundingClientRect().height);if(h>0&&h!==last){last=h;post({h:h})}}
+function clr(){for(var i=0;i<6;i++){var s=[].slice.call(document.querySelectorAll('#hdr-g select[data-jf]')).filter(function(x){return x.value})[0];if(!s)break;s.value='';s.dispatchEvent(new Event('change',{bubbles:true}))}}
+function go(k){if(OK.indexOf(k)<0)k='sobre';R.classList.toggle('ajg-f',!!FIL[k]);if(k!==cur){cur=k;try{if(!FIL[k])clr()}catch(e){}try{window.show(k)}catch(e){console.warn('v-ajg',e)}}
+ setTimeout(hh,0);setTimeout(hh,250);setTimeout(hh,900)}
+window.addEventListener('message',function(e){if(e.source!==window.parent||e.source===window)return;var d=e.data||{};if(!d.ajh)return;
+ if(d.w){R.style.setProperty('--ajg-w',d.w+'px');R.style.setProperty('--ajg-l',(d.l||0)+'px')}
+ if('mode' in d){if(d.mode==='light'){if(R.getAttribute('data-mode')!=='light')R.setAttribute('data-mode','light')}else if(R.hasAttribute('data-mode'))R.removeAttribute('data-mode')}
+ if(d.view){R.style.setProperty('--ajg-vt',d.view.t+'px');R.style.setProperty('--ajg-vh',d.view.h+'px')}
+ if(d.tab)go(d.tab);
+ hh()});
+try{new ResizeObserver(hh).observe(document.querySelector('.wrap'))}catch(e){}
+setInterval(hh,600);
+new MutationObserver(function(){var on=R.classList.contains('pm-on');if(on!==lk){lk=on;post({lock:on?1:0})}}).observe(R,{attributes:true,attributeFilter:['class']});
+function rdy(){post({ready:1})}
+if(document.readyState==='complete')rdy();else window.addEventListener('load',rdy);rdy();
 })();
 </script>
 </body></html>
