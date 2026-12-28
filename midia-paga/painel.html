@@ -1762,6 +1762,34 @@ header.top .crumb .crumb-d{color:var(--gold-2)}
 #lj-carros-s{margin-top:18px}
 #lj-carros .pq-wrap{gap:12px!important}
 /* v-aj2812 fim */
+/* v-grade2812 (Zan 28/12/2026 15h27: "nunca pode haver essa quebra / desalinhamento dos cards.. ajuste isso"): em toda grade de cards da A Jorlan o número de colunas fecha com o número de cards (nunca sobra buraco no fim) e as linhas da mesma grade têm a mesma altura. Vale para grade nova também. */
+:is(#p-sobre,#p-lojas,#p-negocios,#p-publico,#p-concorrencia) :is(.row,.grp,.lx-g){grid-auto-rows:1fr}
+/* 4 cards: 4 numa linha; tela menor 2 x 2 */
+:is(#p-sobre,#p-lojas,#p-negocios,#p-publico,#p-concorrencia) .row:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+/* 5 cards: 5 numa linha; tela menor 2 por linha e o último ocupa a linha inteira */
+:is(#p-sobre,#p-lojas,#p-negocios,#p-publico,#p-concorrencia) :is(.row,.lx-g):has(>:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}
+/* 3 cards: 3 numa linha; tela menor um por linha */
+:is(#p-sobre,#p-lojas,#p-negocios,#p-publico,#p-concorrencia) :is(.row,.grp):has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1180px){
+ :is(#p-sobre,#p-lojas,#p-negocios,#p-publico,#p-concorrencia) .row:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ :is(#p-sobre,#p-lojas,#p-negocios,#p-publico,#p-concorrencia) .row:has(>:nth-child(5):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ :is(#p-sobre,#p-lojas,#p-negocios,#p-publico,#p-concorrencia) .row:has(>:nth-child(5):last-child)>:last-child{grid-column:1/-1}
+ :is(#p-sobre,#p-lojas,#p-negocios,#p-publico,#p-concorrencia) :is(.row,.grp):has(>:nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}
+}
+/* Negócios: os 5 quadros de cada linha. 5 numa linha só em tela larga; depois 2 por linha com o último inteiro; no celular um por linha */
+@media (max-width:1320px){
+ #p-negocios .lx-g:has(>:nth-child(5):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #p-negocios .lx-g:has(>:nth-child(5):last-child)>:last-child{grid-column:1/-1}
+}
+@media (max-width:640px){
+ #p-negocios .lx-g:has(>:nth-child(5):last-child){grid-template-columns:minmax(0,1fr)}
+ #p-negocios .lx-g:has(>:nth-child(5):last-child)>:last-child{grid-column:auto}
+}
+/* dentro do quadro o título fica em cima e o texto logo abaixo, mesmo quando o quadro estica para igualar a altura */
+#p-negocios .lx-g>div{align-content:start}
+/* Público: 2 briefings por linha; com número ímpar de lojas o último ocupa a linha inteira */
+#p-publico .pbf-g>.pbf-c:last-child:nth-child(odd){grid-column:1/-1}
+/* v-grade2812 fim */
 </style>
 
 <div class="wrap">
@@ -1898,7 +1926,7 @@ const dvH=s=>{s=String(s);const m=s[0];if(m!=='\uE0A1'&&m!=='\uE0A2')return esc(
 const kpi=k=>`<div class="kpi${k.hl?' hl':''}${k.pend?' pend':''}${k.goal&&k.goal.st&&!k.hl?' st-'+k.goal.st:''}"><span class="lbl"><span>${esc(k.l)}</span>${q(k.t)}</span><span class="num">${esc(k.v)}</span>${k.s?`<span class="sub">${dvH(k.s)}</span>`:''}${k.s2?`<span class="sub">${dvH(k.s2)}</span>`:''}${k.sp?`<div class="sp" style="--n:${k.sp.length}">${k.sp.map(([a,b,c])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b>${c?`<small>${esc(c)}</small>`:''}</div>`).join('')}</div>`:''}${k.pend?`<span class="badge">${esc(k.pend)}</span>`:''}${k.goal?`<span class="gl ${k.goal.st}"><i></i><span>${esc(k.goal.txt)}</span></span>`:''}</div>`;
 const row=(ks,cls='')=>`<div class="row ${cls}">${ks.map(kpi).join('')}</div>`;
 const secI=(h,f)=>{const r=/<details class="sec"( open)?><summary>/g;r.lastIndex=f;const m=r.exec(h);return m?m.index:-1};/* v117 (Zan, 07/11/2026): REGRA DO APP: todo tópico principal começa recolhido */
-const sec=(title,hint,tip,body,open=false)=>/^(Linha do tempo|Placar Jorlan x concorrentes)$/.test(title)?`<section class="sec fix"><div class="fix-h"><h2>${esc(title)}</h2>${q(tip,true)}${hint?`<span class="hint">· ${esc(hint)}</span>`:''}</div><div class="sec-body">${body}</div></section>`/* Zan 28/12/2026: Linha do tempo e Placar SEMPRE ABERTOS, sem seta; não voltar a retrátil */:/^(Resumo do ano|Melhores posts$|Melhores criativos$|Melhores anúncios$|4 melhores |Estoque$|Estoque por modelo$|Verba do mês por conta$|Funil de conversão$)/.test(title)?`<section class="sec fix"><div class="fix-h"><h2>${esc(title)}</h2>${q(tip,true)}</div><div class="sec-body">${body}</div></section>`:`<details class="sec"${open?' open':''}><summary>${CHEV}<h2>${esc(title)}</h2>${q(tip,true)}${hint?`<span class="hint">· ${esc(hint)}</span>`:''}</summary><div class="sec-body">${body}</div></details>`;
+const sec=(title,hint,tip,body,open=false)=>/^(Linha do tempo|Placar Jorlan x concorrentes|Modelos por categoria em cada praça)$/.test(title)?`<section class="sec fix"><div class="fix-h"><h2>${esc(title)}</h2>${q(tip,true)}${hint?`<span class="hint">· ${esc(hint)}</span>`:''}</div><div class="sec-body">${body}</div></section>`/* Zan 28/12/2026: Linha do tempo e Placar SEMPRE ABERTOS, sem seta; não voltar a retrátil */:/^(Resumo do ano|Melhores posts$|Melhores criativos$|Melhores anúncios$|4 melhores |Estoque$|Estoque por modelo$|Verba do mês por conta$|Funil de conversão$)/.test(title)?`<section class="sec fix"><div class="fix-h"><h2>${esc(title)}</h2>${q(tip,true)}</div><div class="sec-body">${body}</div></section>`:`<details class="sec"${open?' open':''}><summary>${CHEV}<h2>${esc(title)}</h2>${q(tip,true)}${hint?`<span class="hint">· ${esc(hint)}</span>`:''}</summary><div class="sec-body">${body}</div></details>`;
 const camp=(c,open)=>`<details class="camp"${open?' open':''}><summary><span class="cn">${esc(c.name)}${c.tip?q(c.tip,true):''}</span><span class="cm">${c.meta.map(([k,v,g])=>`<span>${esc(k)} <b${g?' class="g"':''}>${esc(v)}</b></span>`).join('')}</span></summary>${c.cards?`<div class="cards">${c.cards}</div>`:c.rows.length?`<ul>${c.rows.map(r=>`<li${r[2]?' class="bad"':''}><span>${esc(r[0])}</span><span>${esc(r[1])}</span></li>`).join('')}</ul>`:`<div class="none">Nenhuma campanha destacada nesta conta no período.</div>`}</details>`;
 const tbl=(cols,rows)=>`<div class="tablewrap"><table><thead><tr>${cols.map(c=>`<th${c.n?' class="n"':''}>${esc(c.h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,i)=>`<td class="${cols[i].n?'n':''}${cols[i].c?' '+cols[i].c:''}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const table=(title,tip,cols,rows)=>`<div class="sec-body"><h3 class="tbl-title">${esc(title)}${q(tip,true)}</h3>${tbl(cols,rows)}</div>`;
@@ -7558,7 +7586,7 @@ function produtos(){const P=document.getElementById('lj-prod')||document.getElem
   kpiSet(ks[3],lj,PRA.filter(([p])=>prs[p]).map(([p])=>PNC[p]+' '+prs[p]).join(' · '));
   kpiSet(ks[4],Object.keys(prs).filter(p=>prs[p]).length,lista(PRA.filter(([p])=>prs[p]).map(([p])=>PN(p))))}}
  /* Modelos por categoria em cada praça */
- P.querySelectorAll('details.sec').forEach(d=>{const h=d.querySelector('summary h2');if(!h||h.textContent!=='Modelos por categoria em cada praça')return;const tw=d.querySelector('.sec-body>.tablewrap');if(!tw)return;
+ P.querySelectorAll('details.sec,section.sec').forEach(d=>{const h=d.querySelector(':scope>summary h2,:scope>.fix-h h2');if(!h||h.textContent!=='Modelos por categoria em cada praça')return;const tw=d.querySelector('.sec-body>.tablewrap');if(!tw)return;
   if(!window.__jfcCap0)window.__jfcCap0=tw.outerHTML;const want=act()?capF(PB,PRA,naPraca,ok):window.__jfcCap0;if(tw.dataset.js!==s){const t=document.createElement('div');t.innerHTML=want;const nt=t.firstElementChild;nt.dataset.js=s;tw.replaceWith(nt)}})}
 function capF(PB,PRA,naPraca,ok){const CAT=G('CAT'),tbl=G('tbl'),esc=G('esc');
  return tbl([{h:'Categoria'},...PRA.map(([,n])=>({h:n.split(' · ')[0],n:1})),{h:'Marcas que têm',c:'why'}],
