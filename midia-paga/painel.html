@@ -21,14 +21,12 @@ var HS={"bbbc710f5a487f4f7ed9812b25cb8a807ba553ddb0b733ec0d1633ab6a6df362":"toda
 var CHK=/^(midia-paga-|jorlan-)?checklist[.-]/.test(location.hostname)||window.__MPJ_CHK===1;
 if(CHK)window.MPJ_MODO='checklist';
 /* Zan 28/12/2026 ("me dê o link único de nome Jorlan apenas.. suba no vercel"): no endereço jorlan.vercel.app (mesmo arquivo, outro projeto Vercel) a página vira o painel Jorlan unificado: menu A Jorlan + Mídia Paga, Acompanhamento e Tarefas como abas. Mesmo login da Mídia Paga. */
-/* Zan 28/12/2026 à tarde ("Unifique as abas produtos e nossas lojas... Corrija o bug das fachadas", prints do link): no endereço Jorlan a página de cima passou a ser a painel.html,
-   que é a MESMA A Jorlan do artefato U1jh (a-jorlan-ajustes-2026-12-28/build_painel_vercel.py). Este arquivo (Mídia Paga) abre dentro dela, embutido (?emb=1), com as abas do bloco v-uni.
-   window.MPJ_UNI não é mais ligado: o menu "A Jorlan" antigo deste arquivo (bloco v-uni-menu, cópia velha com Estoque e sem as fotos das fachadas) não aparece mais. */
+/* Zan 28/12/2026 15h42 ("cadê a estrutura que viemos fazendo até agora?"): a página de cima do link Jorlan é SEMPRE o index.html (este arquivo dentro da página da Mídia Paga):
+   menu A Jorlan + Mídia Paga, abas no topo, modo claro, botão de celular. NÃO trocar a página de cima nem mandar para outro arquivo.
+   A painel.html (a-jorlan-ajustes-2026-12-28/build_painel_vercel.py, que marca window.__MPJ_PAINEL=1) é só o CONTEÚDO das abas da A Jorlan: abre embutida no index.html
+   (?emb=1, blocos v-ajx de lá e v-ajg dela). Aberta sozinha, volta para a página de cima. */
 var EMB=/[?&]emb=1/.test(location.search),PNL=window.__MPJ_PAINEL===1;
 var UNI=!CHK&&(location.hostname==='jorlan.vercel.app'||window.__MPJ_UNI===1||PNL);
-/* trava contra laço: se ESTE arquivo foi servido no endereço /painel.html (a painel.html não está no deploy), não redireciona de novo; liga o painel unificado antigo deste arquivo para o link não ficar em branco */
-/* 28/12/2026 15h42 (Zan: "cadê a estrutura que viemos fazendo até agora?"): a página de cima do link Jorlan VOLTOU a ser o index.html (menu A Jorlan + Mídia Paga, abas no topo, modo claro, botão de celular).
-   Esta painel.html é só o conteúdo das abas da A Jorlan e abre embutida nele (?emb=1, blocos v-ajx de lá e v-ajg daqui). Aberta sozinha, volta para a página de cima. */
 if(PNL&&!EMB){try{var gs=document.createElement('style');gs.textContent='html{background:#060608!important}body{display:none!important}';document.head.appendChild(gs)}catch(e){}try{location.replace('/')}catch(e){location.href='/'}return}
 if(PNL&&EMB){try{var re=document.documentElement;re.classList.add('emb','ajg');var tm=null;try{tm=localStorage.getItem('mpj-tema2')}catch(e){}if(tm!=='')re.setAttribute('data-mode','light')}catch(e){}}
 if(UNI&&!PNL&&!EMB){window.MPJ_UNI=1}
@@ -69,7 +67,7 @@ if(window.__MPJ_TESTE!==1&&window.MPJ_MODO!=='checklist'){var LG={"f4f293ba3f95c
   window.MPJ_USUARIO=nmH(ses.h)}
 window.LOJA_FIXA=k==='todas'?'':k;window.LOJA_OK=1;
 /* Zan 11/12 17h35: endereço limpo, sem #aba aparecendo. A página continua trocando de aba, só não escreve no endereço. */
-try{var BS='';/* na painel.html o endereço fica só https://jorlan.vercel.app */var lp=function(u){return(typeof u==='string'&&u.charAt(0)==='#')?(BS||location.pathname+location.search):u};
+try{var BS='';var lp=function(u){return(typeof u==='string'&&u.charAt(0)==='#')?(BS||location.pathname+location.search):u};
  ['replaceState','pushState'].forEach(function(m){var o=history[m];history[m]=function(s,t,u){return o.call(history,s,t,lp(u))}});
  var cl=function(){if(location.hash||(BS&&location.pathname!==BS))try{history.replaceState(null,'',BS||location.pathname+location.search)}catch(e){}};
  window.addEventListener('hashchange',function(){setTimeout(cl,50)});window.addEventListener('load',function(){setTimeout(cl,50)});}catch(e){}
@@ -6650,7 +6648,7 @@ window.mpxGo=function(g,s){let k=null;
   if(!f)mount();else if(ready)f.contentWindow.postMessage({mpx:'go',k},'*');return true};
 /* links antigos e reabertura */
 const r=location.hash.slice(1);let k=null;if(r.startsWith('mp-'))k=r.slice(3);else if(['geral','meta','google','plano','diag','tracking'].includes(r))k=r;else{try{const t=localStorage.getItem('mpj-tab')||'';if(t.startsWith('mp-'))k=t.slice(3);else if(['geral','meta','google','plano','diag','tracking'].includes(t))k=t}catch(e){}}
-if(k&&NM[k])setTimeout(()=>{const g=GRP[k];mpxGo(g,g==='midia'||g==='crm'?k:null);document.dispatchEvent(new Event('click'))},0);
+if(k&&NM[k]&&!document.documentElement.classList.contains('ajg'))/* 28/12/2026: como conteúdo embutido (classe ajg) nunca reabre a Mídia Paga aqui dentro; quem mostra a Mídia Paga é a página de cima */setTimeout(()=>{const g=GRP[k];mpxGo(g,g==='midia'||g==='crm'?k:null);document.dispatchEvent(new Event('click'))},0);
 })();
 </script><script id="mp-on">/* Zan 28/12/2026: "unificar o artefato Jorlan com o de mídia paga... menu lateral A Jorlan e embaixo disso o painel de Mídia Paga... Acompanhamento e Tarefas como abas dentro de mídia paga". Substitui o mp-off de 03/12.
    Menu = A Jorlan e, logo abaixo, Mídia Paga (sem subitens). Clicar abre a Mídia Paga EMBUTIDA (mp/index.html, cópia do W1K4; no link do Vercel é o /index.html) com as abas Mídia Paga | Acompanhamento no topo (bloco v-uni).
@@ -7806,7 +7804,7 @@ html.ajg{overflow:hidden!important}
 html.ajg .snav,html.ajg .sn-bk,html.ajg .sn-open,html.ajg header.top,html.ajg #foot,html.ajg footer,html.ajg #empty{display:none!important}
 html.ajg .wrap{width:var(--ajg-w,100%)!important;max-width:none!important;margin:0 0 0 var(--ajg-l,0px)!important;padding:0!important;min-height:0!important;box-sizing:border-box}
 html.ajg:not(.ajg-f) #hdr-g{display:none!important}
-html.ajg #p-mpx,html.ajg #p-time,html.ajg #p-rotinas{display:none!important}
+html.ajg #p-mpx,html.ajg:not(.ajg-x) #p-time,html.ajg:not(.ajg-x) #p-rotinas{display:none!important}
 /* ficha do carro: abre na parte da tela que a pessoa está vendo, não no meio da página inteira */
 html.ajg.pm-on,html.ajg.pm-on body{overflow:hidden!important}
 html.ajg #pq-modal{position:absolute!important;inset:auto!important;left:var(--ajg-l,0px)!important;width:var(--ajg-w,100%)!important;top:var(--ajg-vt,0px)!important;height:var(--ajg-vh,100vh)!important;box-sizing:border-box!important}
@@ -7933,6 +7931,8 @@ window.LT={apply,undo,map};
 (function(){
 var R=document.documentElement;if(!R.classList.contains('ajg')||window.__AJG)return;window.__AJG=1;
 var OK=['sobre','lojas','negocios','publico','concorrencia'],FIL={lojas:1,publico:1},cur='',last=0,lk=null;
+/* no artefato (window.__AJG_EXTRA) entram também as abas internas, que não existem no link do Vercel */
+if(window.__AJG_EXTRA){['time','rotinas'].forEach(function(k){if(document.getElementById('p-'+k)){OK.push(k);FIL[k]=1}});R.classList.add('ajg-x')}
 function post(m){m.ajg=1;try{parent.postMessage(m,'*')}catch(e){}}
 function hh(){var w=document.querySelector('.wrap');if(!w)return;var h=Math.ceil(w.getBoundingClientRect().height);if(h>0&&h!==last){last=h;post({h:h})}}
 function clr(){for(var i=0;i<6;i++){var s=[].slice.call(document.querySelectorAll('#hdr-g select[data-jf]')).filter(function(x){return x.value})[0];if(!s)break;s.value='';s.dispatchEvent(new Event('change',{bubbles:true}))}}
