@@ -16209,4 +16209,18 @@ var busy=0;function fix(){if(busy)return;busy=1;try{
 fix();document.addEventListener('DOMContentLoaded',fix);window.addEventListener('load',fix);setInterval(fix,300);document.addEventListener('click',function(){setTimeout(fix,60)},true);
 })();
 </script>
+<script id="v-neg">/* v-neg 28/12 (Zan): aba Negócios sem cards do topo, sem filtro de data, sem "Verba por linha" e sem "As 6 linhas"; "Entenda cada linha" aberta com todas as linhas abertas. NÃO recolocar. */
+(function(){
+var css=document.createElement('style');css.id='v-neg-css';
+css.textContent='#p-negocios .ng-pg,#p-negocios #ng-per,#p-negocios>.row.five,#p-negocios .neg-off{display:none!important}';
+(document.head||document.documentElement).appendChild(css);
+function fix(){try{var n=document.getElementById('p-negocios');if(!n)return;
+ [].forEach.call(n.querySelectorAll('details.sec'),function(d){var h=d.querySelector(':scope>summary h2');if(!h)return;var t=h.textContent.trim();
+  if(t==='Verba por linha'||t==='As 6 linhas'){d.classList.add('neg-off')}
+  else if(t==='Entenda cada linha'&&!d.__neg){d.__neg=1;d.open=true;[].forEach.call(d.querySelectorAll('details'),function(x){x.open=true})}
+ });
+}catch(e){console.warn('v-neg',e)}}
+fix();document.addEventListener('DOMContentLoaded',fix);window.addEventListener('load',fix);setInterval(fix,500);
+})();
+</script>
 </body></html>
