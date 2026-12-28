@@ -14345,7 +14345,7 @@ function vgEvo(B){try{const nm=B.K?ljNm(B.K):'';const A=vgAcc(B.K),DL=B.X.dlast,
   /* Zan 30/11: além do total, um gráfico só do Google e um só do Meta (c: 'g' ou 'm'; vazio = os dois) */
   const mv=(i,c)=>{let v=0;if(c!=='g'){if(i<MI0){(MACC||[]).forEach(([lab,,arr])=>{if(A.m.has(lab)&&arr[i])v+=arr[i][0]})}else{Object.entries(DLYF.meta||{}).forEach(([lab,a])=>{if(A.m.has(lab))v+=dSum(a,miDays(i))})}}
     if(c!=='m'&&i>=MI0)Object.entries(DLYF.google||{}).forEach(([n,a])=>{if(A.g.has(gName(n)))v+=dSum(a,miDays(i))});return v};
-  const cur=dMi(DLAST),its=c=>ms.map(i=>({k:MES3[i%12],v:mv(i,c),dim:i!==cur})),items=its();
+  const cur=dMi(DLAST),/* Zan 28/12: com o ano inteiro (ou vários meses) no filtro, os meses escolhidos ficam todos em destaque */SELM=(typeof per!=='undefined'&&per&&per.mode==='cal'&&per.ms&&per.ms.length>1)?new Set(per.ms):null,its=c=>ms.map(i=>({k:MES3[i%12],v:mv(i,c),dim:SELM?!SELM.has(i):i!==cur})),items=its();
     return `<div class="vx-evo">${/* Zan 30/11 18h58: ficam SÓ dois gráficos, os acumulados: um do Google Ads e um do Meta Ads. Sem o somado Google + Meta e sem os 'por dia'; não recolocar sem pedido. */''}${mk('vggc','c','Leads de venda acumulados · Google Ads')}${mk('vgmc','c','Leads de venda acumulados · Meta Ads')}
    ${sec('Resumo do ano'+(nm?' · '+nm:''),'','Investimento em mídia (Google + Meta) em cada mês de '+yr+'. O Google foi lido a partir de novembro de 2025.',bars(items))}
    ${sec('Resumo do ano · Google Ads'+(nm?' · '+nm:''),'','Investimento só no Google Ads em cada mês de '+yr+'.',bars(its('g')))}
