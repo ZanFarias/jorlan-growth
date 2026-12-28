@@ -16012,7 +16012,7 @@ var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(func
 (function(){
 if(window.MPJ_MODO==='checklist')return;
 var D;try{D=JSON.parse(document.getElementById('sgr-data').textContent)}catch(e){return}
-var SG=false,RG='',PL='';
+var SG=false,RG='',PL='',OP={};/* 28/12 13h47 (Zan: "Deixa aqui retrátil.. só abre a cidade quando eu clicar senão fica muita informação na tela"): cada região fechada, abre no clique */
 function E(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function nf(v){return (+v||0).toLocaleString('pt-BR',{maximumFractionDigits:0})}
 var st=document.createElement('style');st.id='v-sgr-css';st.textContent=''
@@ -16037,6 +16037,9 @@ var st=document.createElement('style');st.id='v-sgr-css';st.textContent=''
  +'html[data-mode="light"] #vs-sg .zr-i div.ok,html[data-mode="light"] #vs-sg .zr-st.ok,html[data-mode="light"] #vs-sg .zr-lh em.ok{color:#15803d!important}html[data-mode="light"] #vs-sg .zr-i div.no,html[data-mode="light"] #vs-sg .zr-st.no,html[data-mode="light"] #vs-sg .zr-lh em.no{color:#b91c1c!important}'
  +'html[data-mode="light"] #vs-sg .zr-c.ok{border-color:#16a34a!important}html[data-mode="light"] #vs-sg .zr-c.no{border-color:#dc2626!important}html[data-mode="light"] #vs-sg .zr-d.ok{background:#16a34a!important}html[data-mode="light"] #vs-sg .zr-d.no{background:#dc2626!important}'
  +'#vs-sg .zr-lh em.ok{color:#4ade80}#vs-sg .zr-lh em.no{color:#f87171}'
+ +'#vs-sg details.zr-rd{border-bottom:1px solid var(--line)}#vs-sg details.zr-rd>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:14px 0 12px 26px;position:relative}#vs-sg details.zr-rd>summary::-webkit-details-marker{display:none}'
+ +'#vs-sg details.zr-rd>summary::before{content:"";position:absolute;left:4px;top:22px;width:8px;height:8px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg);transition:transform .15s}#vs-sg details.zr-rd[open]>summary::before{transform:rotate(45deg);top:19px}'
+ +'#vs-sg details.zr-rd>summary h2.zr-r{margin:0;padding:0;border:0}#vs-sg details.zr-rd>summary p.zr-rs{margin:0}'
  +'@media(max-width:700px){#vs-sg .zr-g{grid-template-columns:1fr}}';
 document.head.appendChild(st);
 function cl(ok){return ok===true?'ok':ok===false?'no':'na'}
@@ -16055,7 +16058,7 @@ function html(){var o='<div class="zr-top"><p>Perfil ideal do briefing de cada g
    var fo=l.fora.filter(function(c){return !PL||c.p===PL});
    h+='<div class="zr-l"><div class="zr-lh"><h3>'+E(l.n)+'</h3><span><em class="'+(ok===cs.length?'ok':'no')+'">'+ok+' de '+cs.length+'</em> campanhas dentro do perfil</span></div><div class="zr-g">'+ideal(l)+cs.map(card).join('')+'</div>'
     +(fo.length?'<details class="zr-o"><summary>'+fo.length+' campanhas fora da comparação (pós-venda, consórcio, institucional ou alcance)</summary><ul>'+fo.map(function(c){return '<li>'+c.p+': '+E(c.n)+'</li>'}).join('')+'</ul></details>':'')+'</div>'});
-  o+='<h2 class="zr-r">'+E(r.n)+'</h2><p class="zr-rs">'+a+' de '+t+' campanhas dentro do perfil do briefing</p>'+h});
+  o+='<details class="zr-rd" data-r="'+E(r.n)+'"'+(OP[r.n]||RG===r.n?' open':'')+'><summary><h2 class="zr-r">'+E(r.n)+'</h2><p class="zr-rs">'+a+' de '+t+' campanhas dentro do perfil do briefing</p></summary>'+h+'</details>'});
  return o}
 function draw(){var h=document.getElementById('vs-sg');if(h)h.innerHTML=html()}
 function cur(){var t=document.querySelector('#t-geral');return t&&t.getAttribute('aria-selected')==='true'}
@@ -16072,6 +16075,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
    var t=document.getElementById('t-geral');if(t&&t.getAttribute('aria-selected')!=='true')t.click();set(true);return}
   if(SG)set(false);return}
  var f=e.target.closest&&e.target.closest('#vs-sg .zr-f button');if(f){var g=f.closest('.zr-f').dataset.f;if(g==='rg')RG=f.dataset.v;else PL=f.dataset.v;draw()}},true);
+document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.classList&&d.classList.contains('zr-rd'))OP[d.dataset.r]=d.open},true);
 var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;sync()})}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-selected']});
 sync();
 })();
