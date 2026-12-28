@@ -14,13 +14,21 @@ function sha256(s){var K=[],H=[],i,j,n=2,p=0;function fr(x){return((x-Math.floor
   H[0]=(H[0]+a)|0;H[1]=(H[1]+bb)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0}
  var o='';for(i=0;i<8;i++)o+=('00000000'+(H[i]>>>0).toString(16)).slice(-8);return o}
 /* Zan 21/12/2026: "Apague todos esses links" (links das lojas no Vercel). Só o link geral (endereço puro e /geral-jqze) abre; qualquer caminho de loja mostra "Este link foi desativado". hashes.json só com "todas"; antes em hashes_antes_desativar_lojas_21-12.json. */
-var HS={"bbbc710f5a487f4f7ed9812b25cb8a807ba553ddb0b733ec0d1633ab6a6df362":"todas","447b3ef33d1e952656ffd330bcec626d7ab2d301d2817b4ca42fdbb88312fe39":"todas"};var v='';try{v=decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g,'').toLowerCase().trim();if(!v||v==='index.html')v=(new URLSearchParams(location.search).get('loja')||'').toLowerCase().trim()}catch(e){}
+var HS={"bbbc710f5a487f4f7ed9812b25cb8a807ba553ddb0b733ec0d1633ab6a6df362":"todas","447b3ef33d1e952656ffd330bcec626d7ab2d301d2817b4ca42fdbb88312fe39":"todas"};var v='';try{v=decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g,'').toLowerCase().trim();if(!v||v==='index.html'||v==='painel.html')v=(new URLSearchParams(location.search).get('loja')||'').toLowerCase().trim()}catch(e){}
 /* Zan 18/12/2026 17h25: "Apenas separe os links... O link da Mídia Paga permanece - https://jorlan-midia-paga.vercel.app (com trava de acesso pra mim, Eliane e Vanessa). O link de Acompanhamento fica assim - https://midia-paga-checklist.vercel.app".
    Endereço puro da Mídia Paga = link geral com login. No domínio midia-paga-checklist (mesmo arquivo, outro projeto Vercel) a página vira o Checklist, sem login, qualquer caminho. */
 var CHK=/^(midia-paga-|jorlan-)?checklist[.-]/.test(location.hostname)||window.__MPJ_CHK===1;
 if(CHK)window.MPJ_MODO='checklist';
 /* Zan 28/12/2026 ("me dê o link único de nome Jorlan apenas.. suba no vercel"): no endereço jorlan.vercel.app (mesmo arquivo, outro projeto Vercel) a página vira o painel Jorlan unificado: menu A Jorlan + Mídia Paga, Acompanhamento e Tarefas como abas. Mesmo login da Mídia Paga. */
-var UNI=!CHK&&(location.hostname==='jorlan.vercel.app'||window.__MPJ_UNI===1);if(UNI)window.MPJ_UNI=1;
+/* Zan 28/12/2026 à tarde ("Unifique as abas produtos e nossas lojas... Corrija o bug das fachadas", prints do link): no endereço Jorlan a página de cima passou a ser a painel.html,
+   que é a MESMA A Jorlan do artefato U1jh (a-jorlan-ajustes-2026-12-28/build_painel_vercel.py). Este arquivo (Mídia Paga) abre dentro dela, embutido (?emb=1), com as abas do bloco v-uni.
+   window.MPJ_UNI não é mais ligado: o menu "A Jorlan" antigo deste arquivo (bloco v-uni-menu, cópia velha com Estoque e sem as fotos das fachadas) não aparece mais. */
+var EMB=/[?&]emb=1/.test(location.search),PNL=window.__MPJ_PAINEL===1;
+var UNI=!CHK&&(location.hostname==='jorlan.vercel.app'||window.__MPJ_UNI===1||PNL);
+/* trava contra laço: se ESTE arquivo foi servido no endereço /painel.html (a painel.html não está no deploy), não redireciona de novo; liga o painel unificado antigo deste arquivo para o link não ficar em branco */
+var SEMP=!PNL&&/^\/painel\.html$/i.test(location.pathname);
+if(UNI&&!EMB&&SEMP){window.MPJ_UNI=1}
+if(UNI&&!EMB&&!PNL&&!SEMP){try{var gs=document.createElement('style');gs.textContent='html{background:#060608!important}body{display:none!important}';document.head.appendChild(gs)}catch(e){}try{location.replace('/painel.html')}catch(e){location.href='/painel.html'}return}
 var k=CHK?'todas':(v?HS[sha256(v)]:'todas');
 if(!k){window.LOJA_FIXA=null;window.LOJA_NEG=1;document.documentElement.className+=' loja-neg';
   var st=document.createElement('style');st.textContent='html.loja-neg body>*{display:none!important}html.loja-neg body::before{content:"Este link foi desativado.";display:block;max-width:520px;margin:18vh auto 0;padding:0 24px;font:600 18px/1.5 Montserrat,system-ui,sans-serif;color:#fff;text-align:center}html.loja-neg,html.loja-neg body{background:#060608}';
@@ -58,9 +66,9 @@ if(window.__MPJ_TESTE!==1&&window.MPJ_MODO!=='checklist'){var LG={"f4f293ba3f95c
   window.MPJ_USUARIO=nmH(ses.h)}
 window.LOJA_FIXA=k==='todas'?'':k;window.LOJA_OK=1;
 /* Zan 11/12 17h35: endereço limpo, sem #aba aparecendo. A página continua trocando de aba, só não escreve no endereço. */
-try{var lp=function(u){return(typeof u==='string'&&u.charAt(0)==='#')?location.pathname+location.search:u};
+try{var BS=PNL?'/':'';/* na painel.html o endereço fica só https://jorlan.vercel.app */var lp=function(u){return(typeof u==='string'&&u.charAt(0)==='#')?(BS||location.pathname+location.search):u};
  ['replaceState','pushState'].forEach(function(m){var o=history[m];history[m]=function(s,t,u){return o.call(history,s,t,lp(u))}});
- var cl=function(){if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}};
+ var cl=function(){if(location.hash||(BS&&location.pathname!==BS))try{history.replaceState(null,'',BS||location.pathname+location.search)}catch(e){}};
  window.addEventListener('hashchange',function(){setTimeout(cl,50)});window.addEventListener('load',function(){setTimeout(cl,50)});}catch(e){}
 })();
 </script>
@@ -78,7 +86,7 @@ function col(c){return {onSnapshot:function(cb){setTimeout(function(){try{cb(sna
 var db={collection:col};
 window.claude={use:function(n){return Promise.resolve(n==='db'?db:null)}};
 })();
-</script><style id="v-boot">html:not(.v-ok) body{visibility:hidden!important}html:not(.v-ok){background:#060608}html[data-mode="light"]:not(.v-ok){background:#f4f3ef}html:not(.v-ok)::after{content:"Carregando";position:fixed;inset:0;display:grid;place-items:center;font:600 18px Montserrat,Arial,sans-serif;letter-spacing:.04em;color:#d4af37;visibility:visible;z-index:2147483647}html[data-mode="light"]:not(.v-ok)::after{color:#6f5200}</style><script id="v-boot-js">(function(){var r=document.documentElement;var s=null;try{s=localStorage.getItem("mpj-tema2")}catch(e){}if(s!=="")r.setAttribute("data-mode","light");function ok(){r.classList.add("v-ok")}function go(){setTimeout(ok,400)}if(document.readyState==="complete")go();else addEventListener("load",go);setTimeout(ok,30000)})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+</script><style id="v-boot">html:not(.v-ok) body{visibility:hidden!important}html:not(.v-ok){background:#060608}html[data-mode="light"]:not(.v-ok){background:#f4f3ef}html:not(.v-ok)::after{content:"Carregando";position:fixed;inset:0;display:grid;place-items:center;font:600 18px Montserrat,Arial,sans-serif;letter-spacing:.04em;color:#d4af37;visibility:visible;z-index:2147483647}html[data-mode="light"]:not(.v-ok)::after{color:#6f5200}</style><script id="v-boot-js">(function(){var r=document.documentElement;var s=null;try{s=localStorage.getItem("mpj-tema2")}catch(e){}if(s!=="")r.setAttribute("data-mode","light");function ok(){r.classList.add("v-ok")}function go(){setTimeout(ok,400)}if(document.readyState==="complete")go();else addEventListener("load",go);setTimeout(ok,30000)})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><script>/* Super App (13/11/2026): modo embutido */(function(){var E=/[?&]emb=1/.test(location.search);window.__EMB=E;if(!E)return;document.documentElement.classList.add('emb');try{if(!window.claude&&parent!==window&&parent.claude)window.claude=parent.claude}catch(e){}})()</script>
 <title>Mídia Paga Jorlan</title>
 <meta name="claude:search" content="Painel de mídia paga do Grupo Jorlan, com investimento, leads e metas de Google Ads e Meta Ads por loja, gerente, marca e praça. A pessoa escolhe o período e os filtros, navega pelas abas e exporta em PDF. Visual escuro em preto, branco e dourado, com cartões de números e gráficos; também chamado de dashboard de tráfego pago.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -12184,6 +12192,18 @@ new MutationObserver(fix).observe(document.body,{childList:true,subtree:true});s
 
 
 
+<style>html.emb .snav,html.emb .sn-bk,html.emb .sn-open,html.emb header.top h1,html.emb header.top .crumb,html.emb #thm-t{display:none!important}
+html.emb body{padding-left:0!important;overflow:hidden}html.emb body>.wrap{padding-left:0!important;padding-right:0!important;padding-top:0!important;max-width:none}
+html.emb header.top:not(:has(button:not(.sn-open),select)){display:none!important}html.emb header.top{justify-content:flex-end;min-height:0!important;margin-bottom:12px!important}</style>
+<script>/* Super App (13/11/2026): conversa com a página principal */(function(){if(!window.__EMB)return;
+var root=document.documentElement;root.removeAttribute('data-theme');root.removeAttribute('data-mode');
+var last=0;function h(){var el=document.querySelector('body>.wrap')||document.body,v=Math.ceil(el.getBoundingClientRect().bottom+(window.scrollY||0))+8;if(Math.abs(v-last)>2){last=v;try{parent.postMessage({mpx:'h',v:v},'*')}catch(e){}}}
+function go(k){var t=document.getElementById('t-'+k);if(t)t.click();window.scrollTo(0,0);setTimeout(h,60);setTimeout(h,400)}
+window.addEventListener('message',function(e){var d=e.data;if(d&&d.mpx==='go')go(d.k)});
+new ResizeObserver(h).observe(document.body);new MutationObserver(function(){setTimeout(h,30)}).observe(document.body,{subtree:true,childList:true,attributes:true});
+document.addEventListener('click',function(){setTimeout(h,60)});window.addEventListener('load',h);
+var k=new URLSearchParams(location.search).get('k');if(k)go(k);h();try{parent.postMessage({mpx:'ready'},'*')}catch(e){}
+})()</script>
 <script id="jf4">
 /* ---------- FILTRO PADRÃO (Zan 17/11/2026): Praça, Gerente, Marca e Loja em todos os filtros de loja.
    Praça, Gerente e Marca filtram umas às outras e a lista de Loja. Sem loja escolhida, os números somam só as lojas do filtro. ---------- */
