@@ -16040,67 +16040,6 @@ window.VS_PLJ=function(){setTimeout(run,20)};
 var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;run()})}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-<script id="v-cpx">
-/* v-cpx (Zan 28/12/2026 13h53: "Crie uma nova aba da mídia paga escrita Campanhas onde vc vai colocar essa parte explicativa mas sem a verba que foi recomendada para o processo de marketing").
-   6º botão "Campanhas" na barra Visão geral | Meta Ads | Google Ads | Por loja | Segmentação. Texto dos 9 tipos do "Padrão de divisão da verba por loja" (RajQ), SEM percentuais, mínimos, máximos, divisão 50/50 nem exemplos da GWM.
-   Fonte: /mnt/project-files/jorlan/campanhas-explicativa-2026-12-28/. O #vs-cp entra DEPOIS do #vs-sg (o v-sgr exige que o #vs-sg fique logo após a barra). */
-(function(){
-if(window.MPJ_MODO==='checklist')return;
-var T=[
- ['DVN','venda de carros novos, por modelo','Gerar leads de venda de carro novo de cada modelo da planilha da gerente.','ga','Google e Meta','O Google deve gerar 60% dos leads.'],
- ['Venda Direta','venda com desconto de fábrica para CNPJ, produtor rural, pessoa com deficiência, taxista e frotista','Gerar leads de venda direta.','ga','Google e Meta',''],
- ['DVU','venda de seminovos e usados','Gerar leads de venda de seminovos e usados.','ga','Google e Meta',''],
- ['Institucional','marca e unidades da concessionária: quem busca a loja pelo nome ou endereço','Aparecer para quem já procura a loja e gerar leads de venda.','g','Só Google',''],
- ['Guerrilha','anúncio para quem pesquisa marcas e carros da concorrência','Trazer para a loja quem está olhando o carro do concorrente.','g','Só Google',''],
- ['Intenção','quem pesquisa compra de carro sem citar marca ou modelo, ex.: SUV híbrido','Aparecer para quem ainda está escolhendo o carro.','g','Só Google',''],
- ['DVS','serviços e peças: revisão, oficina e venda de peças','Agendamento de serviços e venda de peças (meta própria).','g','Só Google',''],
- ['Consórcio','venda de cotas de consórcio da marca','Venda de cotas de consórcio (meta própria).','ga','Google e Meta',''],
- ['Social','redes sociais: alcance, lembrança e interação com a marca','Alcance e lembrança da marca.','m','Só Meta','']];
-var LV={DVN:1,'Venda Direta':1,DVU:1,Institucional:1,Guerrilha:1,'Intenção':1};
-var CP=false;
-function E(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var st=document.createElement('style');st.id='v-cpx-css';st.textContent=''
- +'html.vs-cp #vs-cp~*{display:none!important}html.vs-cp #vs-sg{display:none!important}html.vs-cp #p-geral .vg-f{display:none!important}#vs-cp{display:none}html.vs-cp #vs-cp{display:block;margin-top:14px}'
- +'#vs-cp .cx-top{margin:0 0 14px}#vs-cp .cx-top h2{margin:0 0 4px;font-size:20px;font-weight:800;color:var(--gold)}#vs-cp .cx-top p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.45}'
- +'#vs-cp .cx-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;align-items:stretch}'
- +'#vs-cp .cx-c{border:1px solid var(--line);border-radius:12px;padding:14px 15px;background:var(--card,rgba(255,255,255,.02));display:flex;flex-direction:column;gap:8px;min-width:0;overflow-wrap:anywhere;word-break:break-word}'
- +'#vs-cp .cx-h{font-size:15px;font-weight:800;line-height:1.35;color:var(--fg)}#vs-cp .cx-h span{color:var(--gold);font-weight:700}'
- +'#vs-cp .cx-i{border-top:1px solid var(--line);padding-top:7px}#vs-cp .cx-i b{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}#vs-cp .cx-i div{font-size:13px;font-weight:600;line-height:1.4;color:var(--fg)}'
- +'#vs-cp .cx-ch{font-weight:800!important;color:var(--gold)!important}#vs-cp .cx-ld{margin-top:auto;font-size:12px;font-weight:700;color:var(--muted);padding-top:4px}'
- +'#vs-cp .cx-r{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:18px}#vs-cp .cx-r .cx-c b{font-size:13.5px;font-weight:800;color:var(--gold)}#vs-cp .cx-r .cx-c p{margin:0;font-size:13px;line-height:1.45;color:var(--fg)}';
-document.head.appendChild(st);
-function html(){
- var o='<div class="cx-top"><h2>Campanhas</h2><p>O que é cada tipo de campanha da Jorlan, o objetivo e em que canal roda.</p></div><div class="cx-g">';
- T.forEach(function(t,i){o+='<div class="cx-c"><div class="cx-h">'+(i+1)+'. '+E(t[0])+': <span>'+E(t[1])+'</span></div>'
-  +'<div class="cx-i"><b>Objetivo</b><div>'+E(t[2])+'</div></div>'
-  +'<div class="cx-i"><b>Onde roda</b><div class="cx-ch">'+E(t[4])+(t[5]?'. '+E(t[5]):'.')+'</div></div>'
-  +'<div class="cx-ld">'+(LV[t[0]]?'Conta na meta de leads de venda.':'Tem meta própria, fora da meta de leads de venda.')+'</div></div>'});
- o+='</div><div class="cx-r">'
-  +'<div class="cx-c"><b>Só Google</b><p>Institucional, Guerrilha, Intenção e DVS</p></div>'
-  +'<div class="cx-c"><b>Só Meta</b><p>Social</p></div>'
-  +'<div class="cx-c"><b>Google e Meta</b><p>DVN, Venda Direta, DVU e Consórcio</p></div>'
-  +'<div class="cx-c"><b>Lead de venda</b><p>Formulário mais conversa iniciada, contado na conta de anúncio. Soma DVN, Venda Direta, DVU, Institucional, Guerrilha e Intenção. DVS, Consórcio e Social têm metas próprias.</p></div></div>';
- return o}
-function cur(){var t=document.querySelector('#t-geral');return t&&t.getAttribute('aria-selected')==='true'}
-function set(v){CP=v;document.documentElement.classList.toggle('vs-cp',CP);sync();setTimeout(sync,40);if(CP)window.scrollTo({top:0})}
-function sync(){var pb=document.querySelector('#p-geral .vs-pb');if(!pb)return;
- if(!pb.querySelector('[data-cp]')){var s=document.createElement('span');s.className='vs-pbi';s.innerHTML='<button type="button" data-cp="1" aria-pressed="false"><i></i>Campanhas</button>';pb.appendChild(s)}
- if(CP&&!cur())CP=false,document.documentElement.classList.remove('vs-cp');
- var sg=document.getElementById('vs-sg');var ref=(sg&&sg.previousElementSibling===pb)?sg:pb;
- var h=document.getElementById('vs-cp');if(!h||h.previousElementSibling!==ref){if(h)h.remove();h=document.createElement('div');h.id='vs-cp';ref.parentNode.insertBefore(h,ref.nextSibling);h.innerHTML=html()}
- var b=pb.querySelector('[data-cp]');if(b.getAttribute('aria-pressed')!==String(CP))b.setAttribute('aria-pressed',String(CP));
- if(CP)pb.querySelectorAll('[data-vp],[data-sg]').forEach(function(x){if(x.getAttribute('aria-pressed')!=='false')x.setAttribute('aria-pressed','false')})}
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#p-geral .vs-pb button');
- if(!b)return;
- if(b.dataset.cp){e.stopPropagation();if(CP){set(false);return}
-  if(window.VS_LJ){var lj=b.parentNode.parentNode.querySelector('[data-vp="loja"]');lj&&lj.click()}
-  var sgb=document.documentElement.classList.contains('vs-sg')&&b.parentNode.parentNode.querySelector('[data-sg]');sgb&&sgb.click();
-  var t=document.getElementById('t-geral');if(t&&t.getAttribute('aria-selected')!=='true')t.click();set(true);return}
- if(CP)set(false)},true);
-var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;sync()})}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-selected']});
-sync();
-})();
-</script>
 <script id="v-loja">/* v-loja (Zan 11/12/2026): link por loja no Vercel. A loja vem do código do link (v-porta, no head).
    Na página da loja não existe opção de outra loja, marca, praça ou gerente: os seletores ficam só com a loja dela.
    Zan 11/12 17h27: na página da loja o menu fica só com Visão geral e Redistribuição Verba (Meta Ads, Google Ads, Plano de Mídia e Estrutura de Contas fora).
@@ -16577,6 +16516,66 @@ function put(){var m=document.querySelector('header.top .pdfx-m');if(!m||m.query
  [['aba','PDF desta aba','só a aba aberta, no formato do celular'],['geral','PDF Visão geral','só a Visão geral, no formato do celular'],['tudo','PDF de tudo de uma vez','todas as abas num arquivo só, no formato do celular']].forEach(function(o){var x=document.createElement('button');x.type='button';x.setAttribute('role','menuitem');x.dataset.pm=o[0];x.innerHTML=o[1]+' <small>'+o[2]+'</small>';m.appendChild(x)});
  m.addEventListener('click',function(e){var x=e.target.closest('[data-pm]');if(!x)return;e.stopPropagation();m.hidden=true;b&&b.setAttribute('aria-expanded','false');run(b,x.dataset.pm)});return true}
 if(!put()){var n=0,iv=setInterval(function(){if(put()||++n>60)clearInterval(iv)},500)}
+})();
+</script>
+<script id="v-cpx">
+/* v-cpx (Zan 28/12/2026 13h53: "Crie uma nova aba da mídia paga escrita Campanhas onde vc vai colocar essa parte explicativa mas sem a verba que foi recomendada para o processo de marketing").
+   6º botão "Campanhas" na barra Visão geral | Meta Ads | Google Ads | Por loja | Segmentação. Texto dos 9 tipos do "Padrão de divisão da verba por loja" (RajQ), SEM percentuais, mínimos, máximos, divisão 50/50 nem exemplos da GWM.
+   Fonte: /mnt/project-files/jorlan/campanhas-explicativa-2026-12-28/. O #vs-cp entra DEPOIS do #vs-sg (o v-sgr exige que o #vs-sg fique logo após a barra). */
+(function(){
+if(window.MPJ_MODO==='checklist')return;
+var T=[
+ ['DVN','venda de carros novos, por modelo','Gerar leads de venda de carro novo de cada modelo da planilha da gerente.','ga','Google e Meta','O Google deve gerar 60% dos leads.'],
+ ['Venda Direta','venda com desconto de fábrica para CNPJ, produtor rural, pessoa com deficiência, taxista e frotista','Gerar leads de venda direta.','ga','Google e Meta',''],
+ ['DVU','venda de seminovos e usados','Gerar leads de venda de seminovos e usados.','ga','Google e Meta',''],
+ ['Institucional','marca e unidades da concessionária: quem busca a loja pelo nome ou endereço','Aparecer para quem já procura a loja e gerar leads de venda.','g','Só Google',''],
+ ['Guerrilha','anúncio para quem pesquisa marcas e carros da concorrência','Trazer para a loja quem está olhando o carro do concorrente.','g','Só Google',''],
+ ['Intenção','quem pesquisa compra de carro sem citar marca ou modelo, ex.: SUV híbrido','Aparecer para quem ainda está escolhendo o carro.','g','Só Google',''],
+ ['DVS','serviços e peças: revisão, oficina e venda de peças','Agendamento de serviços e venda de peças (meta própria).','g','Só Google',''],
+ ['Consórcio','venda de cotas de consórcio da marca','Venda de cotas de consórcio (meta própria).','ga','Google e Meta',''],
+ ['Social','redes sociais: alcance, lembrança e interação com a marca','Alcance e lembrança da marca.','m','Só Meta','']];
+var LV={DVN:1,'Venda Direta':1,DVU:1,Institucional:1,Guerrilha:1,'Intenção':1};
+var CP=false;
+function E(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var st=document.createElement('style');st.id='v-cpx-css';st.textContent=''
+ +'html.vs-cp #vs-cp~*{display:none!important}html.vs-cp #vs-sg{display:none!important}html.vs-cp #p-geral .vg-f{display:none!important}#vs-cp{display:none}html.vs-cp #vs-cp{display:block;margin-top:14px}'
+ +'#vs-cp .cx-top{margin:0 0 14px}#vs-cp .cx-top h2{margin:0 0 4px;font-size:20px;font-weight:800;color:var(--gold)}#vs-cp .cx-top p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.45}'
+ +'#vs-cp .cx-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;align-items:stretch}'
+ +'#vs-cp .cx-c{border:1px solid var(--line);border-radius:12px;padding:14px 15px;background:var(--card,rgba(255,255,255,.02));display:flex;flex-direction:column;gap:8px;min-width:0;overflow-wrap:anywhere;word-break:break-word}'
+ +'#vs-cp .cx-h{font-size:15px;font-weight:800;line-height:1.35;color:var(--fg)}#vs-cp .cx-h span{color:var(--gold);font-weight:700}'
+ +'#vs-cp .cx-i{border-top:1px solid var(--line);padding-top:7px}#vs-cp .cx-i b{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}#vs-cp .cx-i div{font-size:13px;font-weight:600;line-height:1.4;color:var(--fg)}'
+ +'#vs-cp .cx-ch{font-weight:800!important;color:var(--gold)!important}#vs-cp .cx-ld{margin-top:auto;font-size:12px;font-weight:700;color:var(--muted);padding-top:4px}'
+ +'#vs-cp .cx-r{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:18px}#vs-cp .cx-r .cx-c b{font-size:13.5px;font-weight:800;color:var(--gold)}#vs-cp .cx-r .cx-c p{margin:0;font-size:13px;line-height:1.45;color:var(--fg)}';
+st.textContent+='#vs-cp .cx-fx{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}#vs-cp .cx-fx h3{margin:0;font-size:17px;font-weight:800;color:var(--gold)}#vs-cp .cx-fx span{font-size:12.5px;color:var(--muted)}#vs-cp .cx-top+.cx-fx{margin-top:6px}';/*CX-FX*/
+document.head.appendChild(st);
+function html(){/* 29/12 (Zan: "1ª faixa será só campanhas que forem de Google, 2ª faixa só o que for de Meta, 3ª faixa o que for de ambos") */
+ var o='<div class="cx-top"><h2>Campanhas</h2><p>O que é cada tipo de campanha da Jorlan e o objetivo, separados pelo canal onde roda.</p></div>',n=0;
+ [['g','Só Google'],['m','Só Meta'],['ga','Ambos: Google e Meta']].forEach(function(f){var L=T.filter(function(t){return t[3]===f[0]});
+  o+='<div class="cx-fx"><h3>'+E(f[1])+'</h3><span>'+L.length+(L.length===1?' tipo de campanha':' tipos de campanha')+'</span></div><div class="cx-g">';
+  L.forEach(function(t){n++;o+='<div class="cx-c"><div class="cx-h">'+n+'. '+E(t[0])+': <span>'+E(t[1])+'</span></div>'
+   +'<div class="cx-i"><b>Objetivo</b><div>'+E(t[2])+(t[5]?' '+E(t[5]):'')+'</div></div>'
+   +'<div class="cx-ld">'+(LV[t[0]]?'Conta na meta de leads de venda.':'Tem meta própria, fora da meta de leads de venda.')+'</div></div>'});
+  o+='</div>'});
+ o+='<div class="cx-r"><div class="cx-c"><b>Lead de venda</b><p>Formulário mais conversa iniciada, contado na conta de anúncio. Soma DVN, Venda Direta, DVU, Institucional, Guerrilha e Intenção. DVS, Consórcio e Social têm metas próprias.</p></div></div>';
+ return o}
+function cur(){var t=document.querySelector('#t-geral');return t&&t.getAttribute('aria-selected')==='true'}
+function set(v){CP=v;document.documentElement.classList.toggle('vs-cp',CP);sync();setTimeout(sync,40);if(CP)window.scrollTo({top:0})}
+function sync(){var pb=document.querySelector('#p-geral .vs-pb');if(!pb)return;
+ if(!pb.querySelector('[data-cp]')){var s=document.createElement('span');s.className='vs-pbi';s.innerHTML='<button type="button" data-cp="1" aria-pressed="false"><i></i>Campanhas</button>';pb.appendChild(s)}
+ if(CP&&!cur())CP=false,document.documentElement.classList.remove('vs-cp');
+ var sg=document.getElementById('vs-sg');var ref=(sg&&sg.previousElementSibling===pb)?sg:pb;
+ var h=document.getElementById('vs-cp');if(!h||h.previousElementSibling!==ref){if(h)h.remove();h=document.createElement('div');h.id='vs-cp';ref.parentNode.insertBefore(h,ref.nextSibling);h.innerHTML=html()}
+ var b=pb.querySelector('[data-cp]');if(b.getAttribute('aria-pressed')!==String(CP))b.setAttribute('aria-pressed',String(CP));
+ if(CP)pb.querySelectorAll('[data-vp],[data-sg]').forEach(function(x){if(x.getAttribute('aria-pressed')!=='false')x.setAttribute('aria-pressed','false')})}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#p-geral .vs-pb button');
+ if(!b)return;
+ if(b.dataset.cp){e.stopPropagation();if(CP){set(false);return}
+  if(window.VS_LJ){var lj=b.parentNode.parentNode.querySelector('[data-vp="loja"]');lj&&lj.click()}
+  var sgb=document.documentElement.classList.contains('vs-sg')&&b.parentNode.parentNode.querySelector('[data-sg]');sgb&&sgb.click();
+  var t=document.getElementById('t-geral');if(t&&t.getAttribute('aria-selected')!=='true')t.click();set(true);return}
+ if(CP)set(false)},true);
+var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;sync()})}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-selected']});
+sync();
 })();
 </script>
 </body></html>
