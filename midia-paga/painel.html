@@ -1790,6 +1790,33 @@ header.top .crumb .crumb-d{color:var(--gold-2)}
 /* Público: 2 briefings por linha; com número ímpar de lojas o último ocupa a linha inteira */
 #p-publico .pbf-g>.pbf-c:last-child:nth-child(odd){grid-column:1/-1}
 /* v-grade2812 fim */
+#lj-prod .kpi .nvs-w{display:flex;align-items:center;gap:12px;min-width:0}#lj-prod .kpi .nvs-w>.num{flex:0 0 auto}
+#lj-prod .kpi .nvs{font-size:12px;font-weight:500;line-height:1.4;color:var(--muted);letter-spacing:0;text-shadow:none;font-variant-numeric:normal;flex:1 1 0;min-width:0;white-space:normal;overflow-wrap:anywhere}
+#lj-prod .kpi[data-mdl]{cursor:pointer}
+#lj-prod .kpi[data-mdl][aria-expanded="true"]{box-shadow:0 0 0 1px var(--gold-2,#d4af37)}
+.mdl-d{margin:12px 0 18px}
+.mdl-g{display:grid;gap:12px;grid-template-columns:repeat(var(--c,4),minmax(0,1fr))}
+.mdl-g.s7>.mdl-c:last-child{grid-column:span 2}
+@media (max-width:1100px){.mdl-g{grid-template-columns:repeat(2,minmax(0,1fr))}.mdl-g.s7>.mdl-c:last-child{grid-column:auto}.mdl-g.odd>.mdl-c:last-child{grid-column:1/-1}}
+@media (max-width:560px){.mdl-g{grid-template-columns:minmax(0,1fr)}}
+.mdl-c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.mdl-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.mdl-h b{font-size:14px;color:var(--gold-2,#d4af37)}.mdl-h span{font-size:11.5px;color:var(--muted)}
+.mdl-c ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.mdl-c li{display:flex;flex-direction:column;min-width:0}.mdl-c li b{font-size:13px;font-weight:600;overflow-wrap:anywhere}.mdl-c li small{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.prc-gs{display:grid;gap:12px}
+.prc-gr{display:grid;gap:6px;min-width:0}
+.prc-gr+.prc-gr{border-top:1px solid var(--line);padding-top:10px}
+.prc-gh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;min-width:0}
+.prc-gh b{font-size:12.5px;color:#fff}.prc-gh span{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.prc-l .lj-go{display:block;font:inherit;text-align:left;background:none;border:0;padding:0;margin:0;color:inherit;cursor:pointer;text-decoration:underline dotted rgba(212,175,55,.6);text-underline-offset:3px;overflow-wrap:anywhere}
+.prc-l .lj-go:hover,.prc-l .lj-go:focus-visible{color:var(--gold-2,#f0cf6a)}
+#mf-r .mf-pr li[data-l]{cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:8px;align-items:start}
+#mf-r .mf-pr li[data-l]:hover b{color:var(--gold-2,#f0cf6a)}
+#mf-r .mf-map{grid-column:1/-1;display:grid;gap:6px;min-width:0}
+#mf-r .mf-map iframe{width:100%;height:240px;border:1px solid var(--line);border-radius:10px;background:var(--card-2,#15151a)}
+#mf-r .mf-map a{font-size:11.5px;justify-self:start;color:var(--gold-2,#f0cf6a)}
+#lj-ul>li.loja.lj-hl{box-shadow:0 0 0 2px var(--gold-2,#f0cf6a);transition:box-shadow .3s}
 </style>
 
 <div class="wrap">
@@ -1923,7 +1950,7 @@ const q=(t,left)=>`<span class="q${left?' l':''}" tabindex="0" role="button" ari
 /* dvMark: verde (\uE0A1) quando melhorou, vermelho (\uE0A2) quando piorou; d=1 maior é melhor, d=-1 menor é melhor, d=0 neutro */
 const dvMark=(a,b,d)=>{const r=a/b-1;if(!d||!isFinite(r)||Math.abs(r)<.0005)return '';return r*d>0?'\uE0A1':'\uE0A2'};
 const dvH=s=>{s=String(s);const m=s[0];if(m!=='\uE0A1'&&m!=='\uE0A2')return esc(s);const t=s.slice(1),i=t.indexOf(' vs ');return `<span class="dv ${m==='\uE0A1'?'up':'dn'}">${esc(i<0?t:t.slice(0,i))}</span>${i<0?'':esc(t.slice(i))}`};
-const kpi=k=>`<div class="kpi${k.hl?' hl':''}${k.pend?' pend':''}${k.goal&&k.goal.st&&!k.hl?' st-'+k.goal.st:''}"><span class="lbl"><span>${esc(k.l)}</span>${q(k.t)}</span><span class="num">${esc(k.v)}</span>${k.s?`<span class="sub">${dvH(k.s)}</span>`:''}${k.s2?`<span class="sub">${dvH(k.s2)}</span>`:''}${k.sp?`<div class="sp" style="--n:${k.sp.length}">${k.sp.map(([a,b,c])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b>${c?`<small>${esc(c)}</small>`:''}</div>`).join('')}</div>`:''}${k.pend?`<span class="badge">${esc(k.pend)}</span>`:''}${k.goal?`<span class="gl ${k.goal.st}"><i></i><span>${esc(k.goal.txt)}</span></span>`:''}</div>`;
+const kpi=k=>`<div class="kpi${k.hl?' hl':''}${k.pend?' pend':''}${k.goal&&k.goal.st&&!k.hl?' st-'+k.goal.st:''}"><span class="lbl"><span>${esc(k.l)}</span>${q(k.t)}</span>${k.vs?'<span class="nvs-w">':''}<span class="num">${esc(k.v)}</span>${k.vs?`<small class="nvs">${esc(k.vs)}</small></span>`:''}${k.s?`<span class="sub">${dvH(k.s)}</span>`:''}${k.s2?`<span class="sub">${dvH(k.s2)}</span>`:''}${k.sp?`<div class="sp" style="--n:${k.sp.length}">${k.sp.map(([a,b,c])=>`<div><span>${esc(a)}</span><b>${esc(b)}</b>${c?`<small>${esc(c)}</small>`:''}</div>`).join('')}</div>`:''}${k.pend?`<span class="badge">${esc(k.pend)}</span>`:''}${k.goal?`<span class="gl ${k.goal.st}"><i></i><span>${esc(k.goal.txt)}</span></span>`:''}</div>`;
 const row=(ks,cls='')=>`<div class="row ${cls}">${ks.map(kpi).join('')}</div>`;
 const secI=(h,f)=>{const r=/<details class="sec"( open)?><summary>/g;r.lastIndex=f;const m=r.exec(h);return m?m.index:-1};/* v117 (Zan, 07/11/2026): REGRA DO APP: todo tópico principal começa recolhido */
 const sec=(title,hint,tip,body,open=false)=>/^(Linha do tempo|Placar Jorlan x concorrentes|Modelos por categoria em cada praça)$/.test(title)?`<section class="sec fix"><div class="fix-h"><h2>${esc(title)}</h2>${q(tip,true)}${hint?`<span class="hint">· ${esc(hint)}</span>`:''}</div><div class="sec-body">${body}</div></section>`/* Zan 28/12/2026: Linha do tempo e Placar SEMPRE ABERTOS, sem seta; não voltar a retrátil */:/^(Resumo do ano|Melhores posts$|Melhores criativos$|Melhores anúncios$|4 melhores |Estoque$|Estoque por modelo$|Verba do mês por conta$|Funil de conversão$)/.test(title)?`<section class="sec fix"><div class="fix-h"><h2>${esc(title)}</h2>${q(tip,true)}</div><div class="sec-body">${body}</div></section>`:`<details class="sec"${open?' open':''}><summary>${CHEV}<h2>${esc(title)}</h2>${q(tip,true)}${hint?`<span class="hint">· ${esc(hint)}</span>`:''}</summary><div class="sec-body">${body}</div></details>`;
@@ -2600,7 +2627,7 @@ const PB=[
   ['Spark EUV','eletr','100% elétrico · SUV'],['Captiva EV','eletr','100% elétrico · SUV'],['Equinox EV','eletr','100% elétrico · SUV',['df','go']],['Blazer EV','eletr','100% elétrico · SUV',['df','valp','bh']]]},
  {k:'ren',n:'Renault',r:'Jorlan France',pr:{df:3,bh:3},obs:'Assinatura Renault on Demand no DF, e também no menu do site de BH (a confirmar).',m:[
   ['Kwid','hatch','hatch subcompacto'],['Kardian','suv','SUV compacto'],['Duster','suv','SUV compacto'],['Boreal','suv','SUV médio'],
-  ['Oroch','picape','picape compacta'],['Kangoo','util','furgão'],['Master','util','Chassi, PRO, Furgão, Vitré e Minibus'],
+  ['Oroch','picape','picape compacta'],['Niagara','picape','picape média · lançamento'],['Kangoo','util','furgão'],['Master','util','Chassi, PRO, Furgão, Vitré e Minibus'],
   ['Koleos','eletr','híbrido · SUV'],['Megane E-Tech','eletr','100% elétrico · SUV'],['Kangoo E-Tech','eletr','100% elétrico · furgão']]},
  {k:'hon',n:'Honda',r:'Jorlan Plaza',pr:{df:2},obs:'',m:[
   ['City','seda','sedã compacto'],['City Hatch','hatch','hatch compacto'],['Civic Type R','esport','esportivo'],
@@ -2608,7 +2635,7 @@ const PB=[
   ['Civic Híbrido','eletr','híbrido · sedã'],['Accord','eletr','híbrido · sedã'],['CR-V Advanced Hybrid','eletr','híbrido · SUV']]},
  {k:'gwm',n:'GWM',r:'Jorlan-ev',pr:{df:3},obs:'ORA 03 saiu do site em 29/10/2026.',m:[
   ['Haval H9','suv','SUV grande diesel'],['Poer P30','picape','picape média diesel · Pro, Exclusive e Trail'],
-  ['Haval H6','eletr','híbrido e plug-in · HEV One, HEV2, PHEV19, PHEV35 e GT'],['Haval H7','eletr','híbrido · SUV'],['Tank 300','eletr','híbrido · SUV off-road'],
+  ['Haval H6','eletr','híbrido e plug-in · HEV One, HEV2, PHEV19, PHEV35 e GT'],['Haval H7','eletr','híbrido · SUV'],['Tank 300','eletr','híbrido · SUV off-road'],['Tank 400','eletr','híbrido plug-in · SUV off-road'],
   ['Wey 07','eletr','híbrido plug-in · SUV'],['ORA 5','eletr','100% elétrico · SUV']]},
  {k:'gac',n:'GAC',r:'Jorlan Motors',pr:{df:2,bh:2},obs:'Site sem preços.',m:[
   ['GS3','suv','SUV compacto'],['GS4 HEV','eletr','híbrido · SUV'],['GS9 PHEV','eletr','híbrido plug-in · SUV grande'],
@@ -2648,9 +2675,9 @@ const SEAL={chev:'CHEVROLET',ren:'RENAULT',hon:'HONDA',gwm:'GWM',gac:'GAC',gee:'
 const seal=(k,n,x,y,p)=>`<g class="sg" data-b="${k}" data-p="${p}" transform="translate(${x} ${y})" role="button" tabindex="0" aria-label="Filtrar ${pbk(k).n}"><rect width="96" height="56" rx="7" fill="#15151a" stroke="rgba(212,175,55,.55)"/><text x="48" y="18" text-anchor="middle" font-size="${SEAL[k].length>7?10:11.5}" font-weight="800" fill="#fff" letter-spacing=".06em">${SEAL[k]}</text><text x="48" y="32" text-anchor="middle" font-size="9.5" font-weight="600" fill="#d9c382">${n} loja${n>1?'s':''}</text><text x="48" y="47" text-anchor="middle" font-size="9" font-weight="600" fill="#b4b3b0">${esc((GER[p]||{})[k]||'')}</text></g>`;
 /* caixas das praças: x, y, largura e o ponto onde a linha encosta */
 const BOX={df:[600,20,'r'],valp:[600,226,'r'],bh:[600,370,'r'],go:[14,420,'l']};
-function praBox(p){const [x,y]=BOX[p],ks=Object.keys(PL[p]),cols=p==='df'?4:Math.min(4,ks.length),rows=Math.ceil(ks.length/4),w=Math.max(200,cols*96+(cols-1)*8+24),h=58+rows*56+(rows-1)*8+12;
+function praBox(p){const [x,y]=BOX[p],ks=Object.keys(PL[p]),cols=p==='df'?4:Math.min(4,ks.length),w=Math.max(200,cols*96+(cols-1)*8+24),gs=gerP(p),gc=gs.length,gw=(w-24-(gc-1)*8)/gc,h=58+64+12;
   const nome=PRA.find(a=>a[0]===p)[1],l=lojasP(p);
-  return {x,y,w,h,svg:`<g class="pbx" data-p="${p}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#0f0f13" stroke="#302f37"/><text x="${x+12}" y="${y+24}" font-size="14" font-weight="800" fill="#f0cf6a">${esc(nome)}</text><text x="${x+12}" y="${y+42}" font-size="11" font-weight="600" fill="#8f8d87">${l} loja${l>1?'s':''} · ${ks.length} marca${ks.length>1?'s':''}</text>${ks.map((k,i)=>seal(k,PL[p][k].length,x+12+(i%4)*104,y+54+Math.floor(i/4)*64,p)).join('')}</g>`}}
+  return {x,y,w,h,svg:`<g class="pbx" data-p="${p}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#0f0f13" stroke="#302f37"/><text x="${x+12}" y="${y+24}" font-size="14" font-weight="800" fill="#f0cf6a">${esc(nome)}</text><text x="${x+12}" y="${y+42}" font-size="11" font-weight="600" fill="#8f8d87">${l} loja${l>1?'s':''} · ${ks.length} marca${ks.length>1?'s':''}</text>${gs.map(([n,gk],i)=>gseal(p,n,gk,x+12+i*(gw+8),y+54,gw)).join('')}</g>`}}
 function mapa(){const path='M'+BR.map(([a,b])=>MX(a).toFixed(1)+' '+MY(b).toFixed(1)).join('L')+'Z';
   const pins=PRA.map(([p])=>{const b=praBox(p),[lo,la]=CID[p],cx=MX(lo),cy=MY(la),side=BOX[p][2],ex=side==='r'?b.x:b.x+b.w,ey=b.y+28;
    return {b,line:`<path class="pbx" data-p="${p}" d="M${cx.toFixed(1)} ${cy.toFixed(1)}C${(cx+ex)/2} ${cy} ${(cx+ex)/2} ${ey} ${ex} ${ey}" fill="none" stroke="rgba(212,175,55,.6)" stroke-width="1.2" stroke-dasharray="3 3"/>`,
@@ -2683,11 +2710,44 @@ function mfApply(){const {b,p}=MF,okP=x=>!p||x===p,okB=x=>!b||x===b;
  document.querySelectorAll('.prs .prc').forEach(d=>{d.hidden=!(okP(d.dataset.p)&&(!b||PL[d.dataset.p][b]))});
  const r=document.getElementById('mf-r');if(!b&&!p){r.hidden=true;return}
  const ps=PRA.filter(([x])=>okP(x)&&(!b||PL[x][b])),tot=ps.reduce((a,[x])=>a+Object.keys(PL[x]).filter(okB).reduce((c,k)=>c+PL[x][k].length,0),0);
- r.innerHTML=`<div class="mf-t"><b>${tot}</b> loja${tot>1?'s':''}${b?' '+esc(pbk(b).n):''}${p?' em '+esc(PRA.find(a=>a[0]===p)[1]):''}</div>`+ps.map(([x,n])=>`<div class="mf-pr"><h4>${esc(n)}</h4><ul>${Object.keys(PL[x]).filter(okB).flatMap(k=>PL[x][k].map(l=>`<li>${sealH(k)}<div><b>${esc(l)}</b><span>${esc(END[l]||'')}</span></div></li>`)).join('')}</ul></div>`).join('');r.hidden=false}
+ r.innerHTML=`<div class="mf-t"><b>${tot}</b> loja${tot>1?'s':''}${b?' '+esc(pbk(b).n):''}${p?' em '+esc(PRA.find(a=>a[0]===p)[1]):''}</div>`+ps.map(([x,n])=>`<div class="mf-pr"><h4>${esc(n)}</h4><ul>${Object.keys(PL[x]).filter(okB).flatMap(k=>PL[x][k].map(l=>`<li data-p="${x}" data-l="${esc(l)}" role="button" tabindex="0" aria-expanded="false">${sealH(k)}<div><b>${esc(l)}</b><span>${esc(END[l]||'')} · ver no mapa</span></div></li>`)).join('')}</ul></div>`).join('');r.hidden=false}
 const sealH=k=>`<span class="seal">${esc(SEAL[k])}</span>`;
 /* Zan 03/12/2026: cards de praça da Capilaridade ABERTOS por padrão (lojas visíveis); seguem retráteis. Não voltar a recolher. */
+/* v-ger (Zan 29/12/2026): Capilaridade organizada por gerente; cada loja clicável abre o card dela em Lojas por ordem de abertura */
+const GORD=['Yanka Marinho','Rafaela Paulino','Jaine Ferro','Raíssa Rezende','Gabriela Petten','Vanessa Silva'];
+const gerP=p=>{const g={};Object.keys(PL[p]).forEach(k=>{const n=(GER[p]||{})[k]||'Sem gerente';(g[n]=g[n]||[]).push(k)});return Object.entries(g).sort((a,b)=>(GORD.indexOf(a[0])+99)%99-(GORD.indexOf(b[0])+99)%99)};
+const gerMarcas=(p,ks)=>{const a=[];ks.forEach(k=>{a.push(pbk(k).n);if(k==='chev'&&PL[p].chev.some(l=>/Orca/.test(l)))a.push('Orca')});return a};
+const gerLista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1];
+const gerLj=(p,ks)=>ks.reduce((a,k)=>a+PL[p][k].length,0);
+function gerWrap(t,max){const w=t.split(' '),r=[''];w.forEach(x=>{const c=r[r.length-1];if(c&&(c+' '+x).length>max)r.push(x);else r[r.length-1]=c?c+' '+x:x});return r}
+const gseal=(p,n,ks,x,y,w)=>{const ls=gerWrap(gerLista(gerMarcas(p,ks)),Math.floor((w-12)/5.1)).slice(0,2),l=gerLj(p,ks);
+ return `<g class="sgg" data-g="${esc(n)}" data-p="${p}" transform="translate(${x} ${y})"><rect width="${w}" height="64" rx="7" fill="#15151a" stroke="rgba(212,175,55,.55)"/><text x="${w/2}" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${esc(n)}</text>${ls.map((t,i)=>`<text x="${w/2}" y="${30+i*11}" text-anchor="middle" font-size="9" font-weight="600" fill="#d9c382">${esc(t)}</text>`).join('')}<text x="${w/2}" y="${ls.length>1?57:48}" text-anchor="middle" font-size="9" font-weight="600" fill="#b4b3b0">${l} loja${l>1?'s':''}</text></g>`};
+const gerNorm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const PCID={df:'Brasília',valp:'Valparaíso',go:'Goiânia',bh:'Belo Horizonte'};
+function gerLJ(p,nome){const pl=gerNorm(nome.replace(/\(matriz\)/,'')).trim(),f=pl.split(' ')[0],orca=/orca/.test(pl);
+ const c=LJ.filter(l=>l[0].startsWith(PCID[p])&&gerNorm(l[2]).split(' ')[0]===f&&/orca/.test(gerNorm(l[2]))===orca);
+ const m=c.find(l=>{const lu=gerNorm(l[2].split('|')[1]||'').trim();return lu&&pl.endsWith(lu)});return (m||(c.length===1?c[0]:null)||[])[2]||''}
+const gerLiH=(p,k)=>`<li data-b="${k}">${sealH(k)}<span class="prc-l">${PL[p][k].map(l=>{const j=gerLJ(p,l);return j?`<button type="button" class="lj-go" data-lj="${esc(j)}">${esc(l)}</button>`:`<span>${esc(l)}</span>`}).join('')}</span></li>`;
+function ljGo(nm){const ul=document.getElementById('lj-ul');if(!ul)return;const li=[...ul.querySelectorAll(':scope>li.loja')].find(x=>(x.querySelector('h3')||{}).textContent===nm);if(!li)return;
+ const sd=ul.closest('details');if(sd&&!sd.open)sd.open=true;
+ const pg=document.getElementById('lj-pg');
+ if(pg&&li.hidden){const [pv,nx]=pg.querySelectorAll('button');let n=0;while(!pv.disabled&&n++<12)pv.click();n=0;while(li.hidden&&!nx.disabled&&n++<12)nx.click()}
+ li.classList.add('lj-hl');setTimeout(()=>li.classList.remove('lj-hl'),2600);
+ setTimeout(()=>{const r=li.getBoundingClientRect();let fe=null;try{fe=window.frameElement}catch(e){}
+  if(fe&&window.parent!==window){const fr=fe.getBoundingClientRect(),z=fr.width/(innerWidth||fr.width)||1,P=window.parent;P.scrollTo({top:Math.max(0,P.scrollY+fr.top+(r.top+r.height/2)*z-P.innerHeight/2),behavior:'smooth'})}
+  else{try{li.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){li.scrollIntoView()}}},80)}
+/* mapa da loja na lista da marca ou praça escolhida (Zan 29/12/2026) */
+const PUF={df:'Brasília DF',valp:'Valparaíso de Goiás GO',go:'Goiânia GO',bh:'Belo Horizonte MG'};
+function ljMapa(li){const o=li.querySelector('.mf-map');li.setAttribute('aria-expanded',o?'false':'true');if(o){o.remove();return}
+ const x=li.dataset.p,l=li.dataset.l,j=gerLJ(x,l),J=LJ.find(a=>a[2]===j),q=[j?j.replace(' | ',' '):l,END[l]||'',PUF[x]||''].filter(Boolean).join(', ');
+ li.insertAdjacentHTML('beforeend',`<div class="mf-map"><iframe title="Mapa da ${esc(l)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=15&output=embed"></iframe>${J?lk('Abrir no Google Maps',mapsUrl(J[5])):''}</div>`)}
+document.addEventListener('click',e=>{if(e.target.closest('.mf-map'))return;const li=e.target.closest('#mf-r .mf-pr li[data-l]');if(li)ljMapa(li)});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const li=e.target.closest&&e.target.closest('#mf-r .mf-pr li[data-l]');if(li&&e.target===li){e.preventDefault();ljMapa(li)}});
+document.addEventListener('click',e=>{const b=e.target.closest('.lj-go');if(b){e.preventDefault();ljGo(b.dataset.lj)}});
+function gerSync(){document.querySelectorAll('.prs .prc-gr').forEach(g=>{const v=[...g.querySelectorAll('li[data-b]')].some(li=>!li.hidden);if(g.hidden===v)g.hidden=!v})}
+new MutationObserver(()=>gerSync()).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['hidden']});
 function pracaCards(){return `<div class="prs">${PRA.map(([p,n])=>{const ks=Object.keys(PL[p]),mods=PB.reduce((a,b)=>a+b.m.filter(mo=>naPraca(b,mo,p)).length,0);
-  return `<details class="prc" data-p="${p}" open><summary class="prc-h">${CHEV}<div><h3>${esc(n)}</h3><span class="prc-n"><b>${lojasP(p)}</b> loja${lojasP(p)>1?'s':''} · <b>${ks.length}</b> marca${ks.length>1?'s':''} · <b>${mods}</b> modelos</span></div></summary><ul>${ks.map(k=>`<li data-b="${k}">${sealH(k)}<span class="prc-l">${PL[p][k].map(l=>`<span>${esc(l)}</span>`).join('')}</span></li>`).join('')}</ul></details>`}).join('')}</div>`}
+  return `<details class="prc" data-p="${p}" open><summary class="prc-h">${CHEV}<div><h3>${esc(n)}</h3><span class="prc-n"><b>${lojasP(p)}</b> loja${lojasP(p)>1?'s':''} · <b>${ks.length}</b> marca${ks.length>1?'s':''} · <b>${mods}</b> modelos</span></div></summary><div class="prc-gs">${gerP(p).map(([n,gk])=>`<div class="prc-gr"><div class="prc-gh"><b>${esc(n)}</b><span>${esc(gerLista(gerMarcas(p,gk)))} · ${gerLj(p,gk)} loja${gerLj(p,gk)>1?'s':''}</span></div><ul>${gk.map(k=>gerLiH(p,k)).join('')}</ul></div>`).join('')}</div></details>`}).join('')}</div>`}
 function capTbl(){return tbl([{h:'Categoria'},...PRA.map(([,n])=>({h:n.split(' · ')[0],n:1})),{h:'Marcas que têm',c:'why'}],
   CAT.map(([c,n])=>{const has=PB.filter(b=>b.m.some(mo=>mo[1]===c));return [`<b class="w">${esc(n)}</b>`,...PRA.map(([p])=>{const v=PB.reduce((a,b)=>a+b.m.filter(mo=>mo[1]===c&&naPraca(b,mo,p)).length,0);return v?`<b class="w">${v}</b>`:'<span style="color:var(--dim)">—</span>'}),esc(has.map(b=>b.n).join(', '))]}))}
 /* concorrentes de cada modelo: PRV = rival [nome, onde é forte, público que disputa]; PMC = modelo da Jorlan [público, diferenciais, 3 rivais]. Leitura de mercado, a validar com preço e ficha técnica de cada mês */
@@ -3320,17 +3380,28 @@ document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;c
 const concSec=()=>{let n=0;const cards=cHTML0.replace(/<div class="kpi/g,()=>`<div data-cd="${CZK[n++]}" role="button" tabindex="0" aria-expanded="false" class="kpi`);
  return `<section class="sec fix"><div class="fix-h"><h2>Análise da concorrência</h2>${q('Clique em um card para ver o detalhe logo abaixo. Em Concorrentes mapeados dá para filtrar por região e por loja. Anúncios ativos no Meta lidos em 29/10/2026.',true)}</div><div class="sec-body">${cards}<div class="cz-d" id="cz-d" hidden></div></div></section>`+cHTML};
 const pHTML=[
- row([{l:'Marcas',v:'8',s:'7 de carro e 1 de moto',t:'Marcas representadas nas 30 lojas atuais do grupo.'},
-  {l:'Modelos novos',v:String(pTot),s:'nos sites das lojas',hl:1,t:'Modelos zero km listados nos sites de cada marca e praça entre 26 e 29/10/2026. Versões do mesmo modelo contam uma vez.'},
+ row([{l:'Marcas',v:'8',vs:PB.map(b=>b.n).slice(0,-1).join(', ')+' e '+PB[PB.length-1].n,s:'7 de carro e 1 de moto',t:'Marcas representadas nas 30 lojas atuais do grupo.'},
+  {l:'Modelos',v:String(pTot),s:'nos sites das lojas · clique para ver',hl:1,t:'Modelos zero km listados nos sites de cada marca e praça, reconferidos em 03/12/2026 (os mesmos de Carros de cada marca). Versões do mesmo modelo contam uma vez.'},
   {l:'Elétricos e híbridos',v:String(pEl),s:pct(pEl/pTot)+' do portfólio',t:'Modelos 100% elétricos, híbridos, híbridos plug-in e híbridos leves (MHEV).'},
   {l:'Lojas',v:'30',s:'DF 17 · BH 10 · GO 2 · Valparaíso 1',t:'Lojas listadas no site de unidades do grupo em 29/10/2026.'},
-  {l:'Praças',v:'4',s:'DF com 7 marcas, BH com 5',t:'Brasília, Valparaíso de Goiás, Goiânia e Belo Horizonte.'}],'five'),
+  {l:'Praças',v:'4',s:'DF com 7 marcas, BH com 5',t:'Brasília, Valparaíso de Goiás, Goiânia e Belo Horizonte.'}],'five')+'<div class="mdl-d" id="mdl-d" hidden></div>',
  sec('Capilaridade','onde cada marca está','Escolha uma marca ou praça para ver no mapa e na lista quais lojas estão em cada lugar, com endereço. Também dá para clicar no selo da marca no mapa. Praças da Jorlan no mapa, com as marcas e o número de lojas de cada marca em cada praça. Contorno do Brasil simplificado.',
   mfBar()+mapa()+pracaCards()+sec('Modelos por categoria em cada praça','','Quantos modelos de cada categoria o cliente encontra em cada praça, somando todas as marcas que têm loja ali.',capTbl()
   +`<p class="note">Goiânia e Valparaíso só têm Chevrolet, então lá não há moto, utilitário de carga nem as marcas chinesas. Kia só existe em BH e Honda, GWM e Harley-Davidson só no DF.</p>`,true/* Zan 03/12/2026: "Modelos por categoria em cada praça" ABERTA por padrão; segue retrátil */),true),
 
 ].join('');
-function prodInit(){['mf-b','mf-p'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;MF[id==='mf-b'?'b':'p']=x.dataset.v;mfApply()}));
+/* v-mdl (Zan 29/12/2026): clicar no card Modelos abre a lista de modelos de cada marca logo abaixo */
+const mdlHTML=()=>{const FM=window.__mdlF||null,bs=PB.map(b=>({n:b.n,m:b.m.filter(x=>!FM||(FM[b.k]||[]).includes(x[0]))})).filter(b=>b.m.length),n=bs.length,c=n<=5?n:n===6?3:4;
+ return `<div class="mdl-g${n%2?' odd':''}${n===7?' s7':''}" style="--c:${c}">${bs.map(b=>`<div class="mdl-c"><div class="mdl-h"><b>${esc(b.n)}</b><span>${b.m.length} ${b.m.length>1?'modelos':'modelo'}</span></div><ul>${b.m.map(x=>`<li><b>${esc(x[0])}</b><small>${esc(x[2])}</small></li>`).join('')}</ul></div>`).join('')}</div>`};
+window.mdlRefresh=()=>{const d=document.getElementById('mdl-d');if(d&&!d.hidden)d.innerHTML=mdlHTML()};
+const mdlCard=()=>[...document.querySelectorAll('#lj-prod .row .kpi')].find(k=>{const l=k.querySelector('.lbl>span');return l&&l.textContent.trim()==='Modelos'});
+function mdlPrep(){const c=mdlCard();if(c&&!c.dataset.mdl){c.dataset.mdl='1';c.setAttribute('role','button');c.tabIndex=0;c.setAttribute('aria-expanded','false')}}
+function mdlToggle(c){const d=document.getElementById('mdl-d');if(!d)return;const on=c.getAttribute('aria-expanded')==='true';
+ if(on){c.setAttribute('aria-expanded','false');d.hidden=true;d.innerHTML='';}else{c.setAttribute('aria-expanded','true');d.innerHTML=mdlHTML();d.hidden=false}
+ try{window.dispatchEvent(new Event('resize'))}catch(e){}}
+document.addEventListener('click',e=>{if(e.target.closest('.q'))return;const c=e.target.closest('#lj-prod .kpi[data-mdl]');if(c)mdlToggle(c)});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const c=e.target.closest&&e.target.closest('#lj-prod .kpi[data-mdl]');if(c){e.preventDefault();mdlToggle(c)}});
+function prodInit(){mdlPrep();['mf-b','mf-p'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;MF[id==='mf-b'?'b':'p']=x.dataset.v;mfApply()}));
   const sgo=g=>{MF.b=MF.b===g.dataset.b?'':g.dataset.b;mfApply()};
   document.querySelector('.pm').addEventListener('click',e=>{const g=e.target.closest('.sg');if(g)sgo(g)});
   document.querySelector('.pm').addEventListener('keydown',e=>{const g=e.target.closest('.sg');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sgo(g)}});
@@ -7577,12 +7648,12 @@ function produtos(){const P=document.getElementById('lj-prod')||document.getElem
  P.querySelectorAll('.pm .pbx').forEach(g=>{const p=g.dataset.p;if(act()&&!Object.keys(PL[p]||{}).some(k=>ok(k,p)))g.classList.add('dim')});
  /* cards do topo */
  const row=P.querySelector('.row'),ks=row?row.querySelectorAll(':scope>.kpi'):[];
- if(ks.length>=5){if(!act())ks.forEach(k=>kpiSet(k,null));else{let mods=0,el=0,lj=0;const mb=[],prs={};
+ if(ks.length>=5){const nv=ks[0].querySelector('.nvs');if(nv&&nv.dataset.jo==null)nv.dataset.jo=nv.textContent;if(!act()){ks.forEach(k=>kpiSet(k,null));if(nv)setT(nv,nv.dataset.jo);if(window.__mdlF){window.__mdlF=null;window.mdlRefresh&&window.mdlRefresh()}}else{let mods=0,el=0,lj=0;const mb=[],prs={},fm={};
   PB.forEach(b=>{const ps=PRA.map(([p])=>p).filter(p=>b.pr[p]&&ok(b.k,p));if(!ps.length)return;mb.push(b.n);
-   const ms=b.m.filter(mo=>ps.some(p=>naPraca(b,mo,p)));mods+=ms.length;el+=ms.filter(x=>x[1]==='eletr').length;
+   const ms=b.m.filter(mo=>ps.some(p=>naPraca(b,mo,p)));fm[b.k]=ms.map(x=>x[0]);mods+=ms.length;el+=ms.filter(x=>x[1]==='eletr').length;
    ps.forEach(p=>{const n=(PL[p][b.k]||[]).length;lj+=n;prs[p]=(prs[p]||0)+n})});
   const PNC={df:'Brasília',valp:'Valparaíso',go:'Goiânia',bh:'Belo Horizonte'};
-  kpiSet(ks[0],mb.length,lista(mb));kpiSet(ks[1],mods);kpiSet(ks[2],el,mods?Math.round(el/mods*100)+'% do portfólio':'');
+  {const mc=mb.filter(n=>n!=='Harley-Davidson').length,mo=mb.includes('Harley-Davidson');kpiSet(ks[0],mb.length,nv?(mc?mc+' de carro':'')+(mc&&mo?' e ':'')+(mo?'1 de moto':''):lista(mb));if(nv)setT(nv,lista(mb));if(JSON.stringify(window.__mdlF)!==JSON.stringify(fm)){window.__mdlF=fm;window.mdlRefresh&&window.mdlRefresh()}}kpiSet(ks[1],mods);kpiSet(ks[2],el,mods?Math.round(el/mods*100)+'% do portfólio':'');
   kpiSet(ks[3],lj,PRA.filter(([p])=>prs[p]).map(([p])=>PNC[p]+' '+prs[p]).join(' · '));
   kpiSet(ks[4],Object.keys(prs).filter(p=>prs[p]).length,lista(PRA.filter(([p])=>prs[p]).map(([p])=>PN(p))))}}
  /* Modelos por categoria em cada praça */
