@@ -16438,4 +16438,145 @@ var q=0;new MutationObserver(function(){if(q)return;q=requestAnimationFrame(func
 sync();
 })();
 </script>
+<script id="v-pdfm">
+/* v-pdfm (Zan 29/12/2026): EXPORTAR PARA CELULAR. No menu Exportar, bloco "Para celular": PDF desta aba, PDF Visão geral ou PDF de tudo de uma vez,
+   em páginas do tamanho de uma tela de celular (390 x 844), com o layout de celular de verdade (letra grande, um card por linha), bom para mandar no WhatsApp.
+   No computador liga a visualização de celular (v-mobv) só durante a geração e volta depois; no celular usa a própria tela. Nenhum card é cortado entre páginas
+   (mesma regra do pdfx). Nada muda nos PDFs A4 de sempre. Código em /mnt/project-files/jorlan/exportar-celular-2026-12-29/. A rotina diária deve preservar. */
+(function(){
+if(window.__pdfm)return;window.__pdfm=1;
+var H=document.documentElement;if(H.classList.contains('emb'))return;
+var st=document.createElement('style');st.id='v-pdfm-css';st.textContent=
+'.pdfx-m .pdfm-h{padding:10px 11px 4px;margin-top:4px;border-top:1px solid var(--line-2,#333);font:700 10.5px var(--f,Montserrat,Arial,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2,#f0cf6a)}'+
+'html.mobv.pdfm-cap{border:0!important;transform:none!important;clip-path:none!important;height:auto!important;margin:0 auto!important;overflow:visible!important;border-radius:0!important}'+
+'html.mobv.pdfm-cap::after,html.mobv.pdfm-cap .mobv-bar{display:none!important}'+
+'html.mobv.pdfm-cap body{height:auto!important;overflow:visible!important}'+
+'.pdfm-ov{position:fixed;inset:0;z-index:2500;display:grid;place-items:center;background:rgba(6,6,8,.94);color:#f5f4f0;font:600 15px var(--f,Montserrat,Arial,sans-serif);text-align:center;padding:24px}'+
+'.pdfm-ov b{display:block;color:#f0cf6a;font-size:17px;margin-bottom:8px}';
+document.head.appendChild(st);
+var vis=function(e){return !!(e&&(e.offsetParent||e.getClientRects().length))};
+var wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+var raf2=function(){return new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(r)})})};
+var clean=function(s){return String(s||'').replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim().slice(0,150)};
+function target(){return document.querySelector('.wrap')||document.body}
+function libs(){if(window.html2canvas&&window.jspdf)return;['pdfx-h2c','pdfx-jspdf'].forEach(function(id){var src=document.getElementById(id);if(!src)return;var s=document.createElement('script');s.textContent=src.textContent;document.head.appendChild(s)})}
+var ATOM='.kpi,.card,.at-c,.tm-u,.fz-n,.rp-t,.czc,.vs-c,.ao-c>summary,.ldc,.cv,.cvs>*,tr,img,svg,canvas,h2,h3,summary,.tacc-s,.jf4-r,.row>*,.me-lh,.vbb,.sec>summary';
+const GCS=x=>((x.ownerDocument&&x.ownerDocument.defaultView)||window).getComputedStyle(x);
+function atoms(el,pageH){const top=el.getBoundingClientRect().top;const A=[],seen=new Set();const HD='h1,h2,h3,h4,summary,.vx-chh,.vx-h3,.vx-mh,.sec>summary';
+ const OV=new WeakMap(),ov=p=>{let v=OV.get(p);if(v===undefined){const c=GCS(p);v=c.overflowY!=='visible'||c.overflowX!=='visible';OV.set(p,v)}return v};
+ /* conteúdo recolhido (cortado por um pai com overflow) não conta: usa só a parte que aparece */
+ const shut=x=>{if(x.checkVisibility&&!x.checkVisibility())return true;for(let d=x.parentElement&&x.parentElement.closest('details:not([open])');d;d=d.parentElement&&d.parentElement.closest('details:not([open])')){const s=d.querySelector(':scope>summary');if(!s||!s.contains(x))return true}return false};
+ const push=(x,t)=>{if(seen.has(x)||!vis(x)||shut(x))return;const r=x.getBoundingClientRect();let a=r.top,z=r.bottom;if(r.height<2||r.width<2)return;for(let p=x.parentElement;p&&p!==el;p=p.parentElement){if(ov(p)){const q=p.getBoundingClientRect();a=Math.max(a,q.top);z=Math.min(z,q.bottom);if(z-a<2)return}}seen.add(x);A.push({a:a-top,z:z-top,h:z-a,t,hd:x.matches(HD)})};
+ el.querySelectorAll(ATOM+','+HD).forEach(x=>push(x,1));
+ el.querySelectorAll('*').forEach(x=>{if(seen.has(x))return;const tg=x.tagName;if(tg==='SCRIPT'||tg==='STYLE'||tg==='OPTION')return;const cs=GCS(x);if(cs.display==='none'||cs.display==='inline'||cs.display==='contents')return;
+  const rad=parseFloat(cs.borderTopLeftRadius)||0,bw=parseFloat(cs.borderTopWidth)||0,bg=cs.backgroundColor||'';const hasBg=bg&&bg!=='transparent'&&!/rgba\([^)]*,\s*0\)$/.test(bg);
+  if(rad>=6&&(bw>0||hasBg))push(x,1);else if(!x.firstElementChild&&x.textContent.trim())push(x,2)});
+ return A}
+function breaks(el,scale,pageH){const total=el.getBoundingClientRect().height;const A=atoms(el,pageH);
+ const T1=A.filter(o=>o.t===1&&o.h<=pageH*0.94),SM=A.filter(o=>o.h<=pageH*0.5),LF=A.filter(o=>o.h<=140);
+ const free=(c,L)=>!L.some(o=>o.a<c-1&&o.z>c+1);const cuts=[0];let y=0,bad=0;
+ while(total-y>pageH){const lim=y+pageH,min=y+pageH*0.12;const cand=[];A.forEach(o=>{if(o.a-4>min&&o.a-4<=lim)cand.push(o.a-4);if(o.z+4>min&&o.z+4<=lim)cand.push(o.z+4)});cand.sort((p,q)=>q-p);
+  let best=null;for(const L of [T1,SM,LF]){for(const c of cand){if(free(c,L)){best=c;break}}if(best!==null)break}
+  if(best===null){best=lim;bad++}
+  /* título não fica sozinho no fim da página: se o que sobra acima do corte é só um título, corta antes dele */
+  for(let k=0;k<3;k++){const h=A.find(o=>o.hd&&o.z<=best+1&&best-o.z<28&&o.a-4>min&&!A.some(n=>!n.hd&&n.a>=o.z-1&&n.z<=best+1&&n.h>6));if(!h)break;const c=h.a-4;if(free(c,T1))best=c;else break}
+  y=best;cuts.push(y)}
+ /* sem página final em branco: se depois do último corte não sobra nenhum bloco, o documento termina ali */
+ let end=total;const lastC=cuts[cuts.length-1];if(cuts.length>1&&!A.some(o=>o.z>lastC+6))end=cuts.pop();else{const mz=A.reduce((m,o)=>Math.max(m,o.z),0);if(mz>lastC)end=Math.min(total,mz+24)}
+ cuts.push(end);try{window.__pdfxDbg={pages:cuts.length-1,bad,cross:cuts.slice(1,-1).filter(c=>!free(c,T1)).length}}catch(e){}
+ return cuts.map(v=>Math.round(v*scale))}
+/* página de celular: 390 x 844 pt */
+var PW=390,PH=844,ML=10,MT=12,MB=20;
+var PER=function(){var v=[].slice.call(document.querySelectorAll('[id="period"]')).find(function(e){return vis(e)&&e.textContent.trim()});return v?v.textContent.trim():''};
+var isF=function(s){return !!(s.options[0]&&/^Tod(as as praças|os os gerentes|as as marcas)$/.test(s.options[0].text))};
+function FILT(){var v=[].slice.call(document.querySelectorAll('select')).filter(vis);var f=v.filter(isF).map(function(s){return s.selectedOptions[0].text}).filter(function(t){return !/^Tod/.test(t)});
+ var l=v.find(function(s){return s.classList.contains('vg-ls')})||v.find(function(s){return !isF(s)&&/Todas as lojas/.test(s.options[0]&&s.options[0].text)});return {loja:l&&l.value?l.selectedOptions[0].text:'Todas as lojas',f:f}}
+var DTX=function(){var w=[].slice.call(document.querySelectorAll('header.top *')).find(function(e){return vis(e)&&e.children.length===0&&/Dados até/.test(e.textContent)});return w?w.textContent.trim():''};
+function TIT(){var t=((document.getElementById('title')||{}).textContent||document.title||'Aba').trim();
+ /* nas pílulas do topo o título da página não muda: o nome vem da pílula (e da aba, em Meta Ads e Google Ads) */
+ var b=[].slice.call(document.querySelectorAll('.vs-pbi button[aria-pressed="true"]')).find(vis);if(!b||!/^Mídia Paga/.test(t))return t;var n=b.textContent.trim();
+ if(/^(meta|google)$/.test(b.dataset.vp||'')){var tb=onTab();if(tb)n+=' · '+tb}return 'Mídia Paga · '+n}
+async function shot(el,noHead){var W=Math.ceil(el.getBoundingClientRect().width),Hh=Math.ceil(el.getBoundingClientRect().height);
+ var k=(PW-2*ML)/W,pageH=(PH-MT-MB)/k;var scale=Math.min(2.2,Math.max(1.25,28000/Hh));
+ var cuts=null,cuts0=breaks(el,scale,pageH),OD=el.ownerDocument,OW=OD.defaultView||window;var bg=OW.getComputedStyle(OD.body).backgroundColor;if(!bg||/rgba\(0, 0, 0, 0\)|transparent/.test(bg))bg=getComputedStyle(document.body).backgroundColor||'#0a0a0c';
+ var cv=await html2canvas(el,{scale:scale,backgroundColor:bg,useCORS:true,logging:false,windowWidth:OD.documentElement.clientWidth,
+  ignoreElements:function(n){return n.classList&&(n.classList.contains('pdfx-w')||n.classList.contains('pdfx-b')||n.classList.contains('pdfx-t')||n.classList.contains('pdfm-ov')||n.id==='pf-panel'||n.classList.contains('ljd-l'))},
+  onclone:function(d,ce){
+   /* a cópia leva o CSS como está AGORA na página. O html2canvas 1.4.1 põe na cópia as regras atuais E depois o texto original do <style>, que ganha; como o modo claro troca as cores nas regras, o arquivo saía metade escuro. Aqui cada <style> da cópia fica só com as regras atuais. */
+   try{var LS=[].slice.call(OD.querySelectorAll('style')),CS=[].slice.call(d.querySelectorAll('style'));var pos=0;LS.forEach(function(ls){var sh=ls.sheet,src=ls.textContent;if(!sh)return;var j=pos;while(j<CS.length&&!CS[j].textContent.endsWith(src))j++;if(j>=CS.length)return;pos=j+1;var t='';try{for(var q=0;q<sh.cssRules.length;q++)t+=sh.cssRules[q].cssText+'\n'}catch(e){return}CS[j].textContent=t})}catch(e){}
+   if(noHead&&ce){var hh=ce.querySelector('header.top');if(hh)hh.remove()}
+   var z=d.createElement('style');z.textContent='*,*::before,*::after,::details-content{transition:none!important;animation:none!important}#period,.period{color:inherit}details[data-pdfc]>summary svg,details[data-pdfc]>summary .chev{transform:none!important}';d.head.appendChild(z);
+   [].slice.call(d.querySelectorAll('.pane[hidden],[hidden]')).forEach(function(x){if(x.closest&&!x.closest('select'))x.remove()});
+   try{var add=[];for(var si=0;si<d.styleSheets.length;si++){var rs;try{rs=d.styleSheets[si].cssRules}catch(e){continue}var walk=function(L){for(var i=0;i<L.length;i++){var r=L[i];if(r.cssRules&&!r.selectorText){walk(r.cssRules);continue}var t=r.selectorText;if(t&&/details|summary/.test(t)){var ns=t.replace(/\bdetails\b/g,'[data-wd]').replace(/\bsummary\b/g,'[data-ws]').replace(/\[open\]/g,'[data-open]').replace(/::?(-webkit-)?details-marker/g,'.x-no').replace(/::marker/g,'.x-no');if(ns!==t)add.push(ns+'{'+r.style.cssText+'}')}}};walk(rs)}
+    var z2=d.createElement('style');z2.textContent=add.join('\n')+'\n[data-wd]{display:block}[data-wd]:not([data-open])>:not([data-ws]){display:none!important}';d.head.appendChild(z2)}catch(e){}
+   var sw=function(x,tag,a){var n=d.createElement('div');for(var i=0;i<x.attributes.length;i++){var at=x.attributes[i];n.setAttribute(at.name,at.value)}n.setAttribute(a,'');if(tag==='d'&&x.open)n.setAttribute('data-open','');while(x.firstChild)n.appendChild(x.firstChild);x.replaceWith(n);return n};
+   [].slice.call(d.querySelectorAll('summary')).forEach(function(x){sw(x,'s','data-ws')});[].slice.call(d.querySelectorAll('details')).reverse().forEach(function(x){sw(x,'d','data-wd')});
+   var pt=PER();[].slice.call(d.querySelectorAll('[id="period"]')).forEach(function(c){if(pt)c.textContent=pt});
+   [].slice.call(d.querySelectorAll('[id="pf-btn"]')).forEach(function(pb){var n=d.createElement('div');n.setAttribute('style','display:inline-block;border:1px solid #d4af37;border-radius:10px;padding:8px 14px;font:600 12px Montserrat,Arial,sans-serif;white-space:nowrap;line-height:18px');n.innerHTML='<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#d4af37;margin-right:8px;vertical-align:middle"></span><span style="vertical-align:middle">'+(pt||'')+'</span>';pb.replaceWith(n)});
+   try{var V=d.defaultView;[].slice.call((ce||d.body).querySelectorAll('*')).forEach(function(x){var cs=V.getComputedStyle(x);if(cs.backgroundImage==='none'||cs.display==='none')return;var r=x.getBoundingClientRect();if(r.width>0&&r.width<1){if(cs.display==='inline')x.style.display='inline-block';x.style.minWidth='1px'}if(r.height>0&&r.height<1){if(cs.display==='inline')x.style.display='inline-block';x.style.minHeight='1px'}})}catch(e){}
+   try{if(ce){void ce.offsetHeight;cuts=breaks(ce,scale,pageH)}}catch(e){cuts=null}}});
+ if(!cuts||cuts[cuts.length-1]>cv.height+2)cuts=cuts0;
+ return {cv:cv,cuts:cuts,bg:bg}}
+function fill(pdf,bg){var m=bg.match(/\d+/g);if(m)pdf.setFillColor(+m[0],+m[1],+m[2]);else pdf.setFillColor(10,10,12);pdf.rect(0,0,PW,PH,'F')}
+function addPages(pdf,S,lb,LBL){var cv=S.cv,cuts=S.cuts,bg=S.bg,pw=PW-2*ML,k=pw/cv.width;
+ for(var i=0;i<cuts.length-1;i++){var y0=cuts[i],y1=Math.min(cuts[i+1],cv.height),h=y1-y0;if(h<=0)continue;if(LBL.length)pdf.addPage([PW,PH],'p');fill(pdf,bg);
+  var c=document.createElement('canvas');c.width=cv.width;c.height=h;var x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,c.width,h);x.drawImage(cv,0,y0,cv.width,h,0,0,cv.width,h);
+  pdf.addImage(c.toDataURL('image/jpeg',.82),'JPEG',ML,MT,pw,h*k,undefined,'FAST');LBL.push(lb)}}
+function light(bg){var m=bg.match(/\d+/g);return m&&(+m[0]+ +m[1]+ +m[2])>380}
+function cover(pdf,bg,F,G){fill(pdf,bg);var L=26,y=250,lt=light(bg),gold=lt?[111,82,0]:[240,207,106],txt=lt?[20,20,20]:[255,255,255],sub=lt?[60,60,58]:[200,200,200];
+ pdf.setDrawColor(212,175,55);pdf.setLineWidth(2);pdf.line(L,y-34,L+50,y-34);
+ pdf.setFont('helvetica','bold');pdf.setFontSize(11);pdf.setTextColor(gold[0],gold[1],gold[2]);pdf.splitTextToSize(G?'MÍDIA PAGA · VISÃO GERAL · GRUPO JORLAN':'MÍDIA PAGA COMPLETA · GRUPO JORLAN',PW-2*L).forEach(function(t){pdf.text(t,L,y);y+=15});y+=22;
+ var p=F.loja.split(' · ');pdf.setTextColor(txt[0],txt[1],txt[2]);pdf.setFontSize(26);pdf.splitTextToSize(p[0],PW-2*L).forEach(function(t){pdf.text(t,L,y);y+=30});
+ pdf.setFont('helvetica','normal');pdf.setFontSize(13);pdf.setTextColor(sub[0],sub[1],sub[2]);if(p[1]){pdf.text('Gerente: '+p[1],L,y);y+=20}if(F.f.length){pdf.splitTextToSize('Filtro: '+F.f.join(' · '),PW-2*L).forEach(function(t){pdf.text(t,L,y);y+=18})}
+ y+=16;pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.setTextColor(gold[0],gold[1],gold[2]);pdf.text('PERÍODO',L,y);y+=17;pdf.setFont('helvetica','normal');pdf.setFontSize(14);pdf.setTextColor(txt[0],txt[1],txt[2]);pdf.text(PER()||'-',L,y);y+=18;
+ var dt=DTX();if(dt){pdf.setFontSize(11);pdf.setTextColor(sub[0],sub[1],sub[2]);pdf.splitTextToSize(dt,PW-2*L).forEach(function(t){pdf.text(t,L,y);y+=15})}
+ y+=20;pdf.setFont('helvetica','bold');pdf.setFontSize(10);pdf.setTextColor(gold[0],gold[1],gold[2]);pdf.text('CONTEÚDO',L,y);y+=17;pdf.setFont('helvetica','normal');pdf.setFontSize(12);pdf.setTextColor(txt[0],txt[1],txt[2]);
+ (G?['Visão geral']:PLAN.map(function(x){return x[2]})).forEach(function(t){pdf.text(t,L,y);y+=17});
+ var n=new Date();pdf.setFontSize(9);pdf.setTextColor(150,150,150);pdf.text('Gerado em '+n.toLocaleDateString('pt-BR')+' às '+n.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),L,PH-30)}
+function foot(pdf,LBL,pre){var N=pdf.getNumberOfPages();for(var i=1;i<=N;i++){if(!LBL[i-1]||LBL[i-1]==='Capa')continue;pdf.setPage(i);pdf.setFont('helvetica','normal');pdf.setFontSize(7);pdf.setTextColor(150,150,150);pdf.text(pdf.splitTextToSize(pre+LBL[i-1]+' · página '+i+' de '+N,PW-2*ML)[0],ML,PH-8)}}
+/* navegação pelas pílulas do topo (Visão geral | Meta Ads | Google Ads | Por loja | Segmentação | Campanhas) e abas de Meta e Google */
+var PLAN=[['[data-vp="geral"]',null,'Visão geral'],['[data-vp="meta"]','Visão geral','Meta Ads · Visão geral'],['[data-vp="meta"]','Estrutura de Campanha','Meta Ads · Estrutura de Campanha'],['[data-vp="meta"]','Segmentação','Meta Ads · Segmentação'],
+ ['[data-vp="google"]','Visão geral','Google Ads · Visão geral'],['[data-vp="google"]','Estrutura de Campanha','Google Ads · Estrutura de Campanha'],['[data-vp="google"]','Segmentação','Google Ads · Segmentação'],
+ ['[data-vp="loja"]',null,'Por loja'],['[data-sg="1"]',null,'Segmentação'],['[data-cp="1"]',null,'Campanhas']];
+var pill=function(sel){return [].slice.call(document.querySelectorAll('.vs-pbi '+sel+',button'+sel)).find(vis)};
+async function goPill(sel){var b=pill(sel);if(!b)return false;if(b.getAttribute('aria-pressed')!=='true'){b.click();await wait(1800)}return true}
+async function goTab(t){var x=[].slice.call(document.querySelectorAll('button[role="tab"]')).filter(vis).find(function(b){return b.textContent.trim()===t&&!b.closest('#topnav,#subnav')});if(!x)return false;if(x.getAttribute('aria-selected')!=='true'){x.click();await wait(1800)}return true}
+function openAll(){var L=[].slice.call(target().querySelectorAll('details.sec')).filter(function(d){return vis(d)&&!d.open});L.forEach(function(d){d.open=true});var A=[].slice.call(target().querySelectorAll('details.sg-a')).filter(vis);if(A.length&&A.length<=4)A.filter(function(d){return !d.open}).forEach(function(d){d.open=true;L.push(d)});var E=[].slice.call(target().querySelectorAll('.es-ln.es-cl')).filter(vis);E.forEach(function(x){x.classList.remove('es-cl')});return function(){L.forEach(function(d){if(d.isConnected)d.open=false});E.forEach(function(x){if(x.isConnected)x.classList.add('es-cl')})}}
+var onPill=function(){var b=[].slice.call(document.querySelectorAll('.vs-pbi button[aria-pressed="true"]')).find(vis);if(!b)return null;return b.hasAttribute('data-vp')?'[data-vp="'+b.dataset.vp+'"]':b.hasAttribute('data-sg')?'[data-sg="1"]':b.hasAttribute('data-cp')?'[data-cp="1"]':null};
+var onTab=function(){var x=[].slice.call(document.querySelectorAll('.wrap button[role="tab"][aria-selected="true"]')).filter(vis).find(function(b){return /^(Visão geral|Estrutura de Campanha|Segmentação)$/.test(b.textContent.trim())});return x?x.textContent.trim():null};
+/* liga o layout de celular para a captura (no computador) */
+async function phoneOn(){var real=window.innerWidth<900&&!window.__mobv;if(real)return function(){};var was=!!window.__mobv;var y=document.body.scrollTop;
+ if(!was&&typeof window.__mobvOn==='function')window.__mobvOn();H.classList.add('pdfm-cap');window.scrollTo=function(){};await wait(900);await raf2();
+ return async function(){H.classList.remove('pdfm-cap');if(!was&&typeof window.__mobvOff==='function')window.__mobvOff();else{try{document.body.scrollTop=y}catch(e){}}await wait(300)}}
+async function build(kind){libs();if(!window.html2canvas||!window.jspdf)throw new Error('lib');var jsPDF=window.jspdf.jsPDF;
+ var pdf=new jsPDF({orientation:'p',unit:'pt',format:[PW,PH],compress:true});var LBL=[],p0=onPill(),t0=onTab(),off=null,name,pre;
+ var ov=document.createElement('div');ov.className='pdfm-ov';ov.setAttribute('data-html2canvas-ignore','true');ov.setAttribute('role','status');ov.innerHTML='<div><b>Gerando o PDF para celular</b><span>'+(kind==='tudo'?'Todas as abas num arquivo só. Leva alguns minutos, não feche a página':'Só um instante')+'</span></div>';document.body.appendChild(ov);var msg=ov.querySelector('span');
+ try{if(kind==='aba'){var T=TIT(),P=PER();off=await phoneOn();
+   /* aba que mostra outra página por dentro (A Jorlan, Tracking): fotografa a página de dentro, que também fica no layout de celular */
+   var FR=null;try{FR=[].slice.call(document.querySelectorAll('iframe')).find(function(f){return vis(f)&&f.getBoundingClientRect().height>200&&f.contentDocument&&f.contentDocument.body})||null}catch(e){FR=null}
+   if(FR)await wait(1200);var el=FR?(FR.contentDocument.querySelector('.wrap')||FR.contentDocument.body):target();var S=await shot(el);addPages(pdf,S,T,LBL);name=clean(T+(P?' · '+P:'')+' · celular')+'.pdf';pre=''}
+  else{if(p0!=='[data-vp="geral"]')await goPill('[data-vp="geral"]');var F=FILT(),G=kind==='geral';var bg=getComputedStyle(document.body).backgroundColor||'#0a0a0c';cover(pdf,bg,F,G);LBL.push('Capa');
+   off=await phoneOn();var cur=null;
+   for(var i=0;i<(G?1:PLAN.length);i++){var it=PLAN[i];msg.textContent=it[2]+'...';if(it[0]!==cur){if(!(await goPill(it[0])))continue;cur=it[0]}if(it[1]&&!(await goTab(it[1])))continue;
+    var rs=openAll();await wait(500);await raf2();var S2;try{S2=await shot(target(),LBL.length>1)}finally{rs()}addPages(pdf,S2,it[2],LBL)}
+   var nm=F.loja.split(' · ')[0];name=clean((G?'Mídia Paga Visão geral · ':'Mídia Paga completa · ')+F.loja.replace(' · ',' - ')+(F.f.length?' · '+F.f.join(' · '):'')+' · '+PER()+' · celular')+'.pdf';pre='Mídia Paga · '+nm+' · '}
+  foot(pdf,LBL,pre);return {blob:pdf.output('blob'),name:name}}
+ finally{try{if(kind!=='aba'){if(/meta|google/.test(cur||'')&&!/meta|google/.test(p0||''))await goTab('Visão geral');if(p0)await goPill(p0);if(t0)await goTab(t0)}}catch(e){}
+  try{if(off)await off()}catch(e){}ov.remove()}}
+async function save(o){var dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){}
+ if(!dl){var u=URL.createObjectURL(o.blob),a=document.createElement('a');a.href=u;a.download=o.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},30000);return 'saved'}
+ var r=await dl.save({filename:o.name,data:o.blob});return r&&r.status}
+var tT=0;function toast(m,ms){var t=document.querySelector('.pdfx-t');if(!t){t=document.createElement('div');t.className='pdfx-t';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(tT);if(ms)tT=setTimeout(function(){t.hidden=true},ms)}
+async function run(b,kind){if(b.getAttribute('aria-busy')==='true')return;b.setAttribute('aria-busy','true');toast('Gerando o PDF para celular...');
+ try{var r=await save(await build(kind));toast(r==='delivered'?'PDF para celular enviado':'PDF para celular pronto',3500)}
+ catch(e){console.warn('PDFM',e);var c=e&&e.code;toast(c==='declined'?'Download cancelado':c==='rate_limited'?'Já existe um download aberto, tente de novo em instantes':'Não foi possível gerar o PDF para celular aqui',5000)}
+ finally{b.removeAttribute('aria-busy')}}
+window.__pdfmBuild=build;
+function put(){var m=document.querySelector('header.top .pdfx-m');if(!m||m.querySelector('.pdfm-h'))return !!m;var b=m.parentElement.querySelector('.pdfx-b');
+ var h=document.createElement('div');h.className='pdfm-h';h.setAttribute('role','presentation');h.textContent='Para celular';m.appendChild(h);
+ [['aba','PDF desta aba','só a aba aberta, no formato do celular'],['geral','PDF Visão geral','só a Visão geral, no formato do celular'],['tudo','PDF de tudo de uma vez','todas as abas num arquivo só, no formato do celular']].forEach(function(o){var x=document.createElement('button');x.type='button';x.setAttribute('role','menuitem');x.dataset.pm=o[0];x.innerHTML=o[1]+' <small>'+o[2]+'</small>';m.appendChild(x)});
+ m.addEventListener('click',function(e){var x=e.target.closest('[data-pm]');if(!x)return;e.stopPropagation();m.hidden=true;b&&b.setAttribute('aria-expanded','false');run(b,x.dataset.pm)});return true}
+if(!put()){var n=0,iv=setInterval(function(){if(put()||++n>60)clearInterval(iv)},500)}
+})();
+</script>
 </body></html>
