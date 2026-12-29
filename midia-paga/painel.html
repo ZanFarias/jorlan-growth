@@ -932,6 +932,7 @@ ul.mods li{gap:6px}
 .prc>summary .chev{margin-top:3px;flex:none}
 .prc[open]>summary .chev{transform:none}
 .prs:not(:has(.prc[open])){grid-auto-rows:auto}
+html.vpc-only #p-lojas>*:not(#lj-carros-s){display:none!important}html:not(.vpc-only) #lj-carros-s{display:none!important}
 .mf{display:grid;gap:8px}
 /* v146 (Zan 08/11): Capilaridade aberta por padrão; Marca e Praça lado a lado */
 .mf{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 16px}.mf-g{min-width:0}
@@ -4649,7 +4650,7 @@ let curSub='geral',curQs='sobre';
 /* id = aba principal ou canal; um canal abre a aba Mídia Paga com aquele canal selecionado */
 function show(id){
   /* Zan 28/12/2026: a aba Produtos saiu; os carros de cada marca ficam dentro de Nossas Lojas (bloco v-prodcar em #lj-carros). #produtos e #estoque abrem Nossas Lojas */
-  if(id==='produtos'||id==='estoque')id='lojas';if(id==='time'||id==='rotinas'||id==='financeiro'||id==='atividades')id='sobre';/* link do Vercel: essas abas ficam só no artefato */
+  document.documentElement.classList.toggle('vpc-only',id==='produtos');/* v-prod29 (Zan 29/12/2026): aba Produtos de volta, só com Carros de cada marca */if(id==='produtos'||id==='estoque')id='lojas';if(id==='time'||id==='rotinas'||id==='financeiro'||id==='atividades')id='sobre';/* link do Vercel: essas abas ficam só no artefato */
   if(id==='quem')id=curQs;if(id==='cri')id='meta';
   const isSub=['geral','google','meta','plano','diag'].includes(id);if(isSub)curSub=id;
   const isQs=QSK.includes(id);if(isQs)curQs=id;
@@ -8001,7 +8002,7 @@ window.LT={apply,undo,map};
    Recebe: aba, modo claro ou escuro, largura da coluna e a parte da tela que está visível. Envia: altura do conteúdo e se a ficha do carro está aberta. */
 (function(){
 var R=document.documentElement;if(!R.classList.contains('ajg')||window.__AJG)return;window.__AJG=1;
-var OK=['sobre','lojas','negocios','publico','concorrencia'],FIL={lojas:1,publico:1},cur='',last=0,lk=null;
+var OK=['sobre','lojas','produtos','negocios','publico','concorrencia'],FIL={lojas:1,produtos:1,publico:1},cur='',last=0,lk=null;
 /* no artefato (window.__AJG_EXTRA) entram também as abas internas, que não existem no link do Vercel */
 if(window.__AJG_EXTRA){['time','rotinas'].forEach(function(k){if(document.getElementById('p-'+k)){OK.push(k);FIL[k]=1}});R.classList.add('ajg-x')}
 function post(m){m.ajg=1;try{parent.postMessage(m,'*')}catch(e){}}

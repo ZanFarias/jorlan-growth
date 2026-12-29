@@ -16254,7 +16254,7 @@ fix();document.addEventListener('DOMContentLoaded',fix);window.addEventListener(
 if(!window.MPJ_UNI||!window.LOJA_OK||window.LOJA_FIXA||window.__AJX)return;
 var R=document.documentElement,Q=document.getElementById('p-quem'),N=document.getElementById('qsnav');if(!Q||!N)return;window.__AJX=1;
 var st=document.createElement('style');st.id='v-ajx-css';
-st.textContent='html.mpj-uni #t-produtos,html.mpj-uni #t-estoque{display:none!important}html.mpj-uni #p-quem>.pane{display:none!important}'+
+st.textContent='html.mpj-uni #t-estoque{display:none!important}html.mpj-uni #p-quem>.pane{display:none!important}'+
  '#ajx-w{position:relative;overflow:hidden;min-width:0;min-height:70vh}#ajx-w.ok{min-height:0}#ajx-w iframe{position:absolute;top:0;left:0;height:100%;border:0;display:block;background:transparent}'+
  'html.ajx-lock,html.ajx-lock body{overflow:hidden!important}'+
  /* o seletor de mês do cabeçalho não muda nada no conteúdo novo da A Jorlan: some nas abas dela e volta na Mídia Paga */
@@ -16273,7 +16273,7 @@ if(EX.length)N.addEventListener('click',function(e){var t=e.target,b=(t&&t.nodeT
  if(b.dataset.xk){e.preventDefault();e.stopPropagation();XK=b.dataset.xk;mark();window.scrollTo({top:0});setTimeout(sync,0)}
  else if(XK){XK=null;mark();setTimeout(function(){if(!N.querySelector('button[data-k][aria-selected="true"]'))b.setAttribute('aria-selected','true');sync()},0)}},true);
 function tab(){if(XK)return XK;var b=N.querySelector('button[data-k][aria-selected="true"]');return b?b.dataset.k:'sobre'}
-function fixTab(){var k=tab();if(k==='produtos'||k==='estoque'){var t=document.getElementById(k==='produtos'?'t-lojas':'t-sobre');if(t){t.click();return true}}return false}
+function fixTab(){var k=tab();if(k==='estoque'){var t=document.getElementById('t-sobre');if(t){t.click();return true}}return false}
 function geo(){var wc=parseFloat(getComputedStyle(W).width)||0;if(!wc)return null;var wi=R.classList.contains('mobv')?390:Math.max(window.innerWidth||0,Math.ceil(wc));var l=Math.max(0,Math.round((wi-wc)/2));
  if(F.style.width!==wi+'px')F.style.width=wi+'px';if(F.style.left!==(-l)+'px')F.style.left=(-l)+'px';return {l:l,w:wc}}
 function view(){var r=W.getBoundingClientRect(),wc=parseFloat(getComputedStyle(W).width)||r.width,z=(r.width/wc)||1,ct=0,cb=window.innerHeight;
